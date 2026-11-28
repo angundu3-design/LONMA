@@ -608,10 +608,8 @@ def fix_antonia():
     con.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'")
     con.commit()
     con.close()
- @app.route("/friends")
+@app.route("/friends")
 def friends():
-    return """<h2 style='font-family:sans-serif;padding:20px'>Friends</h2>
-    <p style='font-family:sans-serif;padding:0 20px'>Friends feature coming soon.</p>
-    <a href='/shareout' style='font-family:sans-serif;padding:0 20px'>Back</a>"""
+    return "Friends feature coming soon. <a href='/shareout'>Back</a>"
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
