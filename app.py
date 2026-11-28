@@ -608,26 +608,5 @@ def fix_antonia():
     con.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'")
     con.commit()
     con.close()
-
-            x["status"] = "accepted" if act=="accept" else "declined"
-            if act=="accept":
-                FRIENDS.setdefault(f, []); FRIENDS.setdefault(t, [])
-                if t not in FRIENDS[f]: FRIENDS[f].append(t)
-                if f not in FRIENDS[t]: FRIENDS[t].append(f)
-                return {"message": "You are now friends!"}
-            return {"message": "Request declined"}
-    return {"message": "Request not found"}
-
-@app.route("/api/friends/requests")
-def friend_requests_list():
-    code = str(request.args.get("code",""))
-    return [{"from_code": x["from"], "from_name": _member_name(x["from"])} for x in FRIEND_REQUESTS if x["to"]==code and x["status"]=="pending"]
-
-@app.route("/api/friends")
-def friends_list():
-    code = str(request.args.get("code",""))
-    return [{"code": fc, "name": _member_name(fc)} for fc in FRIENDS.get(code, [])]
-   
- return "FIXED - Antonia now June 2026"
-if __name__=="__main__":
+if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
