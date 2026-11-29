@@ -775,5 +775,42 @@ def friends_interactive(response):
     except Exception as e:
         print("friends_interactive error", e)
     return response
+# --- TOP LOGOS - INSIDE PAGE ---
+@app.after_request
+def top_logos2(response):
+    try:
+        if response.content_type.startswith('text/html'):
+            html = response.get_data(as_text=True)
+            js = """
+<script>
+(function(){
+  if(document.getElementById('top-logos-bar')) return;
+  var h2 = document.querySelector('h2');
+  if(!h2) return;
+  var bar = document.createElement('div');
+  bar.id='top-logos-bar';
+  bar.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px';
+  bar.innerHTML = `<img src="/fig.png" style="width:52px;height:52px;object-fit:contain;border-radius:12px;background:#fff;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.15)"><div style="font-weight:800;font-size:14px;text-align:center">LONMA ORBIT<br><span style="font-weight:400;font-size:11px;color:#666">FIG BRANDS</span></div><img src="/logo.png" style="width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)">`;
+  h2.before(bar);
+})();
+</script>
+"""
+            if '</body>' in html:
+                html = html.replace('</body>', js + '</body>')
+            else:
+                html = html + js
+            response.set_data(html)
+    except Exception as e:
+        print("top logos2 error", e)
+    return response
+
+@app.route('/logo.png')
+def serve_logo():
+    return send_file('logo.png', mimetype='image/png')
+
+@app.route('/fig.png')
+def serve_fig():
+    return send_file('fig.png', mimetype='image/png')
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
