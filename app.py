@@ -693,5 +693,87 @@ def profile2(staff_no):
             c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex and ex2 else None
     rows=c.execute("SELECT * FROM friends ORDER BY id DESC").fetchall();lis="".join([f"<li>{r['me']} -> {r['friend']} - {r['status']}</li>" for r in rows])
     return "<h2>Friends</h2><p>"+msg+"</p><form method='post'><input name='friend' placeholder='Friend Staff No' required> <button>Add Friend</button></form><ul>"+lis+"</ul><a href='/shareout'>Back</a>"
+# --- FRIENDS INTERACTIVE - Search + Filter + Popup + Instant Add ---
+@app.after_request
+def friends_interactive(response):
+    try:
+        if request.path == '/friends' and response.content_type.startswith('text/html'):
+            html = response.get_data(as_text=True)
+            js = """
+<script>
+(function(){
+  if(document.getElementById('fr-search')) return;
+  var h2 = document.querySelector('h2');
+  if(!h2) return;
+  var bar = document.createElement('div');
+  bar.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+    <input id="fr-search" placeholder="🔍 Search friends..." style="flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;min-width:180px">
+    <button data-f="all" class="fr-btn" style="padding:8px 14px;border-radius:20px;border:0;background:#1877f2;color:#fff">All</button>
+    <button data-f="friends" class="fr-btn" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff">My Friends</button>
+    <button data-f="req" class="fr-btn" style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff">Requests</button>
+  </div><div id="fr-count" style="font-size:13px;color:#666"></div>`;
+  h2.after(bar);
+
+  var cards = Array.from(document.querySelectorAll('div')).filter(d=>d.style && d.style.width==='110px');
+  // fallback: if no 110px cards, use direct children of main container
+  if(cards.length===0) cards = Array.from(document.querySelectorAll('a')).map(a=>a.parentElement).filter(Boolean);
+
+  cards.forEach(c=>{
+    var name = c.innerText.split('\\n')[0].trim();
+    c.dataset.name = name;
+    c.style.cursor='pointer';
+    c.dataset.status = c.innerText.includes('Requested')||c.innerText.includes('Already') ? 'friends' : 'all';
+    // 3. Tap profile popup
+    c.addEventListener('click', function(e){
+      if(e.target.innerText && e.target.innerText.includes('Add Friend')) return;
+      var m=document.getElementById('fr-modal');
+      if(!m){ m=document.createElement('div'); m.id='fr-modal'; m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999'; m.innerHTML=`<div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center"><div style="width:80px;height:80px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto" id="fr-av"></div><h3 id="fr-name" style="margin:12px 0 4px"></h3><p style="color:#666;font-size:13px">Member of LONMA Orbit</p><button onclick="document.getElementById('fr-modal').remove()" style="padding:10px 20px;border-radius:20px;border:0;background:#1877f2;color:#fff;width:100%">Close</button></div>`; document.body.appendChild(m); }
+      document.getElementById('fr-name').innerText=name;
+      document.getElementById('fr-av').innerText=name.charAt(0);
+    });
+    // 2. Instant Add
+    var btn = Array.from(c.querySelectorAll('a,button')).find(b=>b.innerText.includes('Add Friend'));
+    if(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        btn.innerText='Requested ✓'; btn.style.background='#e7f3ff'; btn.style.color='#1877f2';
+        c.dataset.status='req';
+        fetch(btn.href||'/friends/add?friend='+encodeURIComponent(name)).catch(()=>{});
+      });
+    }
+  });
+
+  function apply(){
+    var q=(document.getElementById('fr-search').value||'').toLowerCase();
+    var f=document.querySelector('.fr-btn.active')?.dataset.f || 'all';
+    var shown=0;
+    cards.forEach(c=>{
+      var okName=c.dataset.name.toLowerCase().includes(q);
+      var okF = f==='all' || (f==='friends' && c.dataset.status==='friends') || (f==='req' && c.dataset.status==='req');
+      // My Friends: for now show all that are not requested, Requests shows requested
+      if(f==='friends') okF = c.dataset.status!=='req';
+      c.style.display=(okName&&okF)?'':'none';
+      if(okName&&okF) shown++;
+    });
+    document.getElementById('fr-count').innerText=shown+' members shown';
+  }
+  document.getElementById('fr-search').addEventListener('input',apply);
+  document.querySelectorAll('.fr-btn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.fr-btn').forEach(x=>{x.classList.remove('active');x.style.background='#fff';x.style.color='#000'});
+    b.classList.add('active'); b.style.background='#1877f2'; b.style.color='#fff'; apply();
+  }));
+  document.querySelector('.fr-btn').classList.add('active');
+  apply();
+})();
+</script>
+"""
+            if '</body>' in html:
+                html = html.replace('</body>', js + '</body>')
+            else:
+                html = html + js
+            response.set_data(html)
+    except Exception as e:
+        print("friends_interactive error", e)
+    return response
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
