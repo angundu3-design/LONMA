@@ -695,7 +695,7 @@ def profile2(staff_no):
     return "<h2>Friends</h2><p>"+msg+"</p><form method='post'><input name='friend' placeholder='Friend Staff No' required> <button>Add Friend</button></form><ul>"+lis+"</ul><a href='/shareout'>Back</a>"
  @app.route("/add_staff", methods=["GET","POST"])
 def add_staff():
-    if request.method == "POST":
+if request.method == "POST":
         full_name = request.form.get('full_name','').strip()
         id_last4 = request.form.get('id_last4','').strip()
         if not full_name:
