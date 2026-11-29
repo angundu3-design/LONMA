@@ -806,14 +806,8 @@ def top_logos2(response):
 
 @app.route('/logo.png')
 def serve_logo():
-        if not os.path.exists('logo.png'):
-        return "", 404
-    return send_file('logo.png', mimetype='image/png')
-@app.route('/fig.png')
+    return send_file('logo.png', mimetype='image/png') if os.path.exists('logo.png') else ("", 404)
 def serve_fig():
-     if not os.path.exists('fig.png'):
-        return "", 404
-    return send_file('fig.png', mimetype='image/png')
-
+    return send_file('fig.png', mimetype='image/png') if os.path.exists('fig.png') else ("", 404)
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
