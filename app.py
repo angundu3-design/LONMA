@@ -358,9 +358,9 @@ def months_active(j):
  if (sy,sm)>(ey,em): return 0
  return (ey-sy)*12+(em-sm)+1
 def calc_shares():
- c=get_db();c.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'");c.commit()
- rows=c.execute("SELECT id, staff_no, full_names, project, email, month_joined FROM users").fetchall()
- close()
+ c=get_db()
+ try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined FROM users ORDER BY full_names").fetchall()
+ finally: c.close()
  out=[]
  for r in rows:
   mo=months_active(r["month_joined"]);out.append({"id":r["id"],"staff_no":r["staff_no"] or "","full_names":r["full_names"] or "","project":norm_project(r["project"]),"email":"","month_joined":r["month_joined"] or "","months":mo,"contribution":mo*MONTHLY_RATE,"share":0.0,"per_month":0.0})
@@ -383,7 +383,7 @@ def add_user(c,staff,names,project,month,father="",mother="",guardian="",spouse=
  if c.execute("SELECT id FROM users WHERE email=?",(email,)).fetchone(): email=f"member.{staff}@figbrands.co.ke"
  c.execute("INSERT INTO users (staff_no,full_names,project,email,password,api_key,month_joined,father_id,mother_id,guardian_id,spouse_id,kid1,kid2,kid3,kid4,kid5,photo) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(staff,names,project,email,generate_password_hash(staff),"fig_"+secrets.token_hex(12),clean(month),clean(father),clean(mother),clean(guardian),clean(spouse),clean(k1),clean(k2),clean(k3),clean(k4),clean(k5),photo));return True
 def init_db():
- c=get_db();c.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'");c.commit();c.execute('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, staff_no TEXT, full_names TEXT, project TEXT, email TEXT UNIQUE, password TEXT, role TEXT, phone TEXT, api_key TEXT, is_protected INTEGER DEFAULT 0, month_joined TEXT, father_id TEXT, mother_id TEXT, guardian_id TEXT, spouse_id TEXT, kid1 TEXT, kid2 TEXT, kid3 TEXT, kid4 TEXT, kid5 TEXT, photo TEXT)');c.execute('CREATE TABLE IF NOT EXISTS notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS support_msgs (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS community_posts (id INTEGER PRIMARY KEY AUTOINCREMENT, author_name TEXT, author_email TEXT, project TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS community_comments (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, author_name TEXT, author_email TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS community_likes (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, email TEXT, UNIQUE(post_id,email))');c.execute('CREATE TABLE IF NOT EXISTS community_bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, email TEXT, UNIQUE(post_id,email))')
+ c=get_db();c.execute('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, staff_no TEXT, full_names TEXT, project TEXT, email TEXT UNIQUE, password TEXT, role TEXT, phone TEXT, api_key TEXT, is_protected INTEGER DEFAULT 0, month_joined TEXT, father_id TEXT, mother_id TEXT, guardian_id TEXT, spouse_id TEXT, kid1 TEXT, kid2 TEXT, kid3 TEXT, kid4 TEXT, kid5 TEXT, photo TEXT)');c.execute('CREATE TABLE IF NOT EXISTS notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS support_msgs (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS community_posts (id INTEGER PRIMARY KEY AUTOINCREMENT, author_name TEXT, author_email TEXT, project TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS community_comments (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, author_name TEXT, author_email TEXT, msg TEXT, created TEXT)');c.execute('CREATE TABLE IF NOT EXISTS community_likes (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, email TEXT, UNIQUE(post_id,email))');c.execute('CREATE TABLE IF NOT EXISTS community_bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, email TEXT, UNIQUE(post_id,email))')
  for col in ["month_joined","father_id","mother_id","guardian_id","spouse_id","kid1","kid2","kid3","kid4","kid5","photo"]:
   try: c.execute(f"ALTER TABLE users ADD COLUMN {col} TEXT")
   except: pass
@@ -611,7 +611,7 @@ def fix_antonia():
 @app.route("/friends", methods=["GET", "POST"])
 def friends():
     c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg="";me=request.args.get("staff_no") or request.form.get("staff_no") or ""
-    
+    if not me: return "<div style='max-width:400px;margin:40px auto;padding:20px;font-family:sans-serif;background:#fff;border-radius:14px;text-align:center'><h2>Login with Staff No</h2><form><input name='staff_no' placeholder='Enter Staff No' required style='padding:10px;width:90%;border-radius:10px;border:1px solid #ddd'><br><br><button style='background:#1a73e8;color:#fff;border:0;padding:10px 20px;border-radius:20px;font-weight:700'>Continue</button></form></div>"
     if request.method=="POST":
         f=(request.form.get("friend") or "").strip()
         if f and f!=me:
