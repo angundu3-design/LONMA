@@ -1,1 +1,35 @@
+# --- LONMA LOGO TOP-RIGHT ---
+@app.after_request
+def lonma_logo_topright(response):
+    try:
+        if response.content_type.startswith('text/html'):
+            html = response.get_data(as_text=True)
+            js = """
+<script>
+(function(){
+  if(document.getElementById('lonma-logo')) return;
+  var img = document.createElement('img');
+  img.id='lonma-logo';
+  img.src='/logo.png';
+  img.style.cssText='width:44px;height:44px;border-radius:50%;object-fit:cover;position:fixed;top:8px;right:10px;z-index:9999;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);background:#0097b2';
+  img.onclick=function(){ window.location.href='/'; };
+  document.body.appendChild(img);
+  // hide old purple K circle if it overlaps
+  document.querySelectorAll('div').forEach(d=>{
+    if(d.innerText.trim()==='K' && d.style && d.style.borderRadius==='50%'){ d.style.display='none'; }
+  });
+})();
+</script>
+"""
+            if '</body>' in html:
+                html = html.replace('</body>', js + '</body>')
+            else:
+                html = html + js
+            response.set_data(html)
+    except Exception as e:
+        print("logo error", e)
+    return response
 
+@app.route('/logo.png')
+def serve_logo():
+    return send_file('logo.png', mimetype='image/png')
