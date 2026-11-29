@@ -608,8 +608,17 @@ def fix_antonia():
     con.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'")
     con.commit()
     con.close()
-@app.route("/friends")
+@app.route("/friends", methods=["GET", "POST"])
 def friends():
-    return "Friends feature coming soon. <a href='/shareout'>Back</a>"
+    c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg=""
+    if request.method=="POST":
+        f=clean(request.form.get("friend",""));me=session.get("staff_no") or session.get("user") or "me"
+        if f:
+            ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
+            ex2=c.execute("SELECT id FROM users WHERE staff_no=?", (f,)).fetchone()
+            msg="Already added." if ex else ("No user with that Staff No." if not ex2 else "Friend request sent.")
+            c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex and ex2 else None
+    rows=c.execute("SELECT * FROM friends ORDER BY id DESC").fetchall();lis="".join([f"<li>{r['me']} -> {r['friend']} - {r['status']}</li>" for r in rows])
+    return "<h2>Friends</h2><p>"+msg+"</p><form method='post'><input name='friend' placeholder='Friend Staff No' required> <button>Add Friend</button></form><ul>"+lis+"</ul><a href='/shareout'>Back</a>"
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
