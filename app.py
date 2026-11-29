@@ -612,7 +612,7 @@ def fix_antonia():
 def friends():
     c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg="";me=request.args.get("staff_no") or request.form.get("staff_no") or ""
     if not me: return "<div style='max-width:400px;margin:40px auto;padding:20px;font-family:sans-serif;background:#fff;border-radius:14px;text-align:center'><h2>Login with Staff No</h2><form><input name='staff_no' placeholder='Enter Staff No' required style='padding:10px;width:90%;border-radius:10px;border:1px solid #ddd'><br><br><button style='background:#1a73e8;color:#fff;border:0;padding:10px 20px;border-radius:20px;font-weight:700'>Continue</button></form></div>"
-         if not c.execute("SELECT staff_no FROM users WHERE staff_no=?", (me,)).fetchone(): return "Invalid Staff No - <a href='/friends'>Try Again</a>"
+    if not c.execute("SELECT staff_no FROM users WHERE staff_no=?", (me,)).fetchone(): return "Invalid Staff No - <a href='/friends'>Try Again</a>"
     if request.method=="POST":
         f=(request.form.get("friend") or "").strip()
         if f and f!=me:
