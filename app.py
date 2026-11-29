@@ -357,7 +357,7 @@ def months_active(j):
  if p and (p[0],p[1])>(sy,sm): sy,sm=p
  if (sy,sm)>(ey,em): return 0
  return (ey-sy)*12+(em-sm)+1
-  try:c.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'");c.commit()
+try:c.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'");c.commit()
   except:pass
  finally: c.close()
  out=[]
