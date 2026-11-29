@@ -473,7 +473,7 @@ def register_page():
     if request.method=="POST":
         d=request.form or request.get_json(silent=True) or {}
         c=get_db()
-        ok=add_user(c, d.get("staff_no",""), d.get("full_names",""), d.get("project",""), d.get("month_joined",""))
+        ok=add_user(c, d.get("staff_no",""), d.get("full_names",""), d.get("project",""), d.get("month_joined",""), d.get("photo",""))
         c.commit(); c.close()
         if request.is_json: return jsonify({"ok": ok})
         return redirect("/members")
