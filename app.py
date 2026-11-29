@@ -357,6 +357,9 @@ def months_active(j):
  if p and (p[0],p[1])>(sy,sm): sy,sm=p
  if (sy,sm)>(ey,em): return 0
  return (ey-sy)*12+(em-sm)+1
+def calc_shares():
+    c=get_db();c.execute("UPDATE users SET month_joined='June 2026' WHERE project='Antonia'");c.commit()
+    try: rows=c.execute("SELECT id, staff_no, full_names, project, email, month_joined FROM users").fetchall()
  finally: c.close()
  out=[]
  for r in rows:
