@@ -615,6 +615,26 @@ def friends():
         f=(request.form.get("friend") or "").strip()
         if f:
             ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
+            msg="Friend request sent." if not ex else "Already added."
+            c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex else None
+            c.commit() if not ex else None
+    users=c.execute("SELECT staff_no, full_names FROM users ORDER BY full_names").fetchall();mine=c.execute("SELECT friend FROM friends WHERE me=?", (me,)).fetchall();mine=[m['friend'] for m in mine]
+    def av(n):
+        p=[x[0] for x in n.split() if x][:2];return "".join(p).upper()
+    cards="".join([f"<div style='background:#fff;border-radius:14px;padding:12px;margin:10px 0;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)'><a href='/profile/{u['staff_no']}?email={me}' style='text-decoration:none'><div style='width:52px;height:52px;border-radius:50%;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px'>{av(u['full_names'])}</div></a><div style='flex:1'><a href='/profile/{u['staff_no']}?email={me}' style='text-decoration:none;color:#111;font-weight:700'>{u['full_names']}</a><div style='color:#666;font-size:13px'>{u['staff_no']} • View Profile</div></div>" + ("<span style='color:green;font-weight:700'>Added ✓</span>" if u['staff_no'] in mine else f"<form method='post' style='margin:0'><input type='hidden' name='email' value='{me}'><input type='hidden' name='friend' value='{u['staff_no']}'><button style='background:#1a73e8;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:700'>Add Friend</button></form>") + "</div>" for u in users])
+    return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:#f2f3f5;min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#1a73e8'>← Back</a></div>"
+@app.route("/profile/<staff_no>")
+def profile(staff_no):
+    c=get_db();u=c.execute("SELECT staff_no, full_names FROM users WHERE staff_no=?", (staff_no,)).fetchone()
+    if not u: return "Member not found <a href='/friends'>Back</a>"
+    me=request.args.get("email") or "me";fc=c.execute("SELECT COUNT(*) c FROM friends WHERE me=?", (staff_no,)).fetchone()['c']
+    ini="".join([x[0] for x in u['full_names'].split() if x][:2]).upper()
+    return f"<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:#f2f3f5;min-height:100vh;text-align:center'><div style='width:110px;height:110px;border-radius:50%;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;margin:20px auto'>{ini}</div><h2 style='margin:0'>{u['full_names']}</h2><p style='color:#666'>{u['staff_no']}</p><div style='background:#fff;border-radius:14px;padding:14px;display:flex;justify-content:space-around'><div><b>{fc}</b><br><small>Friends</small></div><div><b>Member</b><br><small>Lonma Orbit</small></div></div><br><a href='/friends?email={me}' style='background:#1a73e8;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:700'>Back to Friends</a></div>"
+    c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg="";me=request.args.get("email") or request.form.get("email") or "me"
+    if request.method=="POST":
+        f=(request.form.get("friend") or "").strip()
+        if f:
+            ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
             msg="Already added." if ex else "Friend request sent."
             c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex else None
             c.commit() if not ex else None
