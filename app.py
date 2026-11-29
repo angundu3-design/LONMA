@@ -613,7 +613,7 @@ def fix_antonia():
 @app.route("/friends", methods=["GET", "POST"])
 def friends():
     c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg="";me=request.args.get("staff_no") or request.form.get("staff_no") or ""
-        f=(request.form.get("friend") or "").strip()
+    f=(request.form.get("friend") or "").strip()
         if f and f!=me:
             ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
             msg="Friend request sent." if not ex else "Already added."
