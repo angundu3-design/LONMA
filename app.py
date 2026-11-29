@@ -808,7 +808,7 @@ def top_logos2(response):
 def serve_logo():
         if not os.path.exists('logo.png'):
         return "", 404
-    return send_file('fig.png', mimetype='image/png')
+    return send_file('logo.png', mimetype='image/png')
 @app.route('/fig.png')
 def serve_fig():
      if not os.path.exists('fig.png'):
