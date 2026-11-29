@@ -693,5 +693,37 @@ def profile2(staff_no):
             c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex and ex2 else None
     rows=c.execute("SELECT * FROM friends ORDER BY id DESC").fetchall();lis="".join([f"<li>{r['me']} -> {r['friend']} - {r['status']}</li>" for r in rows])
     return "<h2>Friends</h2><p>"+msg+"</p><form method='post'><input name='friend' placeholder='Friend Staff No' required> <button>Add Friend</button></form><ul>"+lis+"</ul><a href='/shareout'>Back</a>"
+ @app.route("/add_staff", methods=["GET","POST"])
+def add_staff():
+    if request.method == "POST":
+        full_name = request.form.get('full_name','').strip()
+        id_last4 = request.form.get('id_last4','').strip()
+        if not full_name:
+            return "Enter Full Name <br><a href='/add_staff'>Back</a>"
+        conn = sqlite3.connect("app.db")
+        cur = conn.cursor()
+        # check if already exists by name
+        cur.execute("SELECT staff_no FROM users WHERE LOWER(full_names)=?", (full_name.lower(),))
+        old = cur.fetchone()
+        if old:
+            conn.close()
+            return f"Already exists - Code is {old[0]} <br><a href='/add_staff'>Back</a>"
+        # generate new code = highest numeric code + 1
+        cur.execute("SELECT staff_no FROM users")
+        nums = []
+        for (c,) in cur.fetchall():
+            try: nums.append(int(str(c).split('-')[0]))
+            except: pass
+        new_code = str(max(nums)+1) if nums else "202901"
+        cur.execute("INSERT INTO users (staff_no, full_names) VALUES (?,?)", (new_code, full_name))
+        conn.commit(); conn.close()
+        return f"Added! {full_name} - Code: <b>{new_code}</b> <br><a href='/add_staff'>Add Another</a>"
+    return """<div style='max-width:400px;margin:40px auto;padding:20px;font-family:sans-serif;background:#fff;border-radius:14px;text-align:center'>
+    <h2>Add New Staff</h2>
+    <form method='POST'>
+    <input name='full_name' placeholder='Full Name as per ID' required style='padding:10px;width:90%;border-radius:10px;border:1px solid #ddd'><br><br>
+    <input name='id_last4' placeholder='Last 4 of ID (for checking only)' style='padding:10px;width:90%;border-radius:10px;border:1px solid #ddd'><br><br>
+    <button style='background:#1a73e8;color:#fff;border:0;padding:10px 20px;border-radius:20px;font-weight:700'>Generate Code & Add</button>
+    </form></div>"""
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
