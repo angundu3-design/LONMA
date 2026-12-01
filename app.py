@@ -361,8 +361,9 @@ def months_active(j):
  return (ey-sy)*12+(em-sm)+1
 def calc_shares():
  c=get_db()
-try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,father,mother,father_id_no,mother_id_no,guardian,guardian_id_no,spouse,spouse_id_no,k1,k2,k3,k4,k5,k1_cert,k2_cert,k3_cert,k4_cert,k5_cert FROM users ORDER BY full_names").fetchall()
- finally: c.close()
+try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined FROM users ORDER BY full_names").fetchall()
+except: rows=[]
+finally: c.close()
  out=[]
  for r in rows:
   mo=months_active(r["month_joined"]);out.append({"id":r["id"],"staff_no":r["staff_no"] or "","full_names":r["full_names"] or "","project":norm_project(r["project"]),"email":"","month_joined":r["month_joined"] or "","months":mo,"contribution":mo*MONTHLY_RATE,"share":0.0,"per_month":0.0})
