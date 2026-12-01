@@ -205,5 +205,28 @@ function filterMembers(q){
   });
 }
 </script>
+<div id="memberModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;overflow:auto">
+ <div style="background:#fff;margin:20px auto;padding:20px;border-radius:16px;max-width:500px">
+  <button onclick="document.getElementById('memberModal').style.display='none'" style="float:right;font-size:22px;border:none;background:none">✕</button>
+  <h2 id="mName"></h2>
+  <div id="mDetails"></div>
+ </div>
+</div>
+
+<script>
+function showMember(m){
+ document.getElementById('memberModal').style.display='block';
+ document.getElementById('mName').innerText = m.name || '';
+ let kids = m.kids || m.children || 'Not provided';
+ let spouse = m.spouse_name || m.spouse || 'Not provided';
+ let parents = m.parents || m.father_name || 'Not provided';
+ let guardian = m.guardian_name || m.guardian || 'Not provided';
+ document.getElementById('mDetails').innerHTML =
+  '<h3>👨‍👩‍👧 Spouse</h3><p>'+spouse+'</p>'+
+  '<h3>👶 Kids Data</h3><p>'+kids+'</p>'+
+  '<h3>👴 Parents</h3><p>'+parents+'</p>'+
+  '<h3>🛡️ Guardian</h3><p>'+guardian+'</p>';
+}
+</script>
 </body>
 </html>
