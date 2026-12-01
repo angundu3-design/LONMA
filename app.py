@@ -370,8 +370,8 @@ for r in rows:
 tm=sum(x["months"] for x in out);tc=sum(x["contribution"] for x in out);rate=DISTRIBUTABLE/tm if tm else 0
 for x in out: x["per_month"]=round(rate,2);x["share"]=round(x["months"]*rate,2)
 diff=round(DISTRIBUTABLE-sum(x["share"] for x in out),2)
-if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
- out.sort(key=lambda x:x["share"],reverse=True);return out,tc,tm,rate
+·if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
+·out.sort(key=lambda x:x["share"],reverse=True);return out,tc,tm,rate
 def get_db():
  c=sqlite3.connect(DB,timeout=10,check_same_thread=False,isolation_level=None);c.row_factory=sqlite3.Row
  try: c.execute("PRAGMA journal_mode=WAL;");c.execute("PRAGMA busy_timeout=10000;")
