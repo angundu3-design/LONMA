@@ -372,15 +372,6 @@ try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,fa
  if out and diff!=0: out.sort(key=lambda x:x["share"],reverse=True);out[0]["share"]=round(out[0]["share"]+diff,2)
  out.sort(key=lambda x:x["share"],reverse=True);return out,tc,tm,rate
 def get_db():
- def ensure_family_cols():
-    c=get_db()
-    try:
-        for col in ["father_id_no TEXT","mother_id_no TEXT","guardian_id_no TEXT","spouse_id_no TEXT","k1_cert TEXT","k2_cert TEXT","k3_cert TEXT","k4_cert TEXT","k5_cert TEXT"]:
-            try: c.execute(f"ALTER TABLE users ADD COLUMN {col}")
-            except: pass
-        c.commit()
-    finally: c.close()
-ensure_family_cols()
  c=sqlite3.connect(DB,timeout=10,check_same_thread=False,isolation_level=None);c.row_factory=sqlite3.Row
  try: c.execute("PRAGMA journal_mode=WAL;");c.execute("PRAGMA busy_timeout=10000;")
  except: pass
