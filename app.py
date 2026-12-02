@@ -382,7 +382,7 @@ def months_active(j):
  if (sy,sm)>(ey,em): return 0
  return (ey-sy)*12+(em-sm)+1
 def calc_shares():
-    v c=get_db()
+    c=get_db()
     try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined FROM users ORDER BY full_names").fetchall()
     except: rows=[]
     finally: c.close()
