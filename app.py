@@ -382,18 +382,18 @@ def months_active(j):
  if (sy,sm)>(ey,em): return 0
  return (ey-sy)*12+(em-sm)+1
 def calc_shares():
- c=get_db()
-try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined FROM users ORDER BY full_names").fetchall()
-except: rows=[]
-finally: c.close()
-out=[]
-for r in rows:
+    v c=get_db()
+    try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined FROM users ORDER BY full_names").fetchall()
+    except: rows=[]
+    finally: c.close()
+    out=[]
+    for r in rows:
  mo=months_active(r["month_joined"]);out.append({"id":r["id"],"staff_no":r["staff_no"] or "","full_names":r["full_names"] or "","project":norm_project(r["project"]),"email":"","month_joined":r["month_joined"] or "","months":mo,"contribution":mo*MONTHLY_RATE,"share":0.0,"per_month":0.0})
-tm=sum(x["months"] for x in out);tc=sum(x["contribution"] for x in out);rate=DISTRIBUTABLE/tm if tm else 0
-for x in out: x["per_month"]=round(rate,2);x["share"]=round(x["months"]*rate,2)
-diff=round(DISTRIBUTABLE-sum(x["share"] for x in out),2)
-if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
-out.sort(key=lambda x:x["share"],reverse=True);return out,tc,tm,rate
+    tm=sum(x["months"] for x in out);tc=sum(x["contribution"] for x in out);rate=DISTRIBUTABLE/tm if tm else 0
+    for x in out: x["per_month"]=round(rate,2);x["share"]=round(x["months"]*rate,2)
+    diff=round(DISTRIBUTABLE-sum(x["share"] for x in out),2)
+    if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
+    out.sort(key=lambda x:x["share"],reverse=True);return out,tc,tm,rate
 def get_db():
  c=sqlite3.connect(DB,timeout=10,check_same_thread=False,isolation_level=None);c.row_factory=sqlite3.Row
  try: c.execute("PRAGMA journal_mode=WAL;");c.execute("PRAGMA busy_timeout=10000;")
