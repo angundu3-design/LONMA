@@ -333,21 +333,6 @@ BENEFICIARIES = [
     {"code": "BEN-013", "name": "Sherine Atieno Otieno", "project": "Antonia", "reason": "Mother-Death", "date": "Nov-2026", "amount": 40000, "transaction": 100},
     {"code": "BEN-014", "name": "Brenda Achieng", "project": "TF", "reason": "Mother-Death", "date": "Nov-2026", "amount": 40000, "transaction": 100},
 ]
-    {"code": "BEN-001", "name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000, "transaction": 100},
-    {"code": "BEN-002", "name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000, "transaction": 100},
-    {"code": "BEN-003", "name": "SUSAN NDUNGU", "project": "TF", "reason": "Death-Father", "date": "Jan-26", "amount": 40000, "transaction": 100},
- ]
-    {"code": "BEN-004", "name": "Irene Wairimu", "project": "Java", "reason": "Death-Guardian", "date": "May-26", "amount": 40000, "transaction": 100},
-    {"code": "BEN-005", "name": "Mercy Mwende", "project": "GCB", "reason": "Loss of earning", "date": "May-26", "amount": 11075, "transaction": 100},
-    {"code": "BEN-006", "name": "Damarais Muyoka", "project": "TF", "reason": "Death-Father", "date": "May-26", "amount": 40000, "transaction": 100},
-    {"code": "BEN-007", "name": "Ruth Amollo Nyangun", "project": "", "reason": "Death-Father", "date": "Jun-26", "amount": 40000, "transaction": 100},
-    {"code": "BEN-008", "name": "Sheila Okomo", "project": "TF", "reason": "Loss of earning", "date": "May", "amount": 9000, "transaction": 100},
-    {"code": "BEN-009", "name": "Sheila Okomo", "project": "TF", "reason": "Loss of earning", "date": "June", "amount": 9000, "transaction": 100},
-    {"code": "BEN-010", "name": "UNKNOWN - fill name", "project": "TF", "reason": "Death-Father", "date": "", "amount": 40000, "transaction": 100},
-    {"code": "BEN-011", "name": "Vivian Moraa", "project": "Java", "reason": "Loss of earning", "date": "", "amount": 11000, "transaction": 100},
-    {"code": "BEN-012", "name": "Hannah Wanjiku", "project": "TF", "reason": "Death-Father", "date": "17th Aug", "amount": 40000, "transaction": 100},
-    {"code": "BEN-013", "name": "Sherine Atieno Otieno", "project": "Antonia", "reason": "Mother-Death", "date": "Nov-2026", "amount": 40000, "transaction": 100},
-    {"code": "BEN-014", "name": "Brenda Achieng", "project": "TF", "reason": "Mother-Death", "date": "Nov-2026", "amount": 40000, "transaction": 100},
  HISTORY = [
     {"code": "HIST-001", "category": "Bank Transactions", "detail": "288 x 50.00", "amount": 14400, "transaction": 0},
     {"code": "HIST-002", "category": "Bank Transactions", "detail": "Transfer of 673270.00", "amount": 466, "transaction": 0},
