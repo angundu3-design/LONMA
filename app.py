@@ -333,11 +333,11 @@ BENEFICIARIES = [
     {"code": "BEN-013", "name": "Sherine Atieno Otieno", "project": "Antonia", "reason": "Mother-Death", "date": "Nov-2026", "amount": 40000, "transaction": 100},
     {"code": "BEN-014", "name": "Brenda Achieng", "project": "TF", "reason": "Mother-Death", "date": "Nov-2026", "amount": 40000, "transaction": 100},
 ]
- HISTORY = [
-    {"code": "HIST-001", "category": "Bank Transactions", "detail": "288 x 50.00", "amount": 14400, "transaction": 0},
-    {"code": "HIST-002", "category": "Bank Transactions", "detail": "Transfer of 673270.00", "amount": 466, "transaction": 0},
-    {"code": "HIST-003", "category": "Fares", "detail": "Fares total - 24 members", "amount": 33500, "transaction": 2400},
-    {"code": "HIST-004", "category": "Beneficiaries", "detail": "14 beneficiaries paid", "amount": 419075, "transaction": 1400},
+HISTORY = [
+   {"code": "HIST-001", "category": "Bank Transactions", "detail": "288 x 50.00", "amount": 14400, "transaction": 0},
+   {"code": "HIST-002", "category": "Bank Transactions", "detail": "Transfer of 673270.00", "amount": 466, "transaction": 0},
+   {"code": "HIST-003", "category": "Fares", "detail": "Fares total - 24 members", "amount": 33500, "transaction": 2400},
+   {"code": "HIST-004", "category": "Beneficiaries", "detail": "14 beneficiaries paid", "amount": 419075, "transaction": 1400},
 ]
 GRAND_TOTAL = 1240900
 TOTAL_EXPENDITURES = 471241
