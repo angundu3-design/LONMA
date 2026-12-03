@@ -342,7 +342,7 @@ HISTORY = [
 GRAND_TOTAL = 1240900
 TOTAL_EXPENDITURES = 471241
 BALANCE = 769659
-PERIODS=[{"label":"Oct 2024 - Dec 2025","total":1404000,"beneficiaries":463000,"fares":31625,"detail":"Pwani 310,500 | Java 123,600 | SC Johnson 139,200 | Kaysalt 72,900 | Kanji 12,600 | HQ 15,900 | GCB-MT 69,900 | TF-WS 71,100 | TF-LM 173,100 | TF-MT 259,500 | Kenafric 96,900 | GCB-TDs 51,000 | LAB 7,800"},{"label":"Dec 2025 - Nov 2026","total":1240900,"beneficiaries":419075,"fares":33500,"detail":"Bank 14866 | Fares 33500+2400 | Beneficiaries 419075+1400 | Expenditures 471241 | Balance 769659"
+PERIODS=[{"label":"Oct 2024 - Dec 2025","total":1404000,"beneficiaries":463000,"fares":31625,"detail":"Pwani 310,500 | Java 123,600 | SC Johnson 139,200 | Kaysalt 72,900 | Kanji 12,600 | HQ 15,900 | GCB-MT 69,900 | TF-WS 71,100 | TF-LM 173,100 | TF-MT 259,500 | Kenafric 96,900 | GCB-TDs 51,000 | LAB 7,800"},{"label":"Dec 2025 - Nov 2026","total":1240900,"beneficiaries":419075,"fares":33500,"detail":"Bank 14866 | Fares 33500+2400 | Beneficiaries 419075+1400 | Expenditures 471241 | Balance 769659"}]
 SEED_DATA=[tuple((l.split('|')+['']*13)[:13]) for l in SEED_TXT.strip().splitlines()]
 def clean(v):
  if v is None: return ""
