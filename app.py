@@ -14,7 +14,7 @@ def norm_project(p):
  up=" ".join(p.upper().split())
  if up in PMAP: return PMAP[up]
  return PMAP.get(p.title(),p or "Pwani Oil Products")
-ADMIN_KEY=os.environ.get("ADMIN_KEY","lonma_api_key_12345").strip();ADMIN_EMAIL=os.environ.get("ADMIN_EMAIL","marlonkikuyu@gmail.com").strip().lower();ADMIN_PASS=os.environ.get("ADMIN_PASS","admin123")
+ADMIN_KEY=os.environ.get("ADMIN_KEY","lonma_api_key_12345").strip();ADMIN_EMAIL = "marlonkikuyu@gmail.com"  def is_admin():     return session.get("user_email", "").lower() == ADMIN_EMAIL  def admin_only():     if not is_admin():         return "Only admin can make changes", 403;ADMIN_PASS=os.environ.get("ADMIN_PASS","admin123")
 BF=int(os.environ.get("BF","855759"));RESERVE=int(os.environ.get("RESERVE","250000"));DISTRIBUTABLE=BF-RESERVE;MONTHLY_RATE=300;PERIOD_START=(2025,12);PERIOD_END=(2026,11)
 SEED_TXT='''202731|Pwani Oil Products|2025|Angela Nyaguthii Gathege|Philip Gathege|Elizabeth Wanjiru||||||
 202863|Pwani Oil Products|2025|Peter Olonde|6600561|0745115734||41572317|67272316||||
