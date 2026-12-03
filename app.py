@@ -920,5 +920,31 @@ def member_login_api():
         return jsonify({"key": user["api_key"], "role": user["role"]})
     finally:
         conn.close()
+     # CREATE ACCOUNT - PUBLIC
+@app.route("/create-account")
+def create_account_page():
+    html = """<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>Create Account - F.I.G BRANDS</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:420px;margin:30px auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px'><h2>Create Account</h2><p style='font-size:13px;color:#64748b'>Join F.I.G BRANDS Welfare System</p><label>Full Names *</label><br><input id='full_names' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Email *</label><br><input id='email' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Phone</label><br><input id='phone' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Staff No</label><br><input id='staff_no' placeholder='e.g. FIG/001' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Project</label><br><input id='project' placeholder='e.g. Pwani, Java House' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Password *</label><br><input id='password' type='password' style='width:100%;height:38px;margin:6px 0;padding:0 10px'><br><button onclick='doCreate()' style='width:100%;height:40px;background:#0f2a4a;color:#fff;border:none;border-radius:8px;margin-top:14px'>Create Account</button><p id='msg' style='font-size:12px;text-align:center'></p><p style='font-size:13px;text-align:center'>Already have account? <a href='/login'>Login</a></p></div><script>async function doCreate(){let d={full_names:document.getElementById('full_names').value,email:document.getElementById('email').value,phone:document.getElementById('phone').value,staff_no:document.getElementById('staff_no').value,project:document.getElementById('project').value,password:document.getElementById('password').value};let r=await fetch('/api/create-account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();let m=document.getElementById('msg');m.textContent=j.error||j.message;m.style.color=r.ok?'green':'red';if(r.ok)setTimeout(()=>location.href='/login',800);}</script></body></html>"""
+    return render_template_string(html)
+
+@app.route("/api/create-account", methods=["POST"])
+def api_create_account():
+    data = request.get_json(silent=True)
+    if not data or not data.get("email") or not data.get("password") or not data.get("full_names"):
+        return jsonify({"error": "Full names, email and password required"}), 400
+    conn = get_db()
+    try:
+        if conn.execute("SELECT id FROM users WHERE email=?", (data["email"],)).fetchone():
+            return jsonify({"error": "Email already registered - please Login"}), 400
+        api_key = "fig_" + secrets.token_hex(16)
+        conn.execute("BEGIN IMMEDIATE")
+        conn.execute("INSERT INTO users (staff_no,full_names,project,email,password,phone,role,api_key) VALUES (?,?,?,?,?,?,?,?)", (data.get("staff_no",""), data.get("full_names",""), data.get("project","HQ"), data["email"], generate_password_hash(data["password"]), data.get("phone",""), "Member", api_key))
+        conn.execute("COMMIT")
+        return jsonify({"message": "Account created! Now login."}), 201
+    except Exception as e:
+        try: conn.execute("ROLLBACK")
+        except: pass
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
