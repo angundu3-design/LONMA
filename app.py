@@ -321,6 +321,7 @@ BENEFICIARIES = [
     {"code": "BEN-001", "name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000, "transaction": 100},
     {"code": "BEN-002", "name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000, "transaction": 100},
     {"code": "BEN-003", "name": "SUSAN NDUNGU", "project": "TF", "reason": "Death-Father", "date": "Jan-26", "amount": 40000, "transaction": 100},
+ ]
     {"code": "BEN-004", "name": "Irene Wairimu", "project": "Java", "reason": "Death-Guardian", "date": "May-26", "amount": 40000, "transaction": 100},
     {"code": "BEN-005", "name": "Mercy Mwende", "project": "GCB", "reason": "Loss of earning", "date": "May-26", "amount": 11075, "transaction": 100},
     {"code": "BEN-006", "name": "Damarais Muyoka", "project": "TF", "reason": "Death-Father", "date": "May-26", "amount": 40000, "transaction": 100},
