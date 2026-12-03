@@ -317,6 +317,35 @@ with open('tfmt_seed.txt','w') as f:
 print(f"Done - {len(out)} lines ready in tfmt_seed.txt")
 print("Check for duplicate codes before pasting!")
 # BENEFICIARIES - from sheet, 14 records
+# === PROJECTS - Dec 2025 to Oct 2026 - Total 990900 / 3303 transactions ===
+PROJECT_TOTALS={"Pwani":220200,"Java House":106200,"SC Johnson":101400,"Kanji":9900,"HQ":14100,"GCB-MT":56700,"TF-WS":49200,"TF-LM":122400,"TF-MT":236100,"GCB-TDs":41100,"Higchem":30000,"Antonia":3600}
+PROJECT_TRANSACTIONS={"Pwani":734,"Java House":354,"SC Johnson":338,"Kanji":33,"HQ":47,"GCB-MT":189,"TF-WS":164,"TF-LM":408,"TF-MT":787,"GCB-TDs":137,"Higchem":100,"Antonia":12}
+PROJECT_MONTHLY={"Pwani":[21000,20400,21300,21000,21300,21600,21300,21600,20700,15300,14700],"Java House":[9000,9600,9900,9900,9600,9300,9600,9300,9900,9900,10200],"SC Johnson":[10500,9600,10200,9900,9900,9300,8400,8700,8700,8100,8100],"Kanji":[900,900,900,900,900,900,900,900,900,900,900],"HQ":[1200,1200,1200,1200,1200,1200,1200,1200,1500,1500,1500],"GCB-MT":[4500,4500,4800,4800,4800,4500,6000,5100,6000,5700,6000],"TF-WS":[4800,5100,4800,4800,4800,4500,4500,4200,3900,3900,3900],"TF-LM":[12300,12300,11700,11700,12600,9300,9000,9900,10200,12000,11400],"TF-MT":[19800,20700,21900,22200,21300,21300,21900,21900,22200,21900,21000],"GCB-TDs":[2700,3000,3000,3300,3600,3600,3600,3600,4800,5100,4800],"Higchem":[0,0,0,0,0,4800,5100,5100,5400,4800,4800],"Antonia":[0,0,0,0,0,0,900,900,600,600,600]}
+PROJECT_MONTHS=["DEC","JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT"]
+PROJECTS_TOTAL=990900
+PROJECTS_TRANSACTIONS_TOTAL=3303
+# === FARES - Total 33500 + 2400 = 35900 ===
+FARES_LIST=[{"name":"EUNICE MAKONA","phone":"0714910135","amount":1200,"transactions":100},{"name":"HELLEN ONYANGO","phone":"724570228","amount":1200,"transactions":100},{"name":"CAREN CHONGE","phone":"710427468","amount":900,"transactions":100},{"name":"ANTONY MWENDIA","phone":"","amount":1500,"transactions":100},{"name":"GLADYS NYAGA","phone":"","amount":1500,"transactions":100},{"name":"Marlon K. Ang'undu","phone":"","amount":1200,"transactions":100},{"name":"Gladys Wambaire Kinuthia","phone":"","amount":1200,"transactions":100},{"name":"Evapertual Wambui","phone":"","amount":1200,"transactions":100},{"name":"Catheine Ogutu","phone":"","amount":1700,"transactions":100},{"name":"Ebby Lomoi","phone":"","amount":1700,"transactions":100},{"name":"Jackline Ayiga","phone":"","amount":1700,"transactions":100},{"name":"Esther Marenya","phone":"","amount":1600,"transactions":100},{"name":"George Odhiambo","phone":"","amount":1400,"transactions":100},{"name":"Kiplimo","phone":"","amount":4200,"transactions":100},{"name":"Maureen Njeri Kamunyu","phone":"","amount":1500,"transactions":100},{"name":"Eunice Wairimu","phone":"","amount":2000,"transactions":100},{"name":"Victoria Wangechi Mugwe","phone":"","amount":2000,"transactions":100},{"name":"Names","phone":"","amount":500,"transactions":100},{"name":"Marlon K. Ang'undu","phone":"","amount":600,"transactions":100},{"name":"Patrick Macharia Mugo","phone":"","amount":600,"transactions":100},{"name":"Stepheny Keziah Wambui Mwangi","phone":"","amount":600,"transactions":100},{"name":"Catherine Awino Agutu","phone":"","amount":2400,"transactions":100},{"name":"Damaris Muyoki Wekesa","phone":"","amount":600,"transactions":100},{"name":"Benta Achieng Muruka","phone":"","amount":500,"transactions":100}]
+FARES_TOTAL=33500
+FARES_TRANSACTIONS=2400
+FARES_WITH_TRANSACTIONS=35900
+# === BENEFICIARIES - Total 419075 + 1400 = 420475 ===
+BENEFICIARIES_LIST=[{"code":"BEN-001","name":"ROSE Lumonya SAIDI","project":"POPL","reason":"Death-Father","date":"Dec-25","amount":40000,"transactions":100},{"code":"BEN-002","name":"Nostar","project":"TF","reason":"Loss of earning","date":"Dec-25","amount":19000,"transactions":100},{"code":"BEN-003","name":"SUSAN NDUNGU","project":"TF","reason":"Death-Father","date":"Jan-26","amount":40000,"transactions":100},{"code":"BEN-004","name":"Irene Wairimu","project":"Java","reason":"Death-Guardian","date":"May-26","amount":40000,"transactions":100},{"code":"BEN-005","name":"Mercy Mwende","project":"GCB","reason":"Loss of earning","date":"May-26","amount":11075,"transactions":100},{"code":"BEN-006","name":"Damarais Muyoka","project":"TF","reason":"Death-Father","date":"May-26","amount":40000,"transactions":100},{"code":"BEN-007","name":"Ruth Amollo Nyangun","project":"","reason":"Death-Father","date":"Jun-26","amount":40000,"transactions":100},{"code":"BEN-008","name":"Sheila Okomo","project":"TF","reason":"Loss of earning","date":"May","amount":9000,"transactions":100},{"code":"BEN-009","name":"Sheila Okomo","project":"TF","reason":"Loss of earning","date":"June","amount":9000,"transactions":100},{"code":"BEN-010","name":"","project":"TF","reason":"Death-Father","date":"","amount":40000,"transactions":100},{"code":"BEN-011","name":"Vivian Moraa","project":"Java","reason":"Loss of earning","date":"","amount":11000,"transactions":100},{"code":"BEN-012","name":"Hannah Wanjiku","project":"TF","reason":"Death-Father","date":"17th August","amount":40000,"transactions":100},{"code":"BEN-013","name":"Sherine Atieno Otieno","project":"Antonia","reason":"Mother-Death","date":"Nov. 2026","amount":40000,"transactions":100},{"code":"BEN-014","name":"Brenda Achieng","project":"TF","reason":"Mother-Death","date":"Nov. 2026","amount":40000,"transactions":100}]
+BENEFICIARIES_TOTAL=419075
+BENEFICIARIES_TRANSACTIONS=1400
+BENEFICIARIES_WITH_TRANSACTIONS=420475
+# === BANK / TRANSFER / EXPENDITURES ===
+BANK_TRANSACTIONS_COUNT=288
+BANK_TRANSACTIONS_FEE=50
+BANK_TRANSACTIONS_TOTAL=14400
+TRANSFER_AMOUNT=673270
+TRANSFER_TRANSACTIONS=466
+TRANSFER_FEE=466
+BANK_TOTAL=14866
+EXPENDITURES=471241
+GRAND_TOTAL_2026=1240900
+BALANCE_BF=769659
+BALANCE_END_YR=519659
 BENEFICIARIES = [
     {"code": "BEN-001", "name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000, "transaction": 100},
     {"code": "BEN-002", "name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000, "transaction": 100},
