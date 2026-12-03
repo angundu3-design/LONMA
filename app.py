@@ -886,5 +886,38 @@ def serve_logo():
     return send_file('logo.png', mimetype='image/png') if os.path.exists('logo.png') else ("", 404)
 def serve_fig():
     return send_file('fig.png', mimetype='image/png') if os.path.exists('fig.png') else ("", 404)
+ # MEMBER LOGIN
+@app.route("/login")
+def member_login_page():
+    html = """<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>Member Login - LONMA</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:400px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px'><h3>Member Login</h3><label>Email</label><br><input id='email' style='width:100%;height:38px;margin:6px 0 12px;padding:0 10px'><br><label>Password</label><br><input id='pass' type='password' style='width:100%;height:38px;margin:6px 0;padding:0 10px'><br><button onclick='login()' style='width:100%;height:38px;background:#0f172a;color:#fff;border:none;border-radius:8px;margin-top:12px'>Login</button><p id='msg' style='color:red;font-size:12px;text-align:center'></p><p style='font-size:12px;text-align:center;color:#64748b'>Admin? <a href='/admin'>Login here</a></p></div><script>async function login(){let e=document.getElementById('email').value;let p=document.getElementById('pass').value;let r=await fetch('/api/member/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});let j=await r.json();if(r.ok){location.href='/member/dashboard?key='+j.key;}else{document.getElementById('msg').textContent=j.error;}}</script></body></html>"""
+    return render_template_string(html)
+
+@app.route("/member/dashboard")
+def member_dashboard():
+    key = request.args.get("key")
+    conn = get_db()
+    try:
+        user = conn.execute("SELECT id,staff_no,full_names,project,month_year_joined,email,phone,role FROM users WHERE api_key=?", (key,)).fetchone()
+        if not user:
+            return redirect("/login")
+        u = dict(user)
+        html = f"""<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>My Page - LONMA</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:500px;margin:20px auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px'><h3>Welcome, {u['full_names']}</h3><p style='color:#64748b;font-size:13px'>Staff No: <b>{u['staff_no']}</b> | Project: <b>{u['project']}</b></p><p style='font-size:13px'>Joined: {u['month_year_joined'] or ''}<br>Email: {u['email']}<br>Phone: {u['phone'] or ''}<br>Role: {u['role'] or 'Member'}</p><a href='/members' style='display:block;text-align:center;background:#0f172a;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:16px'>View All Members</a><a href='/login' style='display:block;text-align:center;padding:10px;color:#dc2626;text-decoration:none'>Logout</a></div></body></html>"""
+        return render_template_string(html)
+    finally:
+        conn.close()
+
+@app.route("/api/member/login", methods=["POST"])
+def member_login_api():
+    data = request.get_json(silent=True)
+    if not data:
+        return jsonify({"error": "Invalid"}), 400
+    conn = get_db()
+    try:
+        user = conn.execute("SELECT password,api_key,role FROM users WHERE email=?", (data.get("email"),)).fetchone()
+        if not user or not check_password_hash(user["password"], data.get("password","")):
+            return jsonify({"error": "Invalid credentials - check email / password"}), 401
+        return jsonify({"key": user["api_key"], "role": user["role"]})
+    finally:
+        conn.close()
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
