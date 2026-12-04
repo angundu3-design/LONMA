@@ -2,7 +2,71 @@ from flask import Flask,request,jsonify,render_template_string,redirect,send_fil
 import sqlite3,os,secrets,io,re
 from werkzeug.security import generate_password_hash,check_password_hash
 app=Flask(__name__);DB="lonma.db"
-PROJECTS=["Antonia","GCB-MT","GCB-TDs","Higchem","HQ","Java House","Kanji","Pwani Oil Products","SC Johnson","TF WSL","TF-LM","TF-MT"]
+PERIOD_START = "2025-12-01"
+PERIOD_END = "2026-11-30"
+PERIOD_LABEL = "Dec 2025 - Nov 2026"
+BF = 857559
+RESERVE = 250000
+END_YR = 607559
+TO_SHARE = 607559
+GRAND_TOTAL = 1328800
+EXPENDITURES = 471241
+BENEFICIARIES_TOTAL = 419075
+BENEFICIARIES_TRANSACTIONS = 1400
+FARES_TOTAL = 33500
+FARES_TRANSACTIONS = 2400
+PROJECTS = ["Antonia","GCB-MT","GCB-TDs","Higchem","HQ","Java House","Kanji","Pwani Oil Products","SC Johnson","TF-WS","TF-LM","TF-MT"]
+PROJECTS_DATA = [
+    {"name": "Pwani", "values": [21000, 20400, 21300, 21000, 21300, 21600, 21300, 21600, 20700, 15300, 14700, 14700]},
+    {"name": "Java House", "values": [9000, 9600, 9900, 9900, 9600, 9300, 9600, 9300, 9900, 9900, 10200, 10200]},
+    {"name": "SC Johnson", "values": [10500, 9600, 10200, 9900, 9900, 9300, 9400, 8700, 8100, 8100, 8100, 8100]},
+    {"name": "Kanji", "values": [900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900]},
+    {"name": "HQ", "values": [1200, 1200, 1200, 1200, 1200, 1200, 1200, 1200, 1500, 1500, 1500, 1500]},
+    {"name": "Gcb - MT", "values": [4500, 4500, 4800, 4800, 4800, 4500, 6000, 5100, 6000, 5700, 6000, 6000]},
+    {"name": "TF-WS", "values": [4800, 5100, 4800, 4800, 4800, 4500, 4500, 4200, 3900, 3900, 3900, 3900]},
+    {"name": "TF-LM", "values": [12300, 12300, 11700, 11700, 12600, 9300, 9900, 9900, 10200, 12000, 11400, 11400]},
+    {"name": "TF - MT", "values": [19800, 20700, 21900, 22200, 21300, 21300, 21300, 21300, 22200, 21900, 21300, 21300]},
+    {"name": "Gcb-TDs", "values": [2700, 3000, 3000, 3300, 3600, 3600, 3600, 3600, 4800, 5100, 4800, 4800]},
+    {"name": "Higchem", "values": [0, 0, 0, 0, 0, 4800, 5100, 5100, 5400, 4800, 4800, 4800]},
+    {"name": "Antonia", "values": [0, 0, 0, 0, 0, 900, 900, 600, 600, 600, 600]},
+]
+MONTHS = ["DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV"]
+MONTH_TOTALS = [86700, 87300, 89700, 89700, 90000, 90300, 92400, 92400, 94800, 89700, 87900, 87900]
+BENEFICIARIES = [
+    {"name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000, "transactions": 100},
+    {"name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000, "transactions": 100},
+    {"name": "SUSAN NDUNGU", "project": "TF", "reason": "Death-Father", "date": "Jan-26", "amount": 40000, "transactions": 100},
+    {"name": "Irene Wairimu", "project": "Java", "reason": "Death-Guardian", "date": "May-26", "amount": 40000, "transactions": 100},
+    {"name": "Mercy Mwende", "project": "GCB", "reason": "Loss of earning", "date": "May-26", "amount": 11075, "transactions": 100},
+    {"name": "Damarais Muyoka", "project": "TF", "reason": "Death-Father", "date": "May-26", "amount": 40000, "transactions": 100},
+    {"name": "Ruth Amollo Onyangun", "project": "TF", "reason": "Death-Father", "date": "Jun-26", "amount": 40000, "transactions": 100},
+    {"name": "Sheila Okomo", "project": "TF", "reason": "Loss of earning", "date": "May", "amount": 9000, "transactions": 100},
+    {"name": "Sheila Okomo", "project": "TF", "reason": "Loss of earning", "date": "June", "amount": 9000, "transactions": 100},
+    {"name": "Vivian Moraa", "project": "Java", "reason": "Loss of earning", "date": "TF", "amount": 11000, "transactions": 100},
+    {"name": "Hannah Wanjiku", "project": "TF", "reason": "Death-Father", "date": "17th Augus", "amount": 40000, "transactions": 100},
+    {"name": "Sherline Atieno Otieno", "project": "Antonia", "reason": "Mother-Death", "date": "Nov. 2026", "amount": 40000, "transactions": 100},
+    {"name": "Brenda Achieng", "project": "TF", "reason": "Mother-Death", "date": "Nov. 2026", "amount": 40000, "transactions": 100},
+]
+def get_stats():
+    return {
+        "bf": BF,
+        "reserve": RESERVE,
+        "end_yr": END_YR,
+        "to_share": TO_SHARE,
+        "grand_total": GRAND_TOTAL,
+        "expenditures": EXPENDITURES,
+        "beneficiaries_total": BENEFICIARIES_TOTAL,
+        "beneficiaries_transactions": BENEFICIARIES_TRANSACTIONS,
+        "fares_total": FARES_TOTAL,
+        "fares_transactions": FARES_TRANSACTIONS,
+        "projects": PROJECTS_DATA,
+        "months": MONTHS,
+        "month_totals": MONTH_TOTALS,
+        "beneficiaries": BENEFICIARIES,
+        "period_label": PERIOD_LABEL,
+        "period_start": PERIOD_START,
+        "period_end": PERIOD_END,
+    }
 PWANI_LOGO="https://africasustainabilitymatters.com/wp-content/uploads/2020/03/Pwani-logo-585x390.png"
 JAVA_LOGO="https://files.startupranking.com/startup/thumb/63544_1f9d3a70b8f51acd40ff73fd3e16bdefdfa00adc_java-house_l.jpg"
 SCJ_LOGO="https://bhp-plus.pl/usr/s.c.-johnson-logo.png"
