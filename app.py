@@ -28,7 +28,11 @@ def get_distributable(total_balance):
     return max(distributable, 0)
 def admin_only():
     if not is_admin():
-        return "Only admin can make changes", 403
+       # BF & END YR Update
+BF = 769659  # Brought Forward - total from last year
+RESERVE = RESERVE_AMOUNT  # 250000 - stays in account
+END_YR = BF - RESERVE  # 519659 - to share
+TO_SHARE = END_YR
 BF=int(os.environ.get("BF","855759"));RESERVE=int(os.environ.get("RESERVE","250000"));DISTRIBUTABLE=BF-RESERVE;MONTHLY_RATE=300;PERIOD_START=(2025,12);PERIOD_END=(2026,11)
 SEED_TXT='''202731|Pwani Oil Products|2025|Angela Nyaguthii Gathege|Philip Gathege|Elizabeth Wanjiru||||||
 202863|Pwani Oil Products|2025|Peter Olonde|6600561|0745115734||41572317|67272316||||
