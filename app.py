@@ -13,6 +13,7 @@ def norm_project(p):
  if p in PMAP: return PMAP[p]
  up=" ".join(p.upper().split())
  if up in PMAP: return PMAP[up]
+  
  return PMAP.get(p.title(),p or "Pwani Oil Products")
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "lonma_api_key_12345").strip()
 ADMIN_EMAIL = "marlonkikuyu@gmail.com"
@@ -20,7 +21,11 @@ ADMIN_PASS = os.environ.get("ADMIN_PASS", "admin123")
 
 def is_admin():
     return session.get("user_email", "").lower() == ADMIN_EMAIL
+RESERVE_AMOUNT = 250000
 
+def get_distributable(total_balance):
+    distributable = total_balance - RESERVE_AMOUNT
+    return max(distributable, 0)
 def admin_only():
     if not is_admin():
         return "Only admin can make changes", 403
