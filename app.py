@@ -625,10 +625,10 @@ def download_shareout():
  shares,tc,tm,rate=calc_shares()
  from openpyxl import Workbook
  from openpyxl.styles import Font,PatternFill,Alignment
- wb=Workbook();ws=wb.active;ws.title="Share-Out";ws.append(["F.I.G BRANDS WELFARE - SHARE-OUT SCHEDULE"]);ws.append(["BF less 250,000 shared per month"]);ws.append([f"BF: {BF:,} | Retained: {RESERVE:,} | To Share: {DISTRIBUTABLE:,} | Total Months: {tm} | Value of One Month: {rate:,.2f} | Total Contributions: {tc:,}"]);ws.append([]);ws.append(["#","Staff No","Full Names","Project","Date Joined","Months","Contribution","Share Payable"])
+ ...ws.append(["#","Staff No","Full Names","Project","Months","Contribution","Share Payable","Date Joined"])
  for c in ws[5]: c.font=Font(bold=True,color="FFFFFF");c.fill=PatternFill("solid",fgColor="0F2A44");c.alignment=Alignment(horizontal="center")
  for i,x in enumerate(shares,1): ws.append([i,x["staff_no"],x["full_names"],x["project"],x["month_joined"],x["months"],x["contribution"],round(x["share"],2)])
- ws.append([]);ws.append(["","","","","","TOTAL",tc,round(sum(x["share"] for x in shares),2)]);ws.append(["","","","","","RETAINED","",RESERVE]);ws.append(["","","","","","BF","",round(sum(x["share"] for x in shares),2)+RESERVE]);ws.freeze_panes="A6";ws.auto_filter.ref=ws.dimensions
+ ws.append([i,x["staff_no"],x["full_names"],x["project"],x["months"],x["contribution"],round(x["share"],2),x["month_joined"]])
  for col,w in zip("ABCDEFGH",[6,14,30,22,14,18,20,20]): ws.column_dimensions[col].width=w
  out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="FIG_BRANDS_Share_Out_Schedule.xlsx")
 @app.route("/members")
