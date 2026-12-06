@@ -33,21 +33,8 @@ PROJECTS_DATA = [
 ]
 MONTHS = ["DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV"]
 MONTH_TOTALS = [86700, 87300, 89700, 89700, 90000, 90300, 92400, 92400, 94800, 89700, 87900, 87900]
-BENEFICIARIES = [
-    {"name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000, "transactions": 100},
-    {"name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000, "transactions": 100},
-    {"name": "SUSAN NDUNGU", "project": "TF", "reason": "Death-Father", "date": "Jan-26", "amount": 40000, "transactions": 100},
-    {"name": "Irene Wairimu", "project": "Java", "reason": "Death-Guardian", "date": "May-26", "amount": 40000, "transactions": 100},
-    {"name": "Mercy Mwende", "project": "GCB", "reason": "Loss of earning", "date": "May-26", "amount": 11075, "transactions": 100},
-    {"name": "Damarais Muyoka", "project": "TF", "reason": "Death-Father", "date": "May-26", "amount": 40000, "transactions": 100},
-    {"name": "Ruth Amollo Onyangun", "project": "TF", "reason": "Death-Father", "date": "Jun-26", "amount": 40000, "transactions": 100},
-    {"name": "Sheila Okomo", "project": "TF", "reason": "Loss of earning", "date": "May", "amount": 9000, "transactions": 100},
-    {"name": "Sheila Okomo", "project": "TF", "reason": "Loss of earning", "date": "June", "amount": 9000, "transactions": 100},
-    {"name": "Vivian Moraa", "project": "Java", "reason": "Loss of earning", "date": "TF", "amount": 11000, "transactions": 100},
-    {"name": "Hannah Wanjiku", "project": "TF", "reason": "Death-Father", "date": "17th Augus", "amount": 40000, "transactions": 100},
-    {"name": "Sherline Atieno Otieno", "project": "Antonia", "reason": "Mother-Death", "date": "Nov. 2026", "amount": 40000, "transactions": 100},
-    {"name": "Brenda Achieng", "project": "TF", "reason": "Mother-Death", "date": "Nov. 2026", "amount": 40000, "transactions": 100},
-]
+    ben_rows="".join([f"<tr><td>{b['name']}</td><td>{b['project']}</td><td>{b['reason']}</td><td>{b['date']}</td><td>KES {b['amount']:,}</td></tr>" for b in BENEFICIARIES])
+    body+=f'<div class="card"><h2>Beneficiaries - Total KES 419,075</h2><table><tr><th>Name</th><th>Project</th><th>Reason</th><th>Date</th><th>Amount</th></tr>{ben_rows}</table></div>'
 def get_stats():
     return {
         "bf": BF,
