@@ -34,6 +34,9 @@ PROJECTS_DATA = [
 MONTHS = ["DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV"]
 MONTH_TOTALS = [86700, 87300, 89700, 89700, 90000, 90300, 92400, 92400, 94800, 89700, 87900, 87900]
   BENEFICIARIES = [
+    {"name": "ROSE Lumonya SAIDI", "project": "POPL", ...},
+    {"name": "Nostar", ...},
+]
     {"name": "ROSE Lumonya SAIDI", ...},
     ...
 ]
