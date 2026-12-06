@@ -33,7 +33,10 @@ PROJECTS_DATA = [
 ]
 MONTHS = ["DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV"]
 MONTH_TOTALS = [86700, 87300, 89700, 89700, 90000, 90300, 92400, 92400, 94800, 89700, 87900, 87900]
-    ben_rows="".join([f"<tr><td>{b['name']}</td><td>{b['project']}</td><td>{b['reason']}</td><td>{b['date']}</td><td>KES {b['amount']:,}</td></tr>" for b in BENEFICIARIES])
+  BENEFICIARIES = [
+    {"name": "ROSE Lumonya SAIDI", ...},
+    ...
+]
     body+=f'<div class="card"><h2>Beneficiaries - Total KES 419,075</h2><table><tr><th>Name</th><th>Project</th><th>Reason</th><th>Date</th><th>Amount</th></tr>{ben_rows}</table></div>'
 def get_stats():
     return {
@@ -584,9 +587,11 @@ def policies_page(): return redirect("/terms")
 @app.route("/breakdown")
 def breakdown_page(): return redirect("/breakdown2")
 @app.route("/breakdown2")
-def breakdown2_page():
- h="<div class='eyebrow'>History</div><h1>Full History</h1>"
- for p in PERIODS: h+=f"<div class='card'><h3>{p['label']}</h3><div class='row'><span>Contributions</span><b>KES {p.get('total',0):,}</b></div><div class='row'><span>Beneficiaries</span><b>KES {p.get('beneficiaries',0):,}</b></div><div class='row'><span>Fares</span><b>KES {p.get('fares',0):,}</b></div><p>{p.get('detail','')}</p></div>"
+def index():
+    body='''<div class="eyebrow">...'''
+    ben_rows="".join([f"<tr><td>{b['name']}</td><td>{b['project']}</td><td>{b['reason']}</td><td>{b['date']}</td><td>KES {b['amount']:,}</td></tr>" for b in BENEFICIARIES])
+    body+=f'<div class="card"><h2>Beneficiaries - Total KES 419,075</h2><table><tr><th>Name</th><th>Project</th><th>Reason</th><th>Date</th><th>Amount</th></tr>{ben_rows}</table></div>'
+    return shell("Overview",body)
  return shell("History",h)
 @app.route("/community")
 def community_page():
