@@ -33,7 +33,7 @@ PROJECTS_DATA = [
 ]
 MONTHS = ["DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV"]
 MONTH_TOTALS = [86700, 87300, 89700, 89700, 90000, 90300, 92400, 92400, 94800, 89700, 87900, 87900]
- BENEFICIARIES = [
+BENEFICIARIES = [
     {"name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000},
     {"name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000},
     {"name": "SUSAN NDUNGU", "project": "TF", "reason": "Death-Father", "date": "Jan-26", "amount": 40000},
