@@ -100,7 +100,7 @@ END_YR = BF - RESERVE
 TO_SHARE = END_YR
 PERIOD_START = (2025, 1)
 PERIOD_END = (2025, 12)
-MONTHLY_RATE = 2000
+MONTHLY_RATE = 300
 END_YR = BF - RESERVE  # 519659 - to share
 SEED_TXT='''202731|Pwani Oil Products|2025|Angela Nyaguthii Gathege|Philip Gathege|Elizabeth Wanjiru||||||
 202863|Pwani Oil Products|2025|Peter Olonde|6600561|0745115734||41572317|67272316||||
