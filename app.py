@@ -619,7 +619,7 @@ def download_shareout():
  shares,tc,tm,rate=calc_shares()
  from openpyxl import Workbook
  from openpyxl.styles import Font,PatternFill,Alignment
- ...ws.append(["#","Staff No","Full Names","Project","Months","Contribution","Share Payable","Date Joined"])
+ wb=Workbook();ws=wb.active;ws.append(["#","Staff No","Full Names","Project","Months","Contribution","Share Payable","Date Joined"])
  for c in ws[5]: c.font=Font(bold=True,color="FFFFFF");c.fill=PatternFill("solid",fgColor="0F2A44");c.alignment=Alignment(horizontal="center")
  for i,x in enumerate(shares,1): ws.append([i,x["staff_no"],x["full_names"],x["project"],x["month_joined"],x["months"],x["contribution"],round(x["share"],2)])
  ws.append([i,x["staff_no"],x["full_names"],x["project"],x["months"],x["contribution"],round(x["share"],2),x["month_joined"]])
