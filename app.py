@@ -408,7 +408,53 @@ PROJECT_TOTALS={"Pwani":220200,"Java House":106200,"SC Johnson":101400,"Kanji":9
 PROJECT_TRANSACTIONS={"Pwani":734,"Java House":354,"SC Johnson":338,"Kanji":33,"HQ":47,"GCB-MT":189,"TF-WS":164,"TF-LM":408,"TF-MT":787,"GCB-TDs":137,"Higchem":100,"Antonia":12}
 PROJECT_MONTHLY={"Pwani":[21000,20400,21300,21000,21300,21600,21300,21600,20700,15300,14700],"Java House":[9000,9600,9900,9900,9600,9300,9600,9300,9900,9900,10200],"SC Johnson":[10500,9600,10200,9900,9900,9300,8400,8700,8700,8100,8100],"Kanji":[900,900,900,900,900,900,900,900,900,900,900],"HQ":[1200,1200,1200,1200,1200,1200,1200,1200,1500,1500,1500],"GCB-MT":[4500,4500,4800,4800,4800,4500,6000,5100,6000,5700,6000],"TF-WS":[4800,5100,4800,4800,4800,4500,4500,4200,3900,3900,3900],"TF-LM":[12300,12300,11700,11700,12600,9300,9000,9900,10200,12000,11400],"TF-MT":[19800,20700,21900,22200,21300,21300,21900,21900,22200,21900,21000],"GCB-TDs":[2700,3000,3000,3300,3600,3600,3600,3600,4800,5100,4800],"Higchem":[0,0,0,0,0,4800,5100,5100,5400,4800,4800],"Antonia":[0,0,0,0,0,0,900,900,600,600,600]}
 PROJECT_MONTHS=["DEC","JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT"]
-# UNIFORM FOR 2025 AND 2026
+# SHAREOUT - 2025 AND BELOW = 11 MONTHS, 2026 = PRO-RATED BY JOIN MONTH
+TOTAL_MEMBERS = 271
+MONTHLY_CONTRIBUTION = 300
+FULL_MONTHS = 11  # JAN - NOV, drop DEC
+
+# 2025 and below = full
+EXPECTED_2025_AND_BELOW = FULL_MONTHS * MONTHLY_CONTRIBUTION  # 11 * 300 = 3300
+
+# 2026 joiners - JAN upto now = JAN-NOV = 11 months max
+# Joined JAN = 11, FEB = 10, MAR = 9, APR = 8, MAY = 7, JUN = 6
+# JUL = 5, AUG = 4, SEP = 3, OCT = 2, NOV = 1, DEC = 0
+MONTHS_FOR_2026_JOINERS = {
+    1: 11,   # JAN
+    2: 10,   # FEB
+    3: 9,    # MAR
+    4: 8,    # APR
+    5: 7,    # MAY
+    6: 6,    # JUN
+    7: 5,    # JUL
+    8: 4,    # AUG
+    9: 3,    # SEP
+    10: 2,   # OCT
+    11: 1,   # NOV
+    12: 0,   # DEC
+}
+
+def months_for_member(join_year, join_month, shareout_year):
+    # Joined in 2026, shareout for 2025 = 0, not yet joined
+    if join_year == 2026 and shareout_year == 2025:
+        return 0
+    # Joined 2025 and below = full 11 months, for both 2025 and 2026
+    if join_year <= 2025:
+        return FULL_MONTHS
+    # Joined in 2026, shareout for 2026 = pro-rated
+    if join_year == 2026 and shareout_year == 2026:
+        return MONTHS_FOR_2026_JOINERS.get(join_month, 0)
+    return 0
+
+def expected_for_member(join_year, join_month, shareout_year):
+    months = months_for_member(join_year, join_month, shareout_year)
+    return months * MONTHLY_CONTRIBUTION
+
+# Examples
+# Joined 2024 -> 2025: 3300, 2026: 3300, Total: 6600
+# Joined 2025 -> 2025: 3300, 2026: 3300, Total: 6600
+# Joined MAR 2026 -> 2025: 0, 2026: 2700, Total: 2700
+# Joined SEP 2026 -> 2025: 0, 2026: 900, Total: 900
 TOTAL_MEMBERS = 271
 MONTHS_PER_YEAR = 11
 MONTHLY_CONTRIBUTION = 300
