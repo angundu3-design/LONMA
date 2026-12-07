@@ -608,10 +608,23 @@ def shareout_page(): shares,tc,tm,rate=calc_shares();ts=sum(x["share"] for x in 
 def download_shareout(): shares,tc,tm,rate=calc_shares();from openpyxl import Workbook;from openpyxl.styles import Font,PatternFill,Alignment;wb=Workbook();ws=wb.active;ws.title="Share-Out";ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"]);[setattr(c,"font",Font(bold=True,color="FFFFFF")) or setattr(c,"fill",PatternFill("solid",fgColor="0F2A44")) or setattr(c,"alignment",Alignment(horizontal="center",vertical="center")) for c in ws[1]];[ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["share"],2),round(x["contribution"],2)]) for i,x in enumerate(shares,1)];[setattr(ws.column_dimensions[col],"width",w) for col,w in zip("ABCDEFG",[6,14,30,16,12,16,16])];out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="shareout.xlsx")
 @app.route('/register', methods=['GET', 'POST'])
 def register():
-    ...
-
+    if request.method == "POST":
+        d = request.form or request.get_json(silent=True) or {}
+        full_name = (d.get("full_name") or "").strip()
+        email = (d.get("email") or "").strip().lower()
+        pw = d.get("password") or ""
+        if not full_name or not email or not pw:
+            return shell("Register", '<p style="color:red">Fill all fields.</p><form method="post"><input name="full_name" placeholder="Full Name" required><br><br><input name="email" placeholder="Email" required><br><br><input type="password" name="password" placeholder="Password" required><br><br><button>Register</button></form><p><a href="/login">Login</a></p>')
+        try:
+            c = get_db()
+            c.execute("INSERT INTO users (full_name, email, password, role) VALUES (?,?,?,?)", (full_name, email, generate_password_hash(pw), "Member"))
+            c.commit()
+            c.close()
+        except Exception as e:
+            return shell("Register", f'<p>Email already exists: {e}</p><p><a href="/register">Try again</a></p>')
+        return redirect('/login')
+    return shell("Register", '<form method="post"><input name="full_name" placeholder="Full Name" required><br><br><input name="email" placeholder="Email" required><br><br><input type="password" name="password" placeholder="Password" required><br><br><button>Register</button></form><p><a href="/login">Login</a></p>')
 @app.route("/login", methods=["GET", "POST"])
-    @app.route("/login", methods=["GET","POST"])
 def login_page():
     if request.method=="POST":
         d=request.form or request.get_json(silent=True) or {}
