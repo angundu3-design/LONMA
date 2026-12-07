@@ -417,36 +417,47 @@ FULL_MONTHS = 11  # JAN - NOV, drop DEC
 EXPECTED_2025_AND_BELOW = FULL_MONTHS * MONTHLY_CONTRIBUTION  # 11 * 300 = 3300
 
 # 2026 joiners - JAN upto now = JAN-NOV = 11 months max
-# Joined JAN = 11, FEB = 10, MAR = 9, APR = 8, MAY = 7, JUN = 6
-# JUL = 5, AUG = 4, SEP = 3, OCT = 2, NOV = 1, DEC = 0
-MONTHS_FOR_2026_JOINERS = {
-    1: 11,   # JAN
-    2: 10,   # FEB
-    3: 9,    # MAR
-    4: 8,    # APR
-    5: 7,    # MAY
-    6: 6,    # JUN
-    7: 5,    # JUL
-    8: 4,    # AUG
-    9: 3,    # SEP
-    10: 2,   # OCT
-    11: 1,   # NOV
-    12: 0,   # DEC
-    }
+# =================================================
+# SHAREOUT TABLE - IN THIS FORMAT
+# Joined 2026 | Months | Expected
+# Joined 2025 and below = 11 / 3300 for both 2025 and 2026
+# =================================================
 
+MONTHLY_CONTRIBUTION = 300
+# SHAREOUT TABLE - IN THIS FORMAT
+# Joined 2026 | Months | Expected
+SHAREOUT_2026_TABLE = [
+    {"joined": "JAN 2026", "months": 11, "expected": 3300},
+    {"joined": "FEB 2026", "months": 10, "expected": 3000},
+    {"joined": "MAR 2026", "months": 9,  "expected": 2700},
+    {"joined": "APR 2026", "months": 8,  "expected": 2400},
+    {"joined": "MAY 2026", "months": 7,  "expected": 2100},
+    {"joined": "JUN 2026", "months": 6,  "expected": 1800},
+    {"joined": "JUL 2026", "months": 5,  "expected": 1500},
+    {"joined": "AUG 2026", "months": 4,  "expected": 1200},
+    {"joined": "SEP 2026", "months": 3,  "expected": 900},
+    {"joined": "OCT 2026", "months": 2,  "expected": 600},
+    {"joined": "NOV 2026", "months": 1,  "expected": 300},
+    {"joined": "DEC 2026", "months": 0,  "expected": 0},
+]
+
+# Joined 2025 and below = 11 / 3300 for both 2025 and 2026
 def months_for_member(join_year, join_month, shareout_year):
+    # 2025 and below = always 11 months
+    if join_year <= 2025:
+        return 11
+    # 2026 joiner, 2025 shareout = 0 (not yet joined)
     if join_year == 2026 and shareout_year == 2025:
         return 0
-    if join_year <= 2025:
-        return FULL_MONTHS
+    # 2026 joiner, 2026 shareout = 12 - join_month
+    # JAN = 11, FEB = 10 ... NOV = 1, DEC = 0
     if join_year == 2026 and shareout_year == 2026:
-        return MONTHS_FOR_2026_JOINERS.get(join_month, 0)
-    return 0
+        return 12 - join_month
+    return 11
+
 def expected_for_member(join_year, join_month, shareout_year):
     months = months_for_member(join_year, join_month, shareout_year)
     return months * MONTHLY_CONTRIBUTION
-
-def months_for_member(join_year, join_month, shareout_year):
     # Joined in 2026, shareout for 2025 = 0, not yet joined
     if join_year == 2026 and shareout_year == 2025:
         return 0
