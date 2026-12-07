@@ -1032,10 +1032,6 @@ def api_create_account():
         return jsonify({"error": str(e)}), 400
     finally:
         conn.close()
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
-    import json as _json
-
 @app.route("/members")
 def members_page():
     data, tc, tm, rate = calc_shares()
@@ -1075,7 +1071,6 @@ def members_page():
     filterM();
     </script>'''
     return shell("Members", body)
-    @app.route("/shareout")
 @app.route("/shareout")
 def shareout_clean():
     data, tc, tm, rate = calc_shares()
