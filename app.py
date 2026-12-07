@@ -606,27 +606,47 @@ def community_page():
 def shareout_page(): shares,tc,tm,rate=calc_shares();ts=sum(x["share"] for x in shares);h=f"<div class='eyebrow'>Share-Out . Dec 2025 - Sep 2026</div><h1>Share-Out</h1><div class='hero'><div class='lbl'>AMOUNT TO SHARE</div><div class='big'>KES {ts:,.2f}</div></div>";h+=f"<div class='card'><div class='toolbar'><div><h2>Member Share-Out Schedule</h2><p class='muted'>Based on {tc} total contributions &bull; {tm} member-months &bull; KES {rate:.2f} per month</p></div><div class='toolbar-actions'><button class='btn ghost' onclick='window.print()'>Print</button></div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Share Out</th><th class='num'>Contribution</th></tr></thead><tbody>";h+="".join(f"<tr data-search='{x['staff_no']+' '+x['project'].lower()}'><td>{i}</td><td><img src=\"{PWANI_LOGO if x['project']=='Pwani Oil Products' else (JAVA_LOGO if x['project']=='Java House' else (SCJ_LOGO if x['project']=='SC Johnson' else (HIGHCHEM_LOGO if x['project']=='Higchem' else '')))}\" style=\"width:30px;height:30px;border-radius:999px;object-fit:cover;border:1px solid #eee;vertical-align:middle;margin-right:8px\"><b>{x['full_names']}</b><div style='font-size:11px;color:#667085'>Staff: {x['staff_no']}</div></td><td>{x['month_joined'] or ''}</td><td class='num'>{x['months']}</td><td class='num'><b>KES {x['share']:.2f}</b></td><td class='num'>KES {x['contribution']:.2f}</td></tr>" for i,x in enumerate(shares,1));h+="</tbody></table></div></div><script>function fil(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('#shareBody tr').forEach(r=>{r.style.display=r.getAttribute('data-search').includes(q)?'':'none'})}</script>";return shell("Share-Out",h)
 @app.route("/download/shareout")
 def download_shareout(): shares,tc,tm,rate=calc_shares();from openpyxl import Workbook;from openpyxl.styles import Font,PatternFill,Alignment;wb=Workbook();ws=wb.active;ws.title="Share-Out";ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"]);[setattr(c,"font",Font(bold=True,color="FFFFFF")) or setattr(c,"fill",PatternFill("solid",fgColor="0F2A44")) or setattr(c,"alignment",Alignment(horizontal="center",vertical="center")) for c in ws[1]];[ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["share"],2),round(x["contribution"],2)]) for i,x in enumerate(shares,1)];[setattr(ws.column_dimensions[col],"width",w) for col,w in zip("ABCDEFG",[6,14,30,16,12,16,16])];out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="shareout.xlsx")
-@app.route('/register', methods=['GET', 'POST'])
 def register():
+    STYLE = """<style>
+    .auth-wrap{max-width:420px;margin:32px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-family:system-ui}
+    .auth-wrap h2{margin:0 0 4px;font-size:24px;color:#0f2040}
+    .auth-wrap p.sub{color:#667085;margin:0 0 18px;font-size:14px}
+    .auth-wrap label{font-size:13px;font-weight:600;color:#344054;display:block;margin:14px 0 6px}
+    .auth-wrap input{width:100%;padding:12px 14px;border:1px solid #d0d5dd;border-radius:10px;font-size:15px;box-sizing:border-box}
+    .auth-wrap input:focus{outline:none;border-color:#0f2040}
+    .btn-primary{width:100%;padding:13px;border:0;border-radius:10px;background:#0f2040;color:#fff;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
+    .btn-google{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+    .divider{display:flex;align-items:center;gap:12px;color:#98a2b3;font-size:13px;margin:18px 0}
+    .divider:before,.divider:after{content:"";flex:1;height:1px;background:#eaecf0}
+    .auth-wrap .foot{text-align:center;margin-top:16px;font-size:14px}
+    .auth-wrap .foot a{color:#0f2040;font-weight:700}
+    </style>"""
+    FORM = """<div class="auth-wrap">
+    <h2>Create your account</h2><p class="sub">Join F.I.G Brands Welfare System</p>
+    <a href="/auth/google"><button type="button" class="btn-google"><img src="https://www.google.com/favicon.ico" width="18"> Continue with Google</button></a>
+    <div class="divider">or with email</div>
+    <form method="post">
+    <label>Full Name</label><input name="full_name" placeholder="e.g. Mary Atieno" required>
+    <label>Email</label><input name="email" type="email" placeholder="you@example.com" required>
+    <label>Password</label><input name="password" type="password" placeholder="Min. 6 characters" required>
+    <button class="btn-primary">Create Account</button>
+    </form>
+    <p class="foot">Already have an account? <a href="/login">Log in</a></p></div>"""
     if request.method == "POST":
         d = request.form or request.get_json(silent=True) or {}
         full_name = (d.get("full_name") or "").strip()
         email = (d.get("email") or "").strip().lower()
         pw = d.get("password") or ""
         if not full_name or not email or not pw:
-            return shell("Register", '<p style="color:red">Fill all fields.</p><form method="post"><input name="full_name" placeholder="Full Name" required><br><br><input name="email" placeholder="Email" required><br><br><input type="password" name="password" placeholder="Password" required><br><br><button>Register</button></form><p><a href="/login">Login</a></p>')
+            return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Fill all fields.</p></div>' + FORM)
         try:
             c = get_db()
             c.execute("INSERT INTO users (full_name, email, password, role) VALUES (?,?,?,?)", (full_name, email, generate_password_hash(pw), "Member"))
-            c.commit()
-            c.close()
+            c.commit(); c.close()
         except Exception as e:
-            return shell("Register", f'<p>Email already exists: {e}</p><p><a href="/register">Try again</a></p>')
+            return shell("Register", STYLE + f'<div class="auth-wrap"><p style="color:red">Email already exists.</p></div>' + FORM)
         return redirect('/login')
-    return shell("Register", '<form method="post"><input name="full_name" placeholder="Full Name" required><br><br><input name="email" placeholder="Email" required><br><br><input type="password" name="password" placeholder="Password" required><br><br><button>Register</button></form><p><a href="/login">Login</a></p>')
-@app.route("/login", methods=["GET", "POST"])
-def login_page():
-    if request.method=="POST":
+    return shell("Register", STYLE + FORM)   if request.method=="POST":
         d=request.form or request.get_json(silent=True) or {}
         email=(d.get("email") or "").strip().lower(); pw=d.get("password") or ""
         c=get_db(); u=c.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone(); c.close()
