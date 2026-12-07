@@ -604,27 +604,27 @@ def community_page():
  return shell("Community",body)
 @app.route("/shareout")
 def shareout_page():
- shares,tc,tm,rate=calc_shares();ts=sum(x["share"] for x in shares)
- h=f"<div class='eyebrow'>Share-Out · Dec 2025 — Sep 2026</div><h1>Share-Out</h1><div class='hero'><div class='lbl'>AMOUNT TO SHARE</div><h1>KES 605,759</h1><p>1 month = KES {rate:,.2f} · Shares KES {ts:,.2f} + Retained 250,000 = BF 855,759</p></div><div class='grid' style='margin-top:14px'><div class='kpi'><div>Members</div><h2>{len(shares)}</h2></div><div class='kpi'><div>Total Months</div><h2>{tm}</h2></div><div class='kpi'><div>Total Contributions</div><h2>KES {tc:,}</h2></div><div class='kpi'><div>Total Shares</div><h2>KES {ts:,.2f}</h2></div></div>"
-h+=f"<div class='card'><div class='toolbar'><div><h2>Member Share-Out Schedule</h2><p class='muted'>Based on {tc} total contributions &bull; {tm} member-months &bull; KES {rate:.2f} per month</p></div><div class='toolbar-actions'><button class='btn ghost' onclick='window.print()'>Print</button></div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Share Out</th><th class='num'>Contribution</th></tr></thead><tbody>"
-for i,x in enumerate(shares,1):
-    lu=PWANI_LOGO if x['project']=='Pwani Oil Products' else (JAVA_LOGO if x['project']=='Java House' else (SCJ_LOGO if x['project']=='SC Johnson' else (HIGHCHEM_LOGO if x['project']=='Higchem' else '')))
-    logo=f'<img src="{lu}" style="width:30px;height:30px;border-radius:999px;object-fit:cover;border:1px solid #eee;vertical-align:middle;margin-right:8px">'
-    pc='pwani' if x['project']=='Pwani Oil Products' else ('java' if x['project']=='Java House' else ('scj' if x['project']=='SC Johnson' else 'highchem'))
-    h+=f"<tr data-search='{x['staff_no']+' '+x['project'].lower()}'><td>{i}</td><td>{logo}<b>{x['full_names']}</b><div style='font-size:11px;color:#667085'>Staff: {x['staff_no']}</div></td><td>{x['month_joined'] or ''}</td><td class='num'>{x['months']}</td><td class='num'><b>KES {x['share']:.2f}</b></td><td class='num'>KES {x['contribution']:.2f}</td></tr>"
- h+="</tbody></table></div></div><script>function fil(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('#shareBody tr').forEach(r=>{r.style.display=r.getAttribute('data-search').includes(q)?'':'none'})}</script>"
- return shell("Share-Out",h)
+     shares,tc,tm,rate=calc_shares();ts=sum(x["share"] for x in shares)
+    h=f"<div class='eyebrow'>Share-Out . Dec 2025 - Sep 2026</div><h1>Share-Out</h1><div class='hero'><div class='lbl'>AMOUNT TO SHARE</div><div class='big'>KES {ts:,.2f}</div></div>"
+    h+=f"<div class='card'><div class='toolbar'><div><h2>Member Share-Out Schedule</h2><p class='muted'>Based on {tc} total contributions &bull; {tm} member-months &bull; KES {rate:.2f} per month</p></div><div class='toolbar-actions'><button class='btn ghost' onclick='window.print()'>Print</button></div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Share Out</th><th class='num'>Contribution</th></tr></thead><tbody>"
+    for i,x in enumerate(shares,1):
+        lu=PWANI_LOGO if x['project']=='Pwani Oil Products' else (JAVA_LOGO if x['project']=='Java House' else (SCJ_LOGO if x['project']=='SC Johnson' else (HIGHCHEM_LOGO if x['project']=='Higchem' else '')))
+        logo=f'<img src="{lu}" style="width:30px;height:30px;border-radius:999px;object-fit:cover;border:1px solid #eee;vertical-align:middle;margin-right:8px">'
+        pc='pwani' if x['project']=='Pwani Oil Products' else ('java' if x['project']=='Java House' else ('scj' if x['project']=='SC Johnson' else 'highchem'))
+        h+=f"<tr data-search='{x['staff_no']+' '+x['project'].lower()}'><td>{i}</td><td>{logo}<b>{x['full_names']}</b><div style='font-size:11px;color:#667085'>Staff: {x['staff_no']}</div></td><td>{x['month_joined'] or ''}</td><td class='num'>{x['months']}</td><td class='num'><b>KES {x['share']:.2f}</b></td><td class='num'>KES {x['contribution']:.2f}</td></tr>"
+    h+="</tbody></table></div></div><script>function fil(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('#shareBody tr').forEach(r=>{r.style.display=r.getAttribute('data-search').includes(q)?'':'none'})}</script>"
+    return shell("Share-Out",h)
 @app.route("/download/shareout")
 def download_shareout():
- shares,tc,tm,rate=calc_shares()
- from openpyxl import Workbook
- ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"])
- wb=Workbook();ws=wb.active;ws.append(["#","Staff No","Full Names","Project","Months","Contribution","Share Payable","Date Joined"])
- for c in ws[5]: c.font=Font(bold=True,color="FFFFFF");c.fill=PatternFill("solid",fgColor="0F2A44");c.alignment=Alignment(horizontal="center")
- for i,x in enumerate(shares,1): ws.append([i,x["staff_no"],x["full_names"],x["project"],x["month_joined"],x["months"],x["contribution"],round(x["share"],2)])
- ws.append([i,x["staff_no"],x["full_names"],x["project"],x["months"],x["contribution"],round(x["share"],2),x["month_joined"]])
- for col,w in zip("ABCDEFGH",[6,14,30,22,14,18,20,20]): ws.column_dimensions[col].width=w
- out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="FIG_BRANDS_Share_Out_Schedule.xlsx")
+    shares,tc,tm,rate=calc_shares()
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    wb=Workbook();ws=wb.active;ws.title="Share-Out"
+    ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"])
+    for c in ws[1]: c.font=Font(bold=True,color="FFFFFF");c.fill=PatternFill("solid",fgColor="0F2A44");c.alignment=Alignment(horizontal="center",vertical="center")
+    for i,x in enumerate(shares,1): ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["share"],2),round(x["contribution"],2)])
+    for col,w in zip("ABCDEFG",[6,14,30,16,12,16,16]): ws.column_dimensions[col].width=w
+    out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="shareout.xlsx")
 @app.route("/members")
 def members_page():
     body='''<div class="eyebrow">Directory - F.I.G Brands Welfare</div><h1>Members</h1><p id="memberCountLabel" style="color:#6B7280"></p><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="input" id="q" placeholder="Search by name, staff or project" oninput="fil()" style="flex:1;min-width:200px"><select class="input" id="projFilter" onchange="fil()" style="max-width:220px"><option value="">All Projects</option>''' + ''.join([f'<option>{p}</option>' for p in PROJECTS]) + '''</select></div><div id="membersList" style="margin-top:14px"></div></div><script>let ALL=[];async function loadM(){let r=await fetch('/api/members');let d=await r.json();ALL=d.members;document.getElementById('memberCountLabel').textContent=ALL.length+' members - '+d.projects_total+' projects';fil()}function fil(){let q=document.getElementById('q').value.toLowerCase();let pf=document.getElementById('projFilter').value;let h='';ALL.filter(m=>(!q||(m.full_names+' '+m.staff_no+' '+m.project).toLowerCase().includes(q))&&(!pf||m.project.toLowerCase().replace(/[^a-z0-9]/g,'')==pf.toLowerCase().replace(/[^a-z0-9]/g,''))).forEach(m=>{h+='<div class="mcard"><div class="mhead"><div class="mavatar"><div class="mavatarCircle">'+m.full_names.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()+'</div></div><div class="minfo"><div class="mname">'+m.full_names+'</div><div class="memail">'+m.email+'</div><div class="mchips"><span class="pill">'+m.project+'</span><span class="mstatus"><i></i>Active</span></div></div></div><div class="mdetails"><div class="mdetail"><span>Staff No</span><b>'+m.staff_no+'</b></div><div class="mdetail"><span>Joined</span><b>'+(m.month_joined||'-')+'</b></div><div class="mdetail"><span>Project</span><b>'+m.project+'</b></div><div class="mdetail"><span>Months</span><b>'+m.months+'</b></div><div class="mdetail full"><span>Share Payable</span><b>KES '+m.share.toLocaleString(undefined,{minimumFractionDigits:2})+'</b></div></div></div>'});document.getElementById('membersList').innerHTML=h||'No members found';}loadM();</script>'''
