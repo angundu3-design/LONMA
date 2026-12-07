@@ -646,7 +646,7 @@ def register():
         except Exception as e:
             return shell("Register", STYLE + f'<div class="auth-wrap"><p style="color:red">Email already exists.</p></div>' + FORM)
         return redirect('/login')
-      if request.method == "POST":
+          return shell("Register", STYLE + FORM)
     # ... your existing register POST code here ...
     return shell("Register", STYLE + FORM)
 return shell("Register", STYLE + FORM)
