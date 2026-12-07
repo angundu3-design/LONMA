@@ -1075,3 +1075,25 @@ def members_page():
     filterM();
     </script>'''
     return shell("Members", body)
+    @app.route("/shareout")
+def shareout_clean():
+    data, tc, tm, rate = calc_shares()
+    rows = ""
+    for d in data:
+        rows += f'''<tr>
+        <td><b>{d["full_names"]}</b><br><small style="color:var(--muted)">Staff: {d["staff_no"]} &nbsp;·&nbsp; {d["project"]}</small></td>
+        <td>{d["month_joined"]}</td>
+        <td class="num">{d["months"]}</td>
+        <td class="num">KES {d["contribution"]:,.0f}</td>
+        <td class="num"><b>KES {d["share"]:,.2f}</b></td>
+        </tr>'''
+    body = f'''
+    <h1>Share-Out Per Person</h1>
+    <p style="color:var(--muted)">{len(data)} members &nbsp;·&nbsp; {tm} months &nbsp;·&nbsp; KES {DISTRIBUTABLE:,.0f} to share &nbsp;·&nbsp; KES {rate:,.2f} per month</p>
+    <button class="btn" onclick="window.print()" style="margin-bottom:14px">Print</button>
+    <div class="card" style="padding:0;overflow-x:auto"><table>
+    <tr><th>Member</th><th>Date Joined</th><th class="num">Months</th><th class="num">Contributed</th><th class="num">Share Payable</th></tr>
+    {rows}
+    <tr><td colspan="3"><b>TOTAL</b></td><td class="num"><b>KES {tc:,.0f}</b></td><td class="num"><b>KES {DISTRIBUTABLE:,.0f}</b></td></tr>
+    </table></div>'''
+    return shell("Share-Out", body)
