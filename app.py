@@ -606,19 +606,19 @@ def community_page():
 def shareout_page():
  shares,tc,tm,rate=calc_shares();ts=sum(x["share"] for x in shares)
  h=f"<div class='eyebrow'>Share-Out · Dec 2025 — Sep 2026</div><h1>Share-Out</h1><div class='hero'><div class='lbl'>AMOUNT TO SHARE</div><h1>KES 605,759</h1><p>1 month = KES {rate:,.2f} · Shares KES {ts:,.2f} + Retained 250,000 = BF 855,759</p></div><div class='grid' style='margin-top:14px'><div class='kpi'><div>Members</div><h2>{len(shares)}</h2></div><div class='kpi'><div>Total Months</div><h2>{tm}</h2></div><div class='kpi'><div>Total Contributions</div><h2>KES {tc:,}</h2></div><div class='kpi'><div>Total Shares</div><h2>KES {ts:,.2f}</h2></div></div>"
-    h+=f"<div class='card'><div class='toolbar'><div><h2>Member Share-Out Schedule</h2><p class='muted'>Based on {tc} total contributions &bull; {tm} member-months &bull; KES {rate:.2f} per month</p></div><div class='toolbar-actions'><button class='btn ghost' onclick='window.print()'>Print</button></div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Share Out</th><th class='num'>Contribution</th></tr></thead><tbody>"
-    for i,x in enumerate(shares,1):
-        lu=PWANI_LOGO if x['project']=='Pwani Oil Products' else (JAVA_LOGO if x['project']=='Java House' else (SCJ_LOGO if x['project']=='SC Johnson' else (HIGHCHEM_LOGO if x['project']=='Higchem' else '')))
-        logo=f'<img src="{lu}" style="width:30px;height:30px;border-radius:999px;object-fit:cover;border:1px solid #eee;vertical-align:middle;margin-right:8px">'
-        pc='pwani' if x['project']=='Pwani Oil Products' else ('java' if x['project']=='Java House' else ('scj' if x['project']=='SC Johnson' else 'highchem'))
-        h+=f"<tr data-search='{x['staff_no']+' '+x['project'].lower()}'><td>{i}</td><td>{logo}<b>{x['full_names']}</b><div style='font-size:11px;color:#667085'>Staff: {x['staff_no']}</div></td><td>{x['month_joined'] or ''}</td><td class='num'>{x['months']}</td><td class='num'><b>KES {x['share']:.2f}</b></td><td class='num'>KES {x['contribution']:.2f}</td></tr>"
+h+=f"<div class='card'><div class='toolbar'><div><h2>Member Share-Out Schedule</h2><p class='muted'>Based on {tc} total contributions &bull; {tm} member-months &bull; KES {rate:.2f} per month</p></div><div class='toolbar-actions'><button class='btn ghost' onclick='window.print()'>Print</button></div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Share Out</th><th class='num'>Contribution</th></tr></thead><tbody>"
+for i,x in enumerate(shares,1):
+    lu=PWANI_LOGO if x['project']=='Pwani Oil Products' else (JAVA_LOGO if x['project']=='Java House' else (SCJ_LOGO if x['project']=='SC Johnson' else (HIGHCHEM_LOGO if x['project']=='Higchem' else '')))
+    logo=f'<img src="{lu}" style="width:30px;height:30px;border-radius:999px;object-fit:cover;border:1px solid #eee;vertical-align:middle;margin-right:8px">'
+    pc='pwani' if x['project']=='Pwani Oil Products' else ('java' if x['project']=='Java House' else ('scj' if x['project']=='SC Johnson' else 'highchem'))
+    h+=f"<tr data-search='{x['staff_no']+' '+x['project'].lower()}'><td>{i}</td><td>{logo}<b>{x['full_names']}</b><div style='font-size:11px;color:#667085'>Staff: {x['staff_no']}</div></td><td>{x['month_joined'] or ''}</td><td class='num'>{x['months']}</td><td class='num'><b>KES {x['share']:.2f}</b></td><td class='num'>KES {x['contribution']:.2f}</td></tr>"
  h+="</tbody></table></div></div><script>function fil(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('#shareBody tr').forEach(r=>{r.style.display=r.getAttribute('data-search').includes(q)?'':'none'})}</script>"
  return shell("Share-Out",h)
 @app.route("/download/shareout")
 def download_shareout():
  shares,tc,tm,rate=calc_shares()
  from openpyxl import Workbook
- from openpyxl.styles import Font,PatternFill,Alignment
+ ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"])
  wb=Workbook();ws=wb.active;ws.append(["#","Staff No","Full Names","Project","Months","Contribution","Share Payable","Date Joined"])
  for c in ws[5]: c.font=Font(bold=True,color="FFFFFF");c.fill=PatternFill("solid",fgColor="0F2A44");c.alignment=Alignment(horizontal="center")
  for i,x in enumerate(shares,1): ws.append([i,x["staff_no"],x["full_names"],x["project"],x["month_joined"],x["months"],x["contribution"],round(x["share"],2)])
