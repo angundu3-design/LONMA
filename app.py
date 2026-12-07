@@ -606,8 +606,7 @@ def community_page():
 def shareout_page():
  shares,tc,tm,rate=calc_shares();ts=sum(x["share"] for x in shares)
  h=f"<div class='eyebrow'>Share-Out · Dec 2025 — Sep 2026</div><h1>Share-Out</h1><div class='hero'><div class='lbl'>AMOUNT TO SHARE</div><h1>KES 605,759</h1><p>1 month = KES {rate:,.2f} · Shares KES {ts:,.2f} + Retained 250,000 = BF 855,759</p></div><div class='grid' style='margin-top:14px'><div class='kpi'><div>Members</div><h2>{len(shares)}</h2></div><div class='kpi'><div>Total Months</div><h2>{tm}</h2></div><div class='kpi'><div>Total Contributions</div><h2>KES {tc:,}</h2></div><div class='kpi'><div>Total Shares</div><h2>KES {ts:,.2f}</h2></div></div>"
-<th>Member</th><th>Date Joined</th><th class="num">Months</th><th class="num">Share Out</th><th class="num">Contribution</th>
- for i,x in enumerate(shares,1):
+h+=f"<div class='card'><div class='toolbar'><div><h2>Member Share-Out Schedule</h2><p class='muted'>Based on {tc} total contributions &bull; {tm} member-months &bull; KES {rate:.2f} per month</p></div><div class='toolbar-actions'><button class='btn ghost' onclick='window.print()'>Print</button></div></div><div class='table-wrap'><table><thead><tr><th>#</th><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Share Out</th><th class='num'>Contribution</th></tr></thead><tbody>"
   lu=PWANI_LOGO if x['project']=='Pwani Oil Products' else (JAVA_LOGO if x['project']=='Java House' else (SCJ_LOGO if x['project']=='SC Johnson' else (HIGHCHEM_LOGO if x['project']=='Higchem' else '')))
   logo=f'<img src="{lu}" style="width:30px;height:30px;border-radius:999px;object-fit:cover;border:1px solid #eee;vertical-align:middle;margin-right:8px" onerror="this.style.display=\'none\'">' if lu else ''
   pc='pwani' if x['project']=='Pwani Oil Products' else ('java' if x['project']=='Java House' else ('scj' if x['project']=='SC Johnson' else ('higchem' if x['project']=='Higchem' else '')))
