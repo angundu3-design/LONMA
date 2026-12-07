@@ -604,20 +604,30 @@ def parse_join(s):
         y = int(f.group(0))
     return y, m   
 def months_active(j):
-    s=str(j or "").strip()
+    s=str(j or "").upper().strip()
+    if not s: return 11
     try:
-        # Format in your app: 18/05/2026 = DD/MM/YYYY
+        # Format 1: 18/05/2026
         if "/" in s:
             d,m,y=s.split("/")
             y=int(y); m=int(m)
+        # Format 2: 2026-05-18
         elif "-" in s and s[0:4].isdigit():
-            # Format: 2026-05-18
             y=int(s[0:4]); m=int(s[5:7])
         else:
-            return 11
+            # Format 3: AUGUST 1ST 2026, AUG 2026, 2020
+            MON={"JAN":1,"JANUARY":1,"FEB":2,"FEBRUARY":2,"MAR":3,"MARCH":3,"APR":4,"APRIL":4,"MAY":5,"JUN":6,"JUNE":6,"JUL":7,"JULY":7,"AUG":8,"AUGUST":8,"SEP":9,"SEPT":9,"SEPTEMBER":9,"OCT":10,"OCTOBER":10,"NOV":11,"NOVEMBER":11,"DEC":12,"DECEMBER":12}
+            y=0; m=1
+            for part in s.replace(","," ").split():
+                if part in MON: m=MON[part]
+                if part.isdigit() and len(part)==4: y=int(part)
+            if y==0: return 11
     except:
         return 11
     # SHAREOUT 2026
+    if y<=2025: return 11
+    if y==2026: return max(0,12-m)
+    return 0
     if y<=2025: return 11
     if y==2026: return max(0,12-m)
     return 0
