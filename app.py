@@ -604,10 +604,14 @@ def parse_join(s):
         y = int(f.group(0))
     return y, m   
 def months_active(j):
- sy,sm=PERIOD_START;ey,em=PERIOD_END;p=parse_join(j)
- if p and (p[0],p[1])>(sy,sm): sy,sm=p
- if (sy,sm)>(ey,em): return 0
- return (ey-sy)*12+(em-sm)+1
+    sy,sm=PERIOD_START;ey,em=PERIOD_END;p=parse_join(j)
+    if p and (p[0],p[1])>(sy,sm): sy,sm=p
+    if (sy,sm)>(ey,em): return 0
+    m=(ey-sy)*12+(em-sm)+1
+    # SHAREOUT TABLE: 2025 and below = 11, 2026 = JAN 11 ... NOV 1, DEC 0
+    # PERIOD_END is DEC, so subtract 1 to make JAN-NOV = 11 months
+    if sy<=2025: return 11
+    return max(0,m-1)
 def calc_shares():
     c=get_db()
     try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined FROM users ORDER BY full_names").fetchall()
