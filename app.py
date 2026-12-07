@@ -611,6 +611,9 @@ def months_active(j):
     if y<=2025: return 11
     if y==2026: return max(0,12-m)
     return 0
+    if y<=2025: return 11
+    if y==2026: return max(0,12-m)
+    return 0
     # SHAREOUT TABLE: 2025 and below = 11, 2026 = JAN 11 ... NOV 1, DEC 0
     # PERIOD_END is DEC, so subtract 1 to make JAN-NOV = 11 months
     if sy<=2025: return 11
