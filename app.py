@@ -1034,3 +1034,44 @@ def api_create_account():
         conn.close()
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+    import json as _json
+
+@app.route("/members")
+def members_page():
+    data, tc, tm, rate = calc_shares()
+    projects = sorted(set([d["project"] for d in data]))
+    opts = "".join([f'<option value="{p}">{p}</option>' for p in projects])
+    cards = ""
+    for d in data:
+        cards += f'''<div class="mcard member-card" data-name="{d["full_names"].lower()}" data-staff="{d["staff_no"]}" data-project="{d["project"]}">
+        <div class="mhead"><div class="mavatar"><div class="mavatarCircle">{d["full_names"][:1].upper()}</div></div>
+        <div class="minfo"><div class="mname">{d["full_names"]}</div>
+        <div class="memail">{d["staff_no"]} &nbsp;·&nbsp; {d["project"]}</div>
+        <div class="mchips"><span class="mstatus"><i></i>Active Member</span><span class="pill">{d["project"]}</span></div></div></div>
+        <div class="mdetails">
+        <div class="mdetail"><span>Staff No</span><b>{d["staff_no"]}</b></div>
+        <div class="mdetail"><span>Joined</span><b>{d["month_joined"]}</b></div>
+        <div class="mdetail"><span>Project</span><b>{d["project"]}</b></div>
+        <div class="mdetail"><span>Months</span><b>{d["months"]}</b></div>
+        <div class="mdetail full"><span>Share Payable</span><b>KES {d["share"]:,.2f}</b></div>
+        </div></div>'''
+    body = f'''
+    <h1>Members</h1><p style="color:var(--muted)">{len(data)} members &nbsp;·&nbsp; {tm} total months &nbsp;·&nbsp; KES {tc:,.0f} contributed</p>
+    <div class="card"><input class="input" id="q" placeholder="Search name or staff no..." oninput="filterM()">
+    <select class="input" id="pf" style="margin-top:10px" onchange="filterM()"><option value="">All Projects</option>{opts}</select>
+    <p id="count" style="color:var(--muted);font-size:13px;margin:10px 0 0"></p></div>
+    <div id="list">{cards}</div>
+    <script>
+    function filterM(){{
+      var q=(document.getElementById('q').value||'').toLowerCase();
+      var pf=document.getElementById('pf').value;
+      var n=0;
+      document.querySelectorAll('.member-card').forEach(function(c){{
+        var ok=(!q||c.dataset.name.includes(q)||c.dataset.staff.includes(q)) && (!pf||c.dataset.project===pf);
+        c.style.display=ok?'':'none'; if(ok) n++;
+      }});
+      document.getElementById('count').textContent=n+' members shown';
+    }}
+    filterM();
+    </script>'''
+    return shell("Members", body)
