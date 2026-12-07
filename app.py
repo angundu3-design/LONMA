@@ -646,7 +646,10 @@ def register():
         except Exception as e:
             return shell("Register", STYLE + f'<div class="auth-wrap"><p style="color:red">Email already exists.</p></div>' + FORM)
         return redirect('/login')
-    return shell("Register", STYLE + FORM)   if request.method=="POST":
+   if request.method == "POST":
+    # ... your existing register POST code here ...
+    return shell("Register", STYLE + FORM)
+return shell("Register", STYLE + FORM)
         d=request.form or request.get_json(silent=True) or {}
         email=(d.get("email") or "").strip().lower(); pw=d.get("password") or ""
         c=get_db(); u=c.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone(); c.close()
