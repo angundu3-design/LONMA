@@ -715,7 +715,79 @@ def community_page():
  return shell("Community",body)
 @app.route("/download/shareout")
 def download_shareout(): shares,tc,tm,rate=calc_shares();from openpyxl import Workbook;from openpyxl.styles import Font,PatternFill,Alignment;wb=Workbook();ws=wb.active;ws.title="Share-Out";ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"]);[setattr(c,"font",Font(bold=True,color="FFFFFF")) or setattr(c,"fill",PatternFill("solid",fgColor="0F2A44")) or setattr(c,"alignment",Alignment(horizontal="center",vertical="center")) for c in ws[1]];[ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["share"],2),round(x["contribution"],2)]) for i,x in enumerate(shares,1)];[setattr(ws.column_dimensions[col],"width",w) for col,w in zip("ABCDEFG",[6,14,30,16,12,16,16])];out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="shareout.xlsx")
-def register():
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        staff = request.form.get("staff_number", "").strip()
+        con = db()
+        row = con.execute("SELECT * FROM members WHERE staff_number=?", (staff,)).fetchone()
+        con.close()
+        if row:
+            session["staff_number"] = staff
+            session["user_id"] = row["id"]
+            session["name"] = row["name"]
+            return redirect("/community")
+        return render_template_string(LOGIN_HTML, error="Staff number not found")
+    return render_template_string(LOGIN_HTML, error="")
+
+@app.route("/community")
+def community():
+    if "staff_number" not in session:
+        return redirect("/login")
+    con = db()
+    me = con.execute("SELECT * FROM members WHERE staff_number=?", (session["staff_number"],)).fetchone()
+    posts = con.execute("SELECT posts.*, members.name FROM posts JOIN members ON members.id=posts.user_id ORDER BY posts.id DESC LIMIT 50").fetchall()
+    requests = con.execute("SELECT friend_requests.*, members.name FROM friend_requests JOIN members ON members.id=friend_requests.from_id WHERE friend_requests.to_id=? AND friend_requests.status='pending'", (session["user_id"],)).fetchall()
+    con.close()
+    return render_template_string(COMMUNITY_HTML, me=me, posts=posts, requests=requests)
+
+@app.route("/my-data")
+def my_data():
+    if "staff_number" not in session:
+        return redirect("/login")
+    con = db()
+    me = con.execute("SELECT * FROM members WHERE staff_number=?", (session["staff_number"],)).fetchone()
+    con.close()
+    return render_template_string(MYDATA_HTML, me=me)
+
+@app.route("/post", methods=["POST"])
+def post():
+    if "staff_number" not in session:
+        return redirect("/login")
+    text = request.form.get("text", "").strip()
+    if text:
+        con = db()
+        con.execute("INSERT INTO posts (user_id, text) VALUES (?, ?)", (session["user_id"], text))
+        con.commit()
+        con.close()
+    return redirect("/community")
+
+@app.route("/friend-request/<int:to_id>", methods=["POST"])
+def friend_request(to_id):
+    if "staff_number" not in session:
+        return redirect("/login")
+    con = db()
+    exists = con.execute("SELECT * FROM friend_requests WHERE from_id=? AND to_id=?", (session["user_id"], to_id)).fetchone()
+    if not exists and to_id != session["user_id"]:
+        con.execute("INSERT INTO friend_requests (from_id, to_id, status) VALUES (?, ?, 'pending')", (session["user_id"], to_id))
+        con.commit()
+    con.close()
+    return redirect("/community")
+
+@app.route("/friend-accept/<int:req_id>", methods=["POST"])
+def friend_accept(req_id):
+    if "staff_number" not in session:
+        return redirect("/login")
+    con = db()
+    r = con.execute("SELECT * FROM friend_requests WHERE id=? AND to_id=?", (req_id, session["user_id"])).fetchone()
+    if r:
+        con.execute("UPDATE friend_requests SET status='accepted' WHERE id=?", (req_id,))
+        con.execute("INSERT INTO friends (user_id, friend_id) VALUES (?, ?)", (r["from_id"], r["to_id"]))
+        con.execute("INSERT INTO friends (user_id, friend_id) VALUES (?, ?)", (r["to_id"], r["from_id"]))
+        con.commit()
+    con.close()
+    return redirect("/community")
+    def register():
     STYLE = """<style>
     .auth-wrap{max-width:420px;margin:32px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-family:system-ui}
     .auth-wrap h2{margin:0 0 4px;font-size:24px;color:#0f2040}
