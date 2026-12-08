@@ -1146,8 +1146,8 @@ def members_page():
     data, tc, tm, rate = calc_shares()
     projects = sorted(set([d["project"] for d in data]))
     from collections import Counter
-_counts = Counter([d["project"] for d in data])
-opts = "".join(f'<option value="{p}">{p} ({_counts[p]})</option>' for p in projects)
+    _counts = Counter([d["project"] for d in data])
+    opts = "".join(f'<option value="{p}">{p} ({_counts[p]})</option>' for p in projects)
     cards = ""
     for d in data:
         cards += f'''<div class="mcard member-card" data-name="{d["full_names"].lower()}" data-staff="{d["staff_no"]}" data-project="{d["project"]}">
