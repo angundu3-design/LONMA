@@ -891,19 +891,7 @@ def register():
     .auth-wrap .foot{text-align:center;margin-top:16px;font-size:14px}
     .auth-wrap .foot a{color:#0f2040;font-weight:700}
     </style>"""
-    .auth-wrap{max-width:420px;margin:32px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-family:system-ui}
-    .auth-wrap h2{margin:0 0 4px;font-size:24px;color:#0f2040}
-    .auth-wrap p.sub{color:#667085;margin:0 0 18px;font-size:14px}
-    .auth-wrap label{font-size:13px;font-weight:600;color:#344054;display:block;margin:14px 0 6px}
-    .auth-wrap input{width:100%;padding:12px 14px;border:1px solid #d0d5dd;border-radius:10px;font-size:15px;box-sizing:border-box}
-    .auth-wrap input:focus{outline:none;border-color:#0f2040}
-    .btn-primary{width:100%;padding:13px;border:0;border-radius:10px;background:#0f2040;color:#fff;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
-    .btn-google{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
-    .divider{display:flex;align-items:center;gap:12px;color:#98a2b3;font-size:13px;margin:18px 0}
-    .divider:before,.divider:after{content:"";flex:1;height:1px;background:#eaecf0}
-    .auth-wrap .foot{text-align:center;margin-top:16px;font-size:14px}
-    .auth-wrap .foot a{color:#0f2040;font-weight:700}
-    </style>"""
+   
     FORM = """<div class="auth-wrap">
     <h2>Create your account</h2><p class="sub">Join F.I.G Brands Welfare System</p>
     <a href="/auth/google"><button type="button" class="btn-google"><img src="https://www.google.com/favicon.ico" width="18"> Continue with Google</button></a>
