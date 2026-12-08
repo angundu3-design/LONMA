@@ -720,7 +720,7 @@ def download_shareout():
     wb=Workbook()
     ws=wb.active
     ws.title="Share-Out"
-    ws.append(["#","Staff No","Full Names","Date Joined","Months","Contribution","Transaction Fee","Share Out","Net Share Out"])
+    ws.append(["#","Staff No","Full Names","Date Joined","Months","Contribution","Transaction Fee","Share Out"])
     for c in ws[1]:
         c.font=Font(bold=True,color="FFFFFF")
         c.fill=PatternFill("solid",fgColor="0F2A44")
@@ -728,7 +728,7 @@ def download_shareout():
     for i,x in enumerate(shares,1):
         fee=100
         net=round(x["share"]-fee,2)
-        ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["contribution"],2),fee,round(x["share"],2),net])
+        ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["contribution"],2),fee,net])
     for col,w in zip("ABCDEFGHI",[6,14,30,16,12,16,16,16,16]):
         ws.column_dimensions[col].width=w
     out=io.BytesIO()
