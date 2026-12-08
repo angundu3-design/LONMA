@@ -715,6 +715,94 @@ def community_page():
  return shell("Community",body)
 @app.route("/download/shareout")
 def download_shareout(): shares,tc,tm,rate=calc_shares();from openpyxl import Workbook;from openpyxl.styles import Font,PatternFill,Alignment;wb=Workbook();ws=wb.active;ws.title="Share-Out";ws.append(["#","Staff No","Full Names","Date Joined","Months","Share Out","Contribution"]);[setattr(c,"font",Font(bold=True,color="FFFFFF")) or setattr(c,"fill",PatternFill("solid",fgColor="0F2A44")) or setattr(c,"alignment",Alignment(horizontal="center",vertical="center")) for c in ws[1]];[ws.append([i,x["staff_no"],x["full_names"],x["month_joined"],x["months"],round(x["share"],2),round(x["contribution"],2)]) for i,x in enumerate(shares,1)];[setattr(ws.column_dimensions[col],"width",w) for col,w in zip("ABCDEFG",[6,14,30,16,12,16,16])];out=io.BytesIO();wb.save(out);out.seek(0);return send_file(out,mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",as_attachment=True,download_name="shareout.xlsx")
+LOGIN_HTML = """
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f0f2f5;display:flex;justify-content:center;padding-top:80px;margin:0}
+.box{background:#fff;padding:30px;border-radius:16px;width:320px;box-shadow:0 4px 20px rgba(0,0,0,0.1);text-align:center}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:999px;margin:12px 0;box-sizing:border-box}
+button{width:100%;padding:12px;background:#2563eb;color:#fff;border:0;border-radius:999px;font-weight:bold;cursor:pointer}
+.err{color:red;font-size:13px}
+</style></head>
+<body><div class="box">
+<h2>LONMA</h2>
+<p>Enter your Staff Number to continue</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form method="post">
+<input name="staff_number" placeholder="Staff Number" required>
+<button>Confirm & Login</button>
+</form>
+</div></body></html>
+"""
+
+COMMUNITY_HTML = """
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0}
+.top{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;position:sticky;top:0}
+.wrap{max-width:600px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+textarea{width:100%;border:0;outline:0;font-size:16px;resize:none;box-sizing:border-box}
+.postbtn{background:#2563eb;color:#fff;border:0;padding:10px 20px;border-radius:999px;font-weight:bold;float:right;cursor:pointer}
+.post{border-top:1px solid #eee;padding:12px 0}
+.name{font-weight:bold}
+.req{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #eee}
+.small{padding:8px 14px;border-radius:999px;border:0;font-weight:bold;cursor:pointer}
+.accept{background:#2563eb;color:#fff}
+a{color:#2563eb;text-decoration:none;font-weight:bold}
+</style></head>
+<body>
+<div class="top"><b>LONMA Community</b><span>Hi {{ me['name'] }} | <a href="/my-data">My Data</a> | <a href="/logout">Logout</a></span></div>
+<div class="wrap">
+<div class="card">
+<form method="post" action="/post">
+<textarea name="text" rows="3" placeholder="What's happening?" required></textarea>
+<button class="postbtn">Post</button><div style="clear:both"></div>
+</form>
+</div>
+{% if requests %}
+<div class="card"><h3>Friend Requests</h3>
+{% for r in requests %}
+<div class="req"><span>{{ r['name'] }}</span>
+<form method="post" action="/friend-accept/{{ r['id'] }}"><button class="small accept">Accept</button></form>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+<div class="card"><h3>Timeline</h3>
+{% for p in posts %}
+<div class="post"><div class="name">{{ p['name'] }}</div><div>{{ p['text'] }}</div>
+{% if p['user_id'] != me['id'] %}
+<form method="post" action="/friend-request/{{ p['user_id'] }}"><button class="small" style="background:#eef2ff;margin-top:6px">Request Friend</button></form>
+{% endif %}
+</div>
+{% else %}
+<div>No posts yet. Be the first to post.</div>
+{% endfor %}
+</div>
+</div></body></html>
+"""
+
+MYDATA_HTML = """
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:16px}
+.card{background:#fff;max-width:500px;margin:20px auto;padding:24px;border-radius:16px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}
+a{color:#2563eb;text-decoration:none;font-weight:bold}
+</style></head>
+<body><div class="card">
+<a href="/community">Back to Community</a>
+<h2>My Data</h2>
+<div class="row"><span>Name</span><b>{{ me['name'] }}</b></div>
+<div class="row"><span>Staff Number</span><b>{{ me['staff_number'] }}</b></div>
+<div class="row"><span>Member ID</span><b>{{ me['id'] }}</b></div>
+</div></body></html>
+"""
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -787,8 +875,22 @@ def friend_accept(req_id):
         con.commit()
     con.close()
     return redirect("/community")
-    def register():
+
+def register():
     STYLE = """<style>
+    .auth-wrap{max-width:420px;margin:32px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-family:system-ui}
+    .auth-wrap h2{margin:0 0 4px;font-size:24px;color:#0f2040}
+    .auth-wrap p.sub{color:#667085;margin:0 0 18px;font-size:14px}
+    .auth-wrap label{font-size:13px;font-weight:600;color:#344054;display:block;margin:14px 0 6px}
+    .auth-wrap input{width:100%;padding:12px 14px;border:1px solid #d0d5dd;border-radius:10px;font-size:15px;box-sizing:border-box}
+    .auth-wrap input:focus{outline:none;border-color:#0f2040}
+    .btn-primary{width:100%;padding:13px;border:0;border-radius:10px;background:#0f2040;color:#fff;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
+    .btn-google{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+    .divider{display:flex;align-items:center;gap:12px;color:#98a2b3;font-size:13px;margin:18px 0}
+    .divider:before,.divider:after{content:"";flex:1;height:1px;background:#eaecf0}
+    .auth-wrap .foot{text-align:center;margin-top:16px;font-size:14px}
+    .auth-wrap .foot a{color:#0f2040;font-weight:700}
+    </style>"""
     .auth-wrap{max-width:420px;margin:32px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-family:system-ui}
     .auth-wrap h2{margin:0 0 4px;font-size:24px;color:#0f2040}
     .auth-wrap p.sub{color:#667085;margin:0 0 18px;font-size:14px}
