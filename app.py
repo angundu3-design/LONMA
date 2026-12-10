@@ -374,19 +374,28 @@ Rachael Gathoni wangigi|TF-MT|Oct-26|Rachael Gathoni wangigi|8846144|N/A|N/A|N/A
 280333|TF-LM|02/09/2026|Trevor Luga|||||||||
 202816|TF-LM|01/06/2023|Gladys nyaga|||||||||
 202802|TF-LM|11/11/2025|Kipkemboi Kennedy|||||||||
-280324|TF-LM|12/08/2026|Kevin Murimi Mugo|||||||||
-202828|TF-LM|01/03/2025|Laura Akumu Barasa|||||||||
-202810|TF-LM|01/03/2022|Lucy Muhanji|||||||||
-280514|TF-LM|01/10/2026|Maria Mwende Mutua|||||||||
+280324|TF-LM|August 12 2026|Kevin Murimi Mugo||||||||||
+202828|TF-LM|01/03/2025|Laura Akumu Barasa||||||||||
+202810|TF-LM|01/03/2022|Lucy Muhanji||||||||||
+280514|TF-LM|01/10/2026|Maria Mwende Mutua||||||||||
+202800|TF-LM|sept 1st 2025|Wairimu Loise||||||||||
+202806|TF-LM|FEB. 2023|Mercy Mwikali Muthio||||||||||
+202812|TF-LM|01/03/2022|Peter Ondieki Onyoni||||||||||
+202904|TF-LM|01/04/2026|George Mbithi||||||||||
+202811|TF-LM|01/01/2023|Josiah Manua Misiani||||||||||
+280335|TF-LM|01.09.2026|Austine Onyango||||||||||
+202323|TF-LM|AUG. 2026|Mary Ann Kabura Njoroge||||||||||
+202823|TF-LM|01/08/2024|Ruth Amollo Nyagun||||||||||
+202996|TF-LM|09.02.2026|CHRIS IBRAHIM||||||||||
 202793|TF-LM|01/05/2024|EVANS MWAITA NGOMA||||||||||
-202894|TF-LM|01/04/2026|GLADYS WANGECI||||||||||
-202797|TF-LM|15/07/2025|TERESA MWIHAKI GICHUKI||||||||||
+202894|TF-LM|01/04/2026|Gladys Wangeci||||||||||
+202797|TF-LM|15/7/2025|Teresa Mwihaki Gichuki||||||||||
 202795|TF-LM|SEP.2023|INGAVI JULIUS SESEDA||||||||||
 202825|TF-LM|01/08/2024|EMMAH ADHIAMBO WASWA||||||||||
 280513|TF-LM|01/09/2026|PATRICK WAHOME NDIRANGU||||||||||
-280334|TF-LM|01/09/2026|EDNA ATIENO MISENYA||||||||||
-280522|TF-LM|01/10/2026|IRENE NTHAMBI PETER||||||||||
-280569|TF-LM|11/2026|SALOME KALEKYE||||||||||
+280334|TF-LM|01.09.2026|Edna Atieno Misenya||||||||||
+280522|TF-LM|Oct 1st 2026|IRENE NTHAMBI PETER||||||||||
+280569|TF-LM|Nov, 2026|Salome Kalekye||||||||||
 '''# Convert TF-MT list to SEED_TXT format
 # Paste your list into tfmt.txt first
 lines = []
