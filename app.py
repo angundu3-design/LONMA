@@ -1092,17 +1092,8 @@ def friends():
 def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><p>{u['email'] if 'email' in u.keys() else ''}</p><p>{u['phone'] if 'phone' in u.keys() else ''}</p><p>{u['department'] if 'department' in u.keys() else ''}</p><p><a href='/members'>Back</a></p></div>"
 @app.route("/members")
 def members():
-        c=get_db(); c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)"); me=request.args.get("email") or "me"; msg=""; f=(request.form.get("friend") or "").strip()
-    if f:
-            ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
-            msg="Already added." if ex else "Friend request sent."
-            c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex else None
-            c.commit() if not ex else None
-    users=c.execute("SELECT staff_no, full_names FROM users ORDER BY full_names").fetchall();mine=c.execute("SELECT friend FROM friends WHERE me=?", (me,)).fetchall();mine=[m['friend'] for m in mine]
-    cards="".join([f"<div style='border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center'><div><b>{u['full_names']}</b><br><small>{u['staff_no']}</small></div>" + ("<span>Added ✓</span>" if u['staff_no'] in mine else f"<form method='post' style='margin:0'><input type='hidden' name='email' value='{me}'><input type='hidden' name='friend' value='{u['staff_no']}'><button>Add Friend</button></form>") + "</div>" for u in users])
-    return "<h2>Friends - All Members</h2><p>"+msg+"</p>"+cards+"<a href='/shareout'>Back</a>"
-    c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg=""
-    if request.method=="POST":
+c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg=""
+if request.method=="POST":
         f=(request.form.get("friend") or "").strip();me=session.get("staff_no") or session.get("user") or "me"
         if f:
             ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
