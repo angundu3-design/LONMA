@@ -1010,7 +1010,6 @@ def api_community():
     c.close(); return jsonify({"posts": posts})
 @app.route("/api/community/<int:pid>/like", methods=["POST"])
 def api_like(pid):
-    d=request.get_json(force=True) or {}; email=d.get("email") or ""
     c=get_db()
     ex=c.execute("SELECT id FROM community_likes WHERE post_id=? AND email=?", (pid, email)).fetchone()
     if ex: c.execute("DELETE FROM community_likes WHERE id=?", (ex["id"],)); msg="Unliked"
