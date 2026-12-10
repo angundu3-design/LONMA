@@ -1092,6 +1092,7 @@ def friends():
 def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><p>{u['email'] if 'email' in u.keys() else ''}</p><p>{u['phone'] if 'phone' in u.keys() else ''}</p><p>{u['department'] if 'department' in u.keys() else ''}</p><p><a href='/members'>Back</a></p></div>"
 @app.route("/members")
 def members():
+     c=get_db(); c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)"); users=c.execute("SELECT staff_no, full_names FROM users ORDER BY full_names").fetchall(); cards="".join([f"<div style='padding:10px;border:1px solid #ddd;margin:6px'>{u['full_names']} - {u['staff_no']} <a href='/profile/{u['staff_no']}'>View Profile</a></div>" for u in users]); return f"<h2>Friends - All Members</h2><div>{cards}</div><p><a href='/'>Back</a></p>"
 c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg=""
 if request.method=="POST":
         f=(request.form.get("friend") or "").strip();me=session.get("staff_no") or session.get("user") or "me"
