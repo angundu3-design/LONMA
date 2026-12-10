@@ -1305,43 +1305,37 @@ def api_create_account():
 @app.route("/members")
 def members_page():
     data, tc, tm, rate = calc_shares()
-    projects = sorted(set([d["project"] for d in data]))
-    from collections import Counter
-    _counts = Counter([d["project"] for d in data])
-    opts = "".join(f'<option value="{p}">{p} ({_counts[p]})</option>' for p in projects)
+    proj = request.args.get("project", "All")
+    projects = sorted({(d["project"] or "").strip() for d in data if (d["project"] or "").strip()})
+    if proj != "All":
+        data = [d for d in data if (d["project"] or "").strip() == proj]
+    pills = "<a href='/members?project=All' style='padding:8px 14px;border-radius:20px;background:" + ("#0f2a44;color:#fff" if proj=="All" else "#eee;color:#333") + ";text-decoration:none;margin:4px;display:inline-block'>All</a>"
+    for p in projects:
+        bg = "#0f2a44;color:#fff" if p == proj else "#eee;color:#333"
+        pills += f"<a href='/members?project={p}' style='padding:8px 14px;border-radius:20px;background:{bg};text-decoration:none;margin:4px;display:inline-block'>{p}</a>"
     cards = ""
     for d in data:
-        cards += f'''<div class="mcard member-card" data-name="{d["full_names"].lower()}" data-staff="{d["staff_no"]}" data-project="{d["project"]}">
-        <div class="mhead"><div class="mavatar"><div class="mavatarCircle">{d["full_names"][:1].upper()}</div></div>
-        <div class="minfo"><div class="mname">{d["full_names"]}</div>
-        <div class="memail">{d["staff_no"]} &nbsp;·&nbsp; {d["project"]}</div>
-        <div class="mchips"><span class="mstatus"><i></i>Active Member</span><span class="pill">{d["project"]}</span></div></div></div>
-        <div class="mdetails">
-        <div class="mdetail"><span>Staff No</span><b>{d["staff_no"]}</b></div>
-        <div class="mdetail"><span>Joined</span><b>{d["month_joined"]}</b></div>
-        <div class="mdetail"><span>Project</span><b>{d["project"]}</b></div>
-        <div class="mdetail"><span>Months</span><b>{d["months"]}</b></div>
-        <div class="mdetail full"><span>Share Payable</span><b>KES {d["share"]:,.2f}</b></div>
-        </div></div>'''
-    body = f'''
-    <h1>Members</h1><p style="color:var(--muted)">{len(data)} members &nbsp;·&nbsp; {tm} total months &nbsp;·&nbsp; KES {tc:,.0f} contributed</p>
-    <div class="card"><input class="input" id="q" placeholder="Search name or staff no..." oninput="filterM()">
-    <select class="input" id="pf" style="margin-top:10px" onchange="filterM()"><option value="">All Projects</option>{opts}</select>
-    <p id="count" style="color:var(--muted);font-size:13px;margin:10px 0 0"></p></div>
-    <div id="list">{cards}</div>
-    <script>
-    function filterM(){{
-      var q=(document.getElementById('q').value||'').toLowerCase();
-      var pf=document.getElementById('pf').value;
-      var n=0;
-      document.querySelectorAll('.member-card').forEach(function(c){{
-        var ok=(!q||c.dataset.name.includes(q)||c.dataset.staff.includes(q)) && (!pf||c.dataset.project===pf);
-        c.style.display=ok?'':'none'; if(ok) n++;
-      }});
-      document.getElementById('count').textContent=n+' members shown';
-    }}
-    filterM();
-    </script>'''
+        initial = d["full_names"][:1].upper() if d["full_names"] else "?"
+        pr = d["project"] or ""
+        cards += f"""
+        <div style='background:#fff;border-radius:20px;box-shadow:0 2px 10px #0001;margin:14px 0;overflow:hidden'>
+          <div style='display:flex;gap:14px;padding:16px;align-items:center'>
+            <div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'>{initial}</div>
+            <div style='flex:1'>
+              <div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div>
+              <div style='color:#888'>{d["staff_no"]} &nbsp;·&nbsp; {pr}</div>
+              <div style='margin-top:8px;display:flex;gap:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700'>● Active Member</span><span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700'>{pr}</span></div>
+            </div>
+          </div>
+          <div style='display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #eee;text-align:left'>
+            <div style='padding:14px;border-right:1px solid #eee'><div style='color:#888;font-size:12px;letter-spacing:1px'>STAFF NO</div><b>{d["staff_no"]}</b></div>
+            <div style='padding:14px;border-right:1px solid #eee'><div style='color:#888;font-size:12px;letter-spacing:1px'>JOINED</div><b>{d["month_joined"]}</b></div>
+            <div style='padding:14px'><div style='color:#888;font-size:12px;letter-spacing:1px'>PROJECT</div><b>{pr}</b></div>
+            <div style='padding:14px;border-right:1px solid #eee;border-top:1px solid #eee'><div style='color:#888;font-size:12px;letter-spacing:1px'>MONTHS</div><b>{d["months"]}</b></div>
+            <div style='padding:14px;border-top:1px solid #eee' colspan='2'><div style='color:#888;font-size:12px;letter-spacing:1px'>SHARE PAYABLE</div><b>KES {format(d["share"], ",.2f")}</b></div>
+          </div>
+        </div>"""
+    body = f"<h2>Members - {len(data)} showing</h2><div><b>Filter by Project:</b><br>{pills}</div>{cards}"
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_clean():
