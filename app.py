@@ -1307,12 +1307,11 @@ def members_page():
     data, tc, tm, rate = calc_shares()
     proj = request.args.get("project", "All")
     projects = sorted({(d["project"] or "").strip() for d in data if (d["project"] or "").strip()})
-    # Count per project
     from collections import Counter
     counts = Counter([(d["project"] or "").strip() for d in data])
     if proj != "All":
         data = [d for d in data if (d["project"] or "").strip() == proj]
-    pills = f"<a href='/members?project=All' style='padding:8px 14px;border-radius:20px;background:{'#0f2a44;color:#fff' if proj=='All' else '#eee;color:#333'};text-decoration:none;margin:4px;display:inline-block'>All ({len(counts) and sum(counts.values())})</a>"
+    pills = f"<a href='/members?project=All' style='padding:8px 14px;border-radius:20px;background:{'#0f2a44;color:#fff' if proj=='All' else '#eee;color:#333'};text-decoration:none;margin:4px;display:inline-block'>All ({sum(counts.values())})</a>"
     for p in projects:
         bg = "#0f2a44;color:#fff" if p == proj else "#eee;color:#333"
         pills += f"<a href='/members?project={p}' style='padding:8px 14px;border-radius:20px;background:{bg};text-decoration:none;margin:4px;display:inline-block'>{p} ({counts[p]})</a>"
@@ -1321,28 +1320,20 @@ def members_page():
         initial = d["full_names"][:1].upper() if d["full_names"] else "?"
         pr = d["project"] or ""
         cards += f"""
-        <div style='background:#fff;border-radius:20px;box-shadow:0 2px 10px #0001;margin:14px 0;overflow:hidden'>
-          <div style='display:flex;gap:14px;padding:16px;align-items:center'>
+        <div style='background:#fff;border-radius:20px;box-shadow:0 2px 10px #0001;margin:14px 0;padding:16px'>
+          <div style='display:flex;gap:14px;align-items:center'>
             <div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'>{initial}</div>
-            <div style='flex:1'>
-              <div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div>
-              <div style='color:#888'>{d["staff_no"]} &nbsp;·&nbsp; {pr}</div>
-              <div style='margin-top:8px;display:flex;gap:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700'>● Active Member</span><span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700'>{pr}</span></div>
-            </div>
+            <div><div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div><div style='color:#888'>{d["staff_no"]} · {pr}</div></div>
           </div>
-          <div style='display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #eee'>
-            <div style='padding:14px;border-right:1px solid #eee'><div style='color:#888;font-size:12px'>STAFF NO</div><b>{d["staff_no"]}</b></div>
-            <div style='padding:14px;border-right:1px solid #eee'><div style='color:#888;font-size:12px'>JOINED</div><b>{d["month_joined"]}</b></div>
-            <div style='padding:14px'><div style='color:#888;font-size:12px'>PROJECT</div><b>{pr}</b></div>
-            <div style='padding:14px;border-right:1px solid #eee;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>MONTHS</div><b>{d["months"]}</b></div>
-            <div style='padding:14px;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHARE PAYABLE</div><b>KES {format(d["share"], ",.2f")}</b></div>
+          <div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>
+            <div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>{d["staff_no"]}</b></div>
+            <div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>{pr}</b></div>
+            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
+            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT / SHARE PAYABLE</div><b>KES {format(d["share"], ",.2f")}</b></div>
           </div>
         </div>"""
     body = f"<h2>Members - {len(data)} showing</h2><div><b>Filter by Project:</b><br>{pills}</div>{cards}"
     return shell("Members", body)
-    body = "<h1>Share-Out Per Person</h1><p>" + str(len(data)) + " members - KES " + format(DISTRIBUTABLE, ",.0f") + " to share</p><button class='btn' onclick='window.print()' style='margin-bottom:14px'>Print</button><div class='card' style='padding:0;overflow-x:auto'><table><tr><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Contributed</th><th class='num'>Share Payable</th></tr>" + rows + "</table></div>"
-    return shell("Share-Out", body)
-@app.route("/profile/<staff_no>")
 def profile(staff_no):
     c=get_db()
     u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
