@@ -1092,6 +1092,7 @@ def friends():
 def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><p>{u['email'] if 'email' in u.keys() else ''}</p><p>{u['phone'] if 'phone' in u.keys() else ''}</p><p>{u['department'] if 'department' in u.keys() else ''}</p><p><a href='/members'>Back</a></p></div>"
 @app.route("/members")
 def members():
+    c=get_db(); me=request.args.get("email") or "me"; msg=""
     f=(request.form.get("friend") or "").strip()
     if f:
             ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
