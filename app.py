@@ -1090,12 +1090,14 @@ def friends():
     return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:linear-gradient(180deg,#dbeafe,#e0e7ff,#f8fafc);min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p><p style='color:#666;font-size:13px'>Logged in as: "+me+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#2563eb(135deg,#2563eb,#7c3aed,#ec4899)'>← Back</a></div>"
 @app.route("/profile/<staff_no>")
 def profile(staff_no):
-    c=get_db();u=c.execute("SELECT staff_no, full_names FROM users WHERE staff_no=?", (staff_no,)).fetchone()
+        c=get_db()
+    u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
     if not u: return "Member not found <a href='/friends'>Back</a>"
     me=request.args.get("staff_no") or ""
     c.execute("CREATE TABLE IF NOT EXISTS friends(me TEXT, friend TEXT)")
     fc=c.execute("SELECT COUNT(*) c FROM friends WHERE me=?", (staff_no,)).fetchone()['c']
-    return f"<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:#f2f3f5;min-height:100vh;text-align:center'><div style='width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;margin:20px auto'>{ini}</div><h2 style='margin:0'>{u['full_names']}</h2><p style='color:#666'>{u['staff_no']}</p><div style='background:#fff;border-radius:14px;padding:14px;display:flex;justify-content:space-around'><div><b>{fc}</b><br><small>Friends</small></div><div><b>Member</b><br><small>Lonma Orbit</small></div></div><br><a href='/friends?staff_no={me}' style='background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:700'>Back to Friends</a></div>"
+    det="".join([f"<tr><td style='font-weight:bold;padding:10px;border-bottom:1px solid #ddd'>{k}</td><td style='padding:10px;border-bottom:1px solid #ddd'>{u[k]}</td></tr>" for k in u.keys() if u[k] not in (None,"","N/A","NA")])
+    return f"<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif'><h2>{u['full_names']} - {u['staff_no']}</h2><table style='width:100%;background:white;border-collapse:collapse'>{det}</table><p>Friends: {fc}</p><p><a href='/members'>Back</a></p></div>"
     c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg="";me=request.args.get("email") or request.form.get("email") or "me"
     if request.method=="POST":
         f=(request.form.get("friend") or "").strip()
