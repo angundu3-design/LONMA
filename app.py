@@ -1098,7 +1098,7 @@ def friends():
     return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:#f2f3f5;min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#2563eb(135deg,#2563eb,#7c3aed,#ec4899)'>← Back</a></div>"
 @app.route("/profile/<staff_no>")
 def profile2(staff_no):
-    c=get_db();u=c.execute("SELECT staff_no, full_names FROM users WHERE staff_no=?", (staff_no,)).fetchone()
+    c=get_db();u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
     if not u: return "Member not found <a href='/friends'>Back</a>"
     me=request.args.get("email") or "me";fc=c.execute("SELECT COUNT(*) c FROM friends WHERE me=?", (staff_no,)).fetchone()['c']
     ini="".join([x[0] for x in u['full_names'].split() if x][:2]).upper()
