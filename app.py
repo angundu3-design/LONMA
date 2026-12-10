@@ -1309,12 +1309,14 @@ def members_page():
     projects = sorted({(d["project"] or "").strip() for d in data if (d["project"] or "").strip()})
     from collections import Counter
     counts = Counter([(d["project"] or "").strip() for d in data])
+    total = sum(counts.values())
     if proj != "All":
         data = [d for d in data if (d["project"] or "").strip() == proj]
-    pills = f"<a href='/members?project=All' style='padding:8px 14px;border-radius:20px;background:{'#0f2a44;color:#fff' if proj=='All' else '#eee;color:#333'};text-decoration:none;margin:4px;display:inline-block'>All ({sum(counts.values())})</a>"
+    # Dropdown exactly like your screenshot
+    opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
-        bg = "#0f2a44;color:#fff" if p == proj else "#eee;color:#333"
-        pills += f"<a href='/members?project={p}' style='padding:8px 14px;border-radius:20px;background:{bg};text-decoration:none;margin:4px;display:inline-block'>{p} ({counts[p]})</a>"
+        opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
+    dropdown = f"<label><b>Filter by Project:</b><br><select onchange=\"location='/members?project='+this.value\" style='width:100%;padding:12px;font-size:16px;border-radius:12px;margin:8px 0'>{opts}</select></label>"
     cards = ""
     for d in data:
         initial = d["full_names"][:1].upper() if d["full_names"] else "?"
@@ -1329,15 +1331,8 @@ def members_page():
             <div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>{d["staff_no"]}</b></div>
             <div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>{pr}</b></div>
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
-            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT / SHARE PAYABLE</div><b>KES {format(d["share"], ",.2f")}</b></div>
+            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES {format(d["share"], ",.2f")}</b></div>
           </div>
         </div>"""
-    body = f"<h2>Members - {len(data)} showing</h2><div><b>Filter by Project:</b><br>{pills}</div>{cards}"
+    body = f"<h2>Members - {len(data)} showing</h2>{dropdown}{cards}"
     return shell("Members", body)
-def profile(staff_no):
-    c=get_db()
-    u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
-    if not u:
-        return "Member not found <a href='/members'>Back</a>"
-    det="".join([f"<tr><td><b>{k}</b></td><td>{u[k]}</td></tr>" for k in u.keys() if u[k] not in (None,"","N/A","NA")])
-    return f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><table style='width:100%'>{det}</table><p><a href='/members'>Back</a></p></div>"
