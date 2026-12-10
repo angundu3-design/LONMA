@@ -1091,7 +1091,7 @@ def friends():
 @app.route("/profile/<staff_no>")
 def profile(staff_no):
         c=get_db()
-    u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
+        c=get_db();u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
     if not u: return "Member not found <a href='/friends'>Back</a>"
     me=request.args.get("staff_no") or ""
     c.execute("CREATE TABLE IF NOT EXISTS friends(me TEXT, friend TEXT)")
