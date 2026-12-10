@@ -1098,22 +1098,35 @@ def friends():
     return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:linear-gradient(180deg,#dbeafe,#e0e7ff,#f8fafc);min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p><p style='color:#666;font-size:13px'>Logged in as: "+me+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#2563eb(135deg,#2563eb,#7c3aed,#ec4899)'>← Back</a></div>"
 @app.route("/profile/<staff_no>")
 def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><p>{u['email'] if 'email' in u.keys() else ''}</p><p>{u['phone'] if 'phone' in u.keys() else ''}</p><p>{u['department'] if 'department' in u.keys() else ''}</p><p><a href='/members'>Back</a></p></div>"
-@app.route("/members")
+@app.route("/members", methods=["GET", "POST"])
 def members():
-     c=get_db(); c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)"); users=c.execute("SELECT staff_no, full_names FROM users ORDER BY full_names").fetchall(); cards="".join([f"<div style='padding:10px;border:1px solid #ddd;margin:6px'>{u['full_names']} - {u['staff_no']} <a href='/profile/{u['staff_no']}'>View Profile</a></div>" for u in users]); return f"<h2>Friends - All Members</h2><div>{cards}</div><p><a href='/'>Back</a></p>"
-.fetchall();mine=[m['friend'] for m in mine]
-    cards="".join([f"<div style='border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center'><div><b>{u['full_names']}</b><br><small>{u['staff_no']}</small></div>" + ("<span>Added ✓</span>" if u['staff_no'] in mine else f"<form method='post' style='margin:0'><input type='hidden' name='friend' value='{u['staff_no']}'><button>Add Friend</button></form>") + "</div>" for u in users])
-    return "<h2>Friends - All Members</h2><p>"+msg+"</p>"+cards+"<a href='/shareout'>Back</a>"
-    c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg=""
-    if request.method=="POST":
-        f=clean(request.form.get("friend",""));me=session.get("staff_no") or session.get("user") or "me"
+    c = get_db()
+    c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)")
+    msg = ""
+    me = session.get("staff_no") or session.get("user") or "me"
+    if request.method == "POST":
+        f = clean(request.form.get("friend", ""))
         if f:
-            ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
-            ex2=c.execute("SELECT id FROM users WHERE staff_no=?", (f,)).fetchone()
-            msg="Already added." if ex else ("No user with that Staff No." if not ex2 else "Friend request sent.")
-            c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex and ex2 else None
-    rows=c.execute("SELECT * FROM friends ORDER BY id DESC").fetchall();lis="".join([f"<li>{r['me']} -> {r['friend']} - {r['status']}</li>" for r in rows])
-    return "<h2>Friends</h2><p>"+msg+"</p><form method='post'><input name='friend' placeholder='Friend Staff No' required> <button>Add Friend</button></form><ul>"+lis+"</ul><a href='/shareout'>Back</a>"
+            ex = c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me, f)).fetchone()
+            ex2 = c.execute("SELECT id FROM users WHERE staff_no=?", (f,)).fetchone()
+            if ex:
+                msg = "Already added."
+            elif not ex2:
+                msg = "No user with that Staff No."
+            else:
+                c.execute("INSERT INTO friends(me, friend, status) VALUES(?, ?, ?)", (me, f, "pending"))
+                c.commit()
+                msg = "Friend request sent."
+    users = c.execute("SELECT staff_no, full_names FROM users ORDER BY full_names").fetchall()
+    mine = [m["friend"] for m in c.execute("SELECT friend FROM friends WHERE me=?", (me,)).fetchall()]
+    cards = ""
+    for u in users:
+        if u["staff_no"] in mine:
+            btn = "<span>Added</span>"
+        else:
+            btn = "<form method='post' style='margin:0'><input type='hidden' name='friend' value='" + u["staff_no"] + "'><button>Add Friend</button></form>"
+        cards += "<div style='border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between'><div><b>" + u["full_names"] + "</b><br><small>" + u["staff_no"] + "</small></div>" + btn + "</div>"
+    return "<h2>Friends - All Members</h2><p>" + msg + "</p>" + cards + "<a href='/shareout'>Back</a>"
 # --- FRIENDS INTERACTIVE - Search + Filter + Popup + Instant Add ---
 @app.after_request
 def friends_interactive(response):
