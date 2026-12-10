@@ -1090,9 +1090,10 @@ def friends():
     return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:linear-gradient(180deg,#dbeafe,#e0e7ff,#f8fafc);min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p><p style='color:#666;font-size:13px'>Logged in as: "+me+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#2563eb(135deg,#2563eb,#7c3aed,#ec4899)'>← Back</a></div>"
 @app.route("/profile/<staff_no>")
 def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><p>{u['email'] if 'email' in u.keys() else ''}</p><p>{u['phone'] if 'phone' in u.keys() else ''}</p><p>{u['department'] if 'department' in u.keys() else ''}</p><p><a href='/members'>Back</a></p></div>"
-       c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
-        f=(request.form.get("friend") or "").strip()
-        if f:
+@app.route("/members")
+def members():
+    f=(request.form.get("friend") or "").strip()
+    if f:
             ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
             msg="Already added." if ex else "Friend request sent."
             c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex else None
