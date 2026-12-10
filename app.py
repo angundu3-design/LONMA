@@ -1305,9 +1305,33 @@ def api_create_account():
 @app.route("/members")
 def members_page():
     data, tc, tm, rate = calc_shares()
-    data = sorted(data, key=lambda d: d["full_names"])
-    rows = ""
+    proj = request.args.get("project", "All")
+    projects = sorted({(d["project"] or "").strip() for d in data if (d["project"] or "").strip()})
+    from collections import Counter
+    counts = Counter([(d["project"] or "").strip() for d in data])
+    total = sum(counts.values())
+    if proj != "All":
+        data = [d for d in data if (d["project"] or "").strip() == proj]
+    opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
+    for p in projects:
+        opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
+    dropdown = f"<label><b>Filter by Project:</b><br><select onchange=\"location='/members?project='+this.value\" style='width:100%;padding:12px;font-size:16px;border-radius:12px;margin:8px 0'>{opts}</select></label>"
+    cards = ""
     for d in data:
-        rows += f"<div style='display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #eee'><div><b>{d['full_names']}</b><br><span style='color:#888'>{d['staff_no']} · {d['project']}</span></div><b>KES {format(d['share'], ',.2f')}</b></div>"
-    body = f"<h2>Members - {len(data)}</h2>{rows}"
+        initial = d["full_names"][:1].upper() if d["full_names"] else "?"
+        pr = d["project"] or ""
+        cards += f"""
+        <div style='background:#fff;border-radius:20px;box-shadow:0 2px 10px #0001;margin:14px 0;padding:16px'>
+          <div style='display:flex;gap:14px;align-items:center'>
+            <div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'>{initial}</div>
+            <div><div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div><div style='color:#888'>{d["staff_no"]} · {pr}</div><div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>● Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>{pr}</span></div></div>
+          </div>
+          <div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>
+            <div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>{d["staff_no"]}</b></div>
+            <div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>{pr}</b></div>
+            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
+            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES {format(d["share"], ",.2f")}</b></div>
+          </div>
+        </div>"""
+    body = f"<h2>Members - {len(data)} showing</h2>{dropdown}{cards}"
     return shell("Members", body)
