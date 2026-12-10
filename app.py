@@ -1088,15 +1088,6 @@ def friends():
         p=[x[0] for x in n.split() if x][:2];return "".join(p).upper()
     cards="".join([f"<div style='background:#fff;border-radius:18px;padding:14px;border:1px solid #e0e7ff;box-shadow:0 4px 14px rgba(37,99,235,.12);margin:10px 0;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)'><a href='/profile/{u['staff_no']}?staff_no={me}' style='text-decoration:none'><div style='width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px'>{av(u['full_names'])}</div></a><div style='flex:1'><a href='/profile/{u['staff_no']}?staff_no={me}' style='text-decoration:none;color:#111;font-weight:700'>{u['full_names']}</a><div style='color:#666;font-size:13px'>{u['staff_no']} • View Profile</div></div>" + ("<span style='color:green;font-weight:700'>Added ✓</span>" if u['staff_no'] in mine else f"<form method='post' style='margin:0'><input type='hidden' name='staff_no' value='{me}'><input type='hidden' name='friend' value='{u['staff_no']}'><button style='background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:700'>Add Friend</button></form>") + "</div>" for u in users])
     return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:linear-gradient(180deg,#dbeafe,#e0e7ff,#f8fafc);min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p><p style='color:#666;font-size:13px'>Logged in as: "+me+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#2563eb(135deg,#2563eb,#7c3aed,#ec4899)'>← Back</a></div>"
-@app.route("/profile/<staff_no>")
-def profile(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else "".join([f"<tr><td><b>{k}</b></td><td>{u[k]}</td></tr>" for k in u.keys() if u[k] not in (None,"","N/A","NA")]) and f"<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif'><h2>{u['full_names']} - {u['staff_no']}</h2><table style='width:100%;background:white;border-collapse:collapse'>{''.join([f'<tr><td style=\"font-weight:bold;padding:10px;border-bottom:1px solid #ddd\">{k}</td><td style=\"padding:10px;border-bottom:1px solid #ddd\">{u[k]}</td></tr>' for k in u.keys() if u[k] not in (None,'','N/A','NA')])}</table><p><a href='/members'>Back</a></p></div>"
-    det="".join([f"<tr><td style='font-weight:bold;padding:10px;border-bottom:1px solid #ddd'>{k}</td><td style='padding:10px;border-bottom:1px solid #ddd'>{u[k]}</td></tr>" for k in u.keys() if u[k] not in (None,"","N/A","NA")])
-    return f"<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif'><h2>{u['full_names']} - {u['staff_no']}</h2><table style='width:100%;background:white;border-collapse:collapse'>{det}</table><p>Friends: {fc}</p><p><a href='/members'>Back</a></p></div>"
-    c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg="";me=request.args.get("email") or request.form.get("email") or "me"
-    if request.method=="POST":
-        f=(request.form.get("friend") or "").strip()
-        if f:
-            ex=c.execute("SELECT id FROM friends WHERE me=? AND friend=?", (me,f)).fetchone()
             msg="Friend request sent." if not ex else "Already added."
             c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex else None
             c.commit() if not ex else None
@@ -1378,3 +1369,11 @@ def shareout_clean():
         rows += "<tr><td><b>" + d["full_names"] + "</b><br><small>" + d["staff_no"] + " - " + d["project"] + "</small></td><td>" + str(d["month_joined"]) + "</td><td class='num'>" + str(d["months"]) + "</td><td class='num'>KES " + format(d["contribution"], ",.0f") + "</td><td class='num'><b>KES " + format(d["share"], ",.2f") + "</b></td></tr>"
     body = "<h1>Share-Out Per Person</h1><p>" + str(len(data)) + " members - KES " + format(DISTRIBUTABLE, ",.0f") + " to share</p><button class='btn' onclick='window.print()' style='margin-bottom:14px'>Print</button><div class='card' style='padding:0;overflow-x:auto'><table><tr><th>Member</th><th>Date Joined</th><th class='num'>Months</th><th class='num'>Contributed</th><th class='num'>Share Payable</th></tr>" + rows + "</table></div>"
     return shell("Share-Out", body)
+@app.route("/profile/<staff_no>")
+def profile(staff_no):
+    c=get_db()
+    u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
+    if not u:
+        return "Member not found <a href='/members'>Back</a>"
+    det="".join([f"<tr><td><b>{k}</b></td><td>{u[k]}</td></tr>" for k in u.keys() if u[k] not in (None,"","N/A","NA")])
+    return f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><table style='width:100%'>{det}</table><p><a href='/members'>Back</a></p></div>"
