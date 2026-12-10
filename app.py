@@ -1109,7 +1109,6 @@ if request.method=="POST":
             msg="Already added." if ex else "Friend request sent."
             c.execute("INSERT INTO friends(me,friend,status) VALUES(?,?,?)", (me,f,"pending")) if not ex else None
             c.commit() if not ex else None
-    users=c.execute("SELECT staff_no, full_names FROM users ORDER BY full_names").fetchall();mine=c.execute("SELECT friend FROM friends").fetchall();mine=[m['friend'] for m in mine]
     cards="".join([f"<div style='border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center'><div><b>{u['full_names']}</b><br><small>{u['staff_no']}</small></div>" + ("<span>Added ✓</span>" if u['staff_no'] in mine else f"<form method='post' style='margin:0'><input type='hidden' name='friend' value='{u['staff_no']}'><button>Add Friend</button></form>") + "</div>" for u in users])
     return "<h2>Friends - All Members</h2><p>"+msg+"</p>"+cards+"<a href='/shareout'>Back</a>"
     c=get_db();c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)");msg=""
