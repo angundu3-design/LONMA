@@ -1289,7 +1289,7 @@ def members_page():
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
-  dropdown = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'><label><b>Filter by Project...
+  dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
  cards = "".join([f"""
  <div data-card style='background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px'>
 """])
@@ -1344,3 +1344,9 @@ def shareout_csv():
     for d in data:
         w.writerow([d["full_names"], d["staff_no"], d["project"], d.get("months_active", d.get("months", "")), round(d["share"], 2)])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
+_old_members = app.view_functions['members']
+def _members_search(*a, **k):
+    html = _old_members(*a, **k)
+    search = "<input id='msrch' oninput=\"document.querySelectorAll('div').forEach(c=>{if(c.innerText && c.innerText.includes('Staff No')){c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none'}})\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
+    return html.replace('Filter by Project', search + 'Filter by Project', 1)
+app.view_functions['members'] = _members_search
