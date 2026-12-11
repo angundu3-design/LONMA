@@ -1289,7 +1289,7 @@ def members_page():
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
-         search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search name, staff no, phone...' style='width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px'>"
+    search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search name, staff no, phone...' style='width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px'>"
     dropdown = f"<label><b>Filter by Project:</b><br><select onchange=\"location='/members?project='+this.value\" style='width:100%;padding:12px;font-size:16px;border-radius:12px;margin:8px 0'>{opts}</select></label>"
     cards = ""
     for d in data:
