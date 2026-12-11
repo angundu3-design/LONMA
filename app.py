@@ -1289,10 +1289,8 @@ def members_page():
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
-    dropdown = f"<label><b>Filter by Project:</b> <select onchange="location='/members?project='+this.value"><option value=''>All Projects</option>{opts}</select></label><br><br>"
- cards = "".join([f"""
- <div data-card style='background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px'>
-"""])
+      dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
+ cards = f"""<div data-card style='background:#fff;...
           <div style='display:flex;gap:14px;align-items:center'>
             <div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'>{initial}</div>
             <div><div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div><div style='color:#888'>{d["staff_no"]} · {pr}</div><div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>● Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>{pr}</span></div></div>
@@ -1302,9 +1300,9 @@ def members_page():
             <div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>{pr}</b></div>
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES {format(d["share"], ",.2f")}</b></div>
-          </div>
-       {dropdown}
-    {dropdown}{cards}"
+         </div></div>"""
+         body = f"""{dropdown}
+      {cards}"""
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
