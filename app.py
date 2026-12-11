@@ -1314,7 +1314,15 @@ def shareout_page():
     data, tc, tm, rate = calc_shares()
     data = sorted(data, key=lambda d: d["full_names"])
     rows = ""
-        from datetime import datetime
+            for d in data:
+        months = d.get("months_active", d.get("months", d.get("m", 11)))
+        try:
+            months = int(months)
+            if months > 11:
+                months = 11
+        except:
+            months = 11
+        rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{months} months</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
     rows = ""
     for d in data:
         # --- CALCULATE MONTHS: Jan-Nov = 11 months max ---
