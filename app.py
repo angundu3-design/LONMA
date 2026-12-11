@@ -1315,7 +1315,8 @@ def shareout_page():
     data = sorted(data, key=lambda d: d["full_names"])
     rows = ""
     for d in data:
-        rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
+       months = d.get("months_active", d.get("months", d.get("m", "")))
+rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{months}</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
     body = f"""
     <div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
       <a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>⬇ Download Excel (CSV)</a>
@@ -1335,7 +1336,7 @@ def shareout_csv():
     data = sorted(data, key=lambda d: d["full_names"])
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["Full Names", "Staff No", "Project", "Shareout"])
+    w.writerow(["Full Names", "Staff No", "Project", "Months Active", "Shareout"])
     for d in data:
-        w.writerow([d["full_names"], d["staff_no"], d["project"], round(d["share"], 2)])
+        w.writerow([d["full_names"], d["staff_no"], d["project"], d.get("months_active", d.get("months", "")), round(d["share"], 2)])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
