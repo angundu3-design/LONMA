@@ -1290,7 +1290,7 @@ def members_page():
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
   search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
-  dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
+  dropdown = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'><label><b>Filter by Project...
  cards = "".join([f"""
  <div data-card style='background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px'>
 """])
@@ -1304,8 +1304,8 @@ def members_page():
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES {format(d["share"], ",.2f")}</b></div>
           </div>
-        </div>"""
-    body = f"<h2>Members - ...{search_html}{dropdown}{cards}"
+       {dropdown}
+    {dropdown}{cards}"
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
