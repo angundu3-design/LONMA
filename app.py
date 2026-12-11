@@ -1324,7 +1324,7 @@ rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project'
     </div>
     <h2>Shareout - {len(data)} members</h2>
     <p>Total: KES {format(tc, ',.2f')} &nbsp;|&nbsp; Total Members: {tm} &nbsp;|&nbsp; Rate: KES {format(rate, ',.2f')}</p>
-    <table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='padding:12px;text-align:left'>Full Names</th><th style='padding:12px;text-align:left'>Staff No</th><th style='padding:12px;text-align:left'>Project</th><th style='padding:12px;text-align:right'>Shareout</th></tr>{rows}</table>
+       <table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='padding:12px;text-align:left'>Full Names</th><th style='padding:12px;text-align:left'>Staff No</th><th style='padding:12px;text-align:left'>Project</th><th style='padding:12px;text-align:left'>Months Active</th><th style='padding:12px;text-align:right'>Shareout</th></tr>{rows}</table>
     """
     return shell("Shareout", body)
 
