@@ -1301,9 +1301,9 @@ def members_page():
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
             <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES {format(d["share"], ",.2f")}</b></div>
            </div></div>""" for d in data for pr in [d["project"]])
-         body = f"""{dropdown}
-      {cards}"""
-    return shell("Members", body)
+  body = f"""{dropdown}
+  {cards}"""
+  return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
     data, tc, tm, rate = calc_shares()
