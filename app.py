@@ -738,8 +738,8 @@ def index():
      body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>BALANCE TO SHARE</div><div style='margin-top:10px;font-weight:700'>BF: KES " + format(BF) + " | Less Retained: KES " + format(retained) + " | Balance to Share: KES " + format(to_share) + "</div></div>"
     body += "<div style='display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px'>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL MEMBERS</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:18px;font-family:Georgia,serif'>" + str(total_members) + "</div></div>"
-    body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL PROJECTS</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:18px;font-family:Georgia,serif'>" + str(len(projects)) + "</div></div>"
-    body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>ACTIVE PROJECTS</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:14px;font-family:Georgia,serif'>" + str(len(projects)) + "</div></div>"
+    body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL PROJECTS</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:18px;font-family:Georgia,serif'>" + str(0) + "</div></div>"
+    body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>ACTIVE PROJECTS</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:14px;font-family:Georgia,serif'>" + str(0) + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>MEMBER CONTRIBUTION</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:14px;font-family:Georgia,serif'>" + format(BF) + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>FUND BALANCE</div><div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:14px;font-family:Georgia,serif'>" + format(BF, ",.0f") + "</div></div>"
     body += "</div>"
@@ -1307,7 +1307,7 @@ def members_page():
     form += "<input type='text' name='q' value=\"" + safe_q + "\" placeholder='Search by name, staff or project' style='width:100%;height:48px;border:1px solid #D1D5DB;border-radius:12px;padding:0 14px;font-size:14px;margin-bottom:12px'>"
     form += "<select name='project' onchange='this.form.submit()' style='width:100%;max-width:280px;height:48px;border:1px solid #111827;border-radius:12px;padding:0 14px;font-size:14px;background:#fff'>" + opts + "</select>"
     form += "<button type='submit' style='display:none'>Search</button></form>"
-    head = "<div style='margin-bottom:14px'><div style='font-size:15px;color:#6B7280'>" + str(total) + " members - " + str(len(projects)) + " projects</div></div>"
+    head = "<div style='margin-bottom:14px'><div style='font-size:15px;color:#6B7280'>" + str(total) + " members - " + str(0) + " projects</div></div>"
     cards = ""
     for d in data:
         pr = d["project"]
