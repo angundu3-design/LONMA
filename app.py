@@ -1289,7 +1289,7 @@ def members_page():
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
-  search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search by + search_html + dropdown +name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
+   search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
  dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
  if proj:
   data = [d for d in data if d.get("project")==proj]
