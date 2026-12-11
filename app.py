@@ -1316,7 +1316,7 @@ def shareout_page():
     rows = ""
     for d in data:
        months = d.get("months_active", d.get("months", d.get("m", "")))
-rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{months}</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
+    rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{d.get('months', '')}</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
     body = f"""
     <div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
       <a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>⬇ Download Excel (CSV)</a>
