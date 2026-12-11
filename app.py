@@ -718,9 +718,11 @@ def terms_page():
  body='''<div class="eyebrow">Welfare Clauses · 2026</div><h1>Terms &amp; Policies</h1><div class="card"><h2>Death Benefits</h2><table><tr><th>Beneficiary</th><th>Benefit</th></tr><tr><td><b>Member</b></td><td><b>KES 100,000</b></td></tr><tr><td><b>Spouse</b></td><td><b>KES 50,000</b></td></tr><tr><td><b>Child</b></td><td><b>KES 40,000</b></td></tr><tr><td><b>Parents</b></td><td><b>KES 40,000</b></td></tr></table><div class="row"><span>Spouse</span><b>Must be registered</b></div><div class="row"><span>Child</span><b>Birth certificate required</b></div><div class="row"><span>Parents</span><b>Birth certificate + parent ID required</b></div><div class="row"><span>No biological parents</span><b>May nominate one guardian</b></div></div><div class="card"><h2>Loss of Earning</h2><p>After 10 days unable to work due to injury at work: 50% of basic pay, max KES 20,000, paid end of month.</p></div><div class="card"><h2>Contribution: KES 300 Monthly</h2><p>Deducted from monthly pay.</p></div><div class="card"><h2>Management</h2><p>Committee elected by all members. Every project must have at least one member on board.</p></div><div class="card"><h2>Disbursement</h2><div class="row"><span>Death</span><b>Within 2 days on death notification</b></div><div class="row"><span>Incapacitation</span><b>End of month</b></div></div><div class="card"><h2>Year-End: Min Balance KES 250,000</h2><p>Above that shared only among current active members, per contribution share. FIG Year-End 30 Nov. Audited accounts in FACES group by 20 Dec.</p></div><div class="card"><h2>Accountable Leadership</h2><div class="row"><span><b>Marlon K. Ang&apos;undu</b><div style="color:#6B7280">Chairman · FIG</div></span><b>+254 707 780 807</b></div><div class="row"><span><b>Mary Ngotah</b><div style="color:#6B7280">GCB</div></span><b>0719 203 286</b></div><div class="row"><span><b>Celestine Ouko</b><div style="color:#6B7280">SC Johnsons</div></span><b>0725 543 224</b></div><div class="row"><span><b>Irene Wamuyu</b><div style="color:#6B7280">Nairobi Java</div></span><b>0719 606 834</b></div></div>'''
  return shell("Terms",body)
 @app.route("/policies")
-def policies_page(): return redirect("/terms")
 @app.route("/breakdown")
+def policies_page(): return redirect("/terms")
+@app.route("/breakdown")        
 def breakdown_page(): return redirect("/breakdown2")
+@app.route("/")
 @app.route("/breakdown2")
 def index():
     data, tc, tm, rate = calc_shares()
