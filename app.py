@@ -658,7 +658,7 @@ def calc_shares():
     out=[]
     for r in rows:
          mo=months_active(r["month_joined"]);out.append({"id":r["id"],"staff_no":r["staff_no"] or "","full_names":r["full_names"] or "","project":norm_project(r["project"]),"email":"","month_joined":r["month_joined"] or "","months":mo,"contribution":mo*MONTHLY_RATE,"share":0.0,"per_month":0.0})
-   tm=sum(x["months"] for x in out); tc=DISTRIBUTABLE; rate=DISTRIBUTABLE/tm if tm else 0
+    tm=sum(x["months"] for x in out); tc=DISTRIBUTABLE; rate=DISTRIBUTABLE/tm if tm else 0
     for x in out: x["per_month"]=round(rate,2);x["share"]=round(x["months"]*rate,2)
     diff=round(DISTRIBUTABLE-sum(x["share"] for x in out),2)
     if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
