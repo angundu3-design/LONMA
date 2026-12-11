@@ -658,7 +658,7 @@ def calc_shares():
     out=[]
     for r in rows:
          mo=months_active(r["month_joined"]);out.append({"id":r["id"],"staff_no":r["staff_no"] or "","full_names":r["full_names"] or "","project":norm_project(r["project"]),"email":"","month_joined":r["month_joined"] or "","months":mo,"contribution":mo*MONTHLY_RATE,"share":0.0,"per_month":0.0})
-    tm=sum(x["months"] for x in out);tc=sum(x["contribution"] for x in out);rate=DISTRIBUTABLE/tm if tm else 0
+   tm=sum(x["months"] for x in out); tc=DISTRIBUTABLE; rate=DISTRIBUTABLE/tm if tm else 0
     for x in out: x["per_month"]=round(rate,2);x["share"]=round(x["months"]*rate,2)
     diff=round(DISTRIBUTABLE-sum(x["share"] for x in out),2)
     if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
@@ -1330,7 +1330,7 @@ def shareout_page():
       <button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>🖨 Print</button>
     </div>
     <h2>Shareout - {len(data)} members</h2>
-    <p>Total: KES {format(tc, ',.2f')} &nbsp;|&nbsp; Less BF Deduction: KES 250,000.00 &nbsp;|&nbsp; Net Shareout: KES {format(tc-250000, ',.2f')}</p>
+    <p>BF: KES {format(BF, ',.2f')} &nbsp;|&nbsp; Less Retained: KES {format(RESERVE, ',.2f')} &nbsp;|&nbsp; Balance to Share: KES {format(tc, ',.2f')}</p>
        <table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='padding:12px;text-align:left'>Full Names</th><th style='padding:12px;text-align:left'>Staff No</th><th style='padding:12px;text-align:left'>Project</th><th style='padding:12px;text-align:left'>Months Active</th><th style='padding:12px;text-align:right'>Shareout</th></tr>{rows}</table>
     """
     return shell("Shareout", body)
