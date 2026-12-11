@@ -1198,7 +1198,7 @@ def top_logos2(response):
   var bar = document.createElement('div');
   bar.id='top-logos-bar';
   bar.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px';
- bar.innerHTML = "<div style='text-align:center;font-weight:800;font-size:14px'>LONMA ORBIT<br><span style='font-weight:400;font-size:11px;color:#666'>FIG BRANDS</span></div>";
+ bar.innerHTML = "<div style='text-align:center;font-weight:800;font-size:14px'><br><span style='font-weight:400;font-size:11px;color:#666'>FIG BRANDS</span></div>";
   h2.before(bar);
 })();
 </script>
