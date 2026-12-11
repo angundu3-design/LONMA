@@ -1288,7 +1288,7 @@ def members_page():
         data = [d for d in data if (d["project"] or "").strip() == proj]
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
-    opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"; dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
+        opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"; dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
     dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
     cards = "".join(f"""<div data-card style='background:#fff;...
           <div style='display:flex;gap:14px;align-items:center'>
