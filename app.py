@@ -725,15 +725,14 @@ def breakdown_page(): return redirect("/breakdown2")
 @app.route("/")
 @app.route("/breakdown2")
 def index():
-    data, tc, tm, rate = calc_shares()
-    total = len(data)
-    projects = sorted({(d["project"] or "").strip() for d in data if (d["project"] or "").strip()})
-    balance = tc
+        members = DB.get("members", [])
+    total_members = len(members)
+    BF = 857559
     retained = 250000
-    to_share = balance - retained
-    if to_share < 0:
-        to_share = 0
+    to_share = BF - retained
+    per_member = to_share / total_members if total_members else 0
     body = ""
+    body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>BALANCE BROUGHT FORWARD (BF)</div><div style='font-size:32px;font-weight:800;margin-top:6px'>KES " + format(BF) + "</div><div style='margin-top:10px;font-weight:600'>Less Retained: KES " + format(retained) + " | Balance to Share: KES " + format(to_share) + "</div><div style='margin-top:8px;color:#374151'>Shareout = BF - Retained. Retained KES 250,000 is kept. Remaining KES " + format(to_share) + " is divided among " + str(total_members) + " total members according to month of contribution.</div><div style='margin-top:8px;color:#6B7280'>Average per member: KES " + format(round(per_member)) + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>BALANCE TO SHARE</div><div style='margin-top:10px;font-weight:700'>BF: KES " + format(balance) + " | Less Retained: KES " + format(retained) + " | Balance to Share: KES " + format(to_share) + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL MEMBERS</div>"
