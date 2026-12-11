@@ -1314,9 +1314,38 @@ def shareout_page():
     data, tc, tm, rate = calc_shares()
     data = sorted(data, key=lambda d: d["full_names"])
     rows = ""
+        from datetime import datetime
+    rows = ""
     for d in data:
-       months = d.get("months_active", d.get("months", d.get("m", "")))
-    rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{d.get('months', '')}</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
+        # --- CALCULATE MONTHS: Jan-Nov = 11 months max ---
+        join_str = d.get('date_joined') or d.get('join_date') or d.get('joined') or d.get('Date Joined') or ''
+        months = 11
+        try:
+            join_str_clean = str(join_str).strip()[:10]
+            if '-' in join_str_clean:
+                parts = list(map(int, join_str_clean.split('-')))
+                if parts[0] > 100:
+                    y, m, day = parts
+                else:
+                    day, m, y = parts
+            else:
+                day, m, y = map(int, join_str_clean.split('/'))
+                if y < 100:
+                    y += 2000
+            # If joined in shareout year, count from join month to Nov
+            # 2025 shareout: year = 2025, 2026 shareout: year = 2026
+            share_year = 2026
+            if y == share_year:
+                months = 12 - m  # Jan=11, Feb=10, Mar=9...
+            elif y < share_year:
+                months = 11
+            else:
+                months = 0
+            if months < 0:
+                months = 0
+        except:
+            pass
+        rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{months} months</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
     body = f"""
     <div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
       <a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>⬇ Download Excel (CSV)</a>
