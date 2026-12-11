@@ -737,7 +737,7 @@ def index():
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL MEMBERS</div>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700;margin-top:6px'></div>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;margin-top:2px'>FIG BRANDS</div>"
-    body += "<div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:18px;font-family:Georgia,serif'>" + str(total) + "</div></div>"
+    body += "<div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:18px;font-family:Georgia,serif'>" + str(total_members) + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>PROJECTS</div>"
     body += "<div style='font-size:42px;font-weight:800;color:#0f2a44;margin-top:14px;font-family:Georgia,serif'>" + str(len(projects)) + "</div></div>"
