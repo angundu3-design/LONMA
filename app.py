@@ -1289,14 +1289,16 @@ def members_page():
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
-    search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search name, staff no, phone...' style='width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px'>"
-    dropdown = f"<label><b>Filter by Project:</b><br><select onchange=\"location='/members?project='+this.value\" style='width:100%;padding:12px;font-size:16px;border-radius:12px;margin:8px 0'>{opts}</select></label>"
-    cards = ""
-    for d in data:
-        initial = d["full_names"][:1].upper() if d["full_names"] else "?"
-        pr = d["project"] or ""
-        cards += f"""
-        <div style='background:#fff;border-radius:20px;box-shadow:0 2px 10px #0001;margin:14px 0;padding:16px'>
+  search_html = f"<input id='msrch' oninput=\"document.querySelectorAll('[data-card]').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')\" placeholder='Search by + search_html + dropdown +name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
+ dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
+ if proj:
+  data = [d for d in data if d.get("project")==proj]
+ opts = "".join([f"<option value='{p}' {'selected' if p==proj else ''}>{p}</option>" for p in projects])
+ for p in projects:
+  opts += f"<option value='{p}'>{p}</option>"
+ cards = "".join([f"""
+ <div data-card style='background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px'>
+"""])
           <div style='display:flex;gap:14px;align-items:center'>
             <div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'>{initial}</div>
             <div><div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div><div style='color:#888'>{d["staff_no"]} · {pr}</div><div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>● Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>{pr}</span></div></div>
