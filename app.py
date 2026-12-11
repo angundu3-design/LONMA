@@ -725,8 +725,7 @@ def breakdown_page(): return redirect("/breakdown2")
 @app.route("/")
 @app.route("/breakdown2")
 def index():
-    members = DB.get("members", [])
-    total_members = len(members)
+    total_members = 290
     BF = 857559
     retained = 250000
     to_share = BF - retained
