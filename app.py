@@ -1303,7 +1303,7 @@ def members_page():
             </div></div>""" for d in data for pr in [d["project"]])
     body = f"""{dropdown}
    {cards}"""
-   return shell("Members", body)
+    return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
     data, tc, tm, rate = calc_shares()
