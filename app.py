@@ -1309,3 +1309,33 @@ def members_page():
         </div>"""
     body = f"<h2>Members - {len(data)} showing</h2>{dropdown}{cards}"
     return shell("Members", body)
+@app.route("/shareout")
+def shareout_page():
+    data, tc, tm, rate = calc_shares()
+    data = sorted(data, key=lambda d: d["full_names"])
+    rows = ""
+    for d in data:
+        rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td style='text-align:right'><b>KES {format(d['share'], ',.2f')}</b></td></tr>"
+    body = f"""
+    <div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
+      <a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>⬇ Download Excel (CSV)</a>
+      <button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>🖨 Print</button>
+    </div>
+    <h2>Shareout - {len(data)} members</h2>
+    <p>Total: KES {format(tc, ',.2f')} &nbsp;|&nbsp; Total Members: {tm} &nbsp;|&nbsp; Rate: KES {format(rate, ',.2f')}</p>
+    <table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='padding:12px;text-align:left'>Full Names</th><th style='padding:12px;text-align:left'>Staff No</th><th style='padding:12px;text-align:left'>Project</th><th style='padding:12px;text-align:right'>Shareout</th></tr>{rows}</table>
+    """
+    return shell("Shareout", body)
+
+@app.route("/shareout.csv")
+def shareout_csv():
+    import io, csv
+    from flask import Response
+    data, tc, tm, rate = calc_shares()
+    data = sorted(data, key=lambda d: d["full_names"])
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(["Full Names", "Staff No", "Project", "Shareout"])
+    for d in data:
+        w.writerow([d["full_names"], d["staff_no"], d["project"], round(d["share"], 2)])
+    return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
