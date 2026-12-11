@@ -1289,7 +1289,7 @@ def members_page():
     opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
     for p in projects:
         opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"
-  dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
+    dropdown = f"<label><b>Filter by Project:</b> <select onchange="location='/members?project='+this.value"><option value=''>All Projects</option>{opts}</select></label><br><br>"
  cards = "".join([f"""
  <div data-card style='background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px'>
 """])
