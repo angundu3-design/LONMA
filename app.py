@@ -753,7 +753,7 @@ def index():
     body += "<div style='font-size:38px;font-weight:800;color:#0f2a44;margin-top:10px;font-family:Georgia,serif'>KES " + format(retained, ",.0f") + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL CONTRIBUTIONS</div>"
-    body += "<div style='font-size:28px;font-weight:800;color:#0f2a44;margin-top:10px;font-family:Georgia,serif'>KES " + format(tc, ",.2f") + "</div></div>"
+    body += "<div style='font-size:28px;font-weight:800;color:#0f2a44;margin-top:10px;font-family:Georgia,serif'>KES " + format(BF, ",.2f") + "</div></div>"
     return shell("Overview", body)
 @app.route("/community")
 def community_page():
