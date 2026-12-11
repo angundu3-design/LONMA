@@ -734,6 +734,7 @@ def index():
     if to_share < 0:
         to_share = 0
     body = ""
+    body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'><div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>BALANCE TO SHARE</div><div style='margin-top:10px;font-weight:700'>BF: KES " + format(balance) + " | Less Retained: KES " + format(retained) + " | Balance to Share: KES " + format(to_share) + "</div></div>"
     body += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:20px;margin-bottom:16px'>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700'>TOTAL MEMBERS</div>"
     body += "<div style='color:#6B7280;font-size:12px;letter-spacing:2px;font-weight:700;margin-top:6px'>LONMA ORBIT</div>"
