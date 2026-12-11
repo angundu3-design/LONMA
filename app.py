@@ -1330,7 +1330,7 @@ def shareout_page():
       <button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>🖨 Print</button>
     </div>
     <h2>Shareout - {len(data)} members</h2>
-    <p>Total: KES {format(tc, ',.2f')} &nbsp;|&nbsp; Total Members: {tm} &nbsp;|&nbsp; Rate: KES {format(rate, ',.2f')}</p>
+    <p>Total: KES {format(tc, ',.2f')} &nbsp;|&nbsp; Less BF Deduction: KES 250,000.00 &nbsp;|&nbsp; Net Shareout: KES {format(tc-250000, ',.2f')}</p>
        <table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='padding:12px;text-align:left'>Full Names</th><th style='padding:12px;text-align:left'>Staff No</th><th style='padding:12px;text-align:left'>Project</th><th style='padding:12px;text-align:left'>Months Active</th><th style='padding:12px;text-align:right'>Shareout</th></tr>{rows}</table>
     """
     return shell("Shareout", body)
