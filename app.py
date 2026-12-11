@@ -1101,7 +1101,7 @@ def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff
 @app.route("/members-old", methods=["GET", "POST"])
 def members():   
      c = get_db()
-    c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)")
+     c.execute("CREATE TABLE IF NOT EXISTS friends(id INTEGER PRIMARY KEY, me TEXT, friend TEXT, status TEXT)")
     msg = ""
     me = session.get("staff_no") or session.get("user") or "me"
     if request.method == "POST":
