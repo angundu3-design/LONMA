@@ -1254,55 +1254,50 @@ def member_login_api():
 @app.route("/create-account")
 def create_account_page():
     html = """<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>Create Account - F.I.G BRANDS</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:420px;margin:30px auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px'><h2>Create Account</h2><p style='font-size:13px;color:#64748b'>Join F.I.G BRANDS Welfare System</p><label>Full Names *</label><br><input id='full_names' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Email *</label><br><input id='email' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Phone</label><br><input id='phone' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Staff No</label><br><input id='staff_no' placeholder='e.g. FIG/001' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Project</label><br><input id='project' placeholder='e.g. Pwani, Java House' style='width:100%;height:38px;margin:6px 0 10px;padding:0 10px'><br><label>Password *</label><br><input id='password' type='password' style='width:100%;height:38px;margin:6px 0;padding:0 10px'><br><button onclick='doCreate()' style='width:100%;height:40px;background:#0f2a4a;color:#fff;border:none;border-radius:8px;margin-top:14px'>Create Account</button><p id='msg' style='font-size:12px;text-align:center'></p><p style='font-size:13px;text-align:center'>Already have account? <a href='/login'>Login</a></p></div><script>async function doCreate(){let d={full_names:document.getElementById('full_names').value,email:document.getElementById('email').value,phone:document.getElementById('phone').value,staff_no:document.getElementById('staff_no').value,project:document.getElementById('project').value,password:document.getElementById('password').value};let r=await fetch('/api/create-account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();let m=document.getElementById('msg');m.textContent=j.error||j.message;m.style.color=r.ok?'green':'red';if(r.ok)setTimeout(()=>location.href='/login',800);}</script></body></html>"""
-    return render_template_string(html)
-
-@app.route("/api/create-account", methods=["POST"])
-def api_create_account():
-    data = request.get_json(silent=True)
-    if not data or not data.get("email") or not data.get("password") or not data.get("full_names"):
-        return jsonify({"error": "Full names, email and password required"}), 400
-    conn = get_db()
-    try:
-        if conn.execute("SELECT id FROM users WHERE email=?", (data["email"],)).fetchone():
-            return jsonify({"error": "Email already registered - please Login"}), 400
-        api_key = "fig_" + secrets.token_hex(16)
-        conn.execute("BEGIN IMMEDIATE")
-        conn.execute("INSERT INTO users (staff_no,full_names,project,email,password,phone,role,api_key) VALUES (?,?,?,?,?,?,?,?)", (data.get("staff_no",""), data.get("full_names",""), data.get("project","HQ"), data["email"], generate_password_hash(data["password"]), data.get("phone",""), "Member", api_key))
-        conn.execute("COMMIT")
-        return jsonify({"message": "Account created! Now login."}), 201
-    except Exception as e:
-        try: conn.execute("ROLLBACK")
-        except: pass
-        return jsonify({"error": str(e)}), 400
-    finally:
-        conn.close()
-@app.route("/members")
+   @app.route("/members")
 def members_page():
     data, tc, tm, rate = calc_shares()
-    proj = request.args.get("project", "All")
-    projects = sorted({(d["project"] or "").strip() for d in data if (d["project"] or "").strip()})
+    q = (request.args.get("q", "") or "").strip()
+    ql = q.lower()
+    proj = (request.args.get("project", "All") or "All").strip()
+    all_data = list(data)
+    projects = sorted({(d["project"] or "").strip() for d in all_data if (d["project"] or "").strip()})
     from collections import Counter
-    counts = Counter([(d["project"] or "").strip() for d in data])
-    total = sum(counts.values())
+    counts = Counter([(d["project"] or "").strip() for d in all_data])
+    total = len(all_data)
     if proj != "All":
-        data = [d for d in data if (d["project"] or "").strip() == proj]
-    opts = f"<option value='All' {'selected' if proj=='All' else ''}>All Projects ({total})</option>"
+        pn = norm_project(proj).lower()
+        data = [d for d in data if norm_project(d["project"]).lower() == pn]
+    if ql:
+        data = [d for d in data if ql in (d["full_names"] or "").lower() or ql in (d["staff_no"] or "").lower() or ql in (d["project"] or "").lower()]
+    opts = "<option value='All'" + (" selected" if proj == "All" else "") + ">All Projects (" + str(total) + ")</option>"
     for p in projects:
-        opts += f"<option value='{p}' {'selected' if p==proj else ''}>{p} ({counts[p]})</option>"; dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
-    dropdown = f"<label><b>Filter by Project:</b> <select onchange=\"location='/members?project='+this.value\"><option value=''>All Projects</option>{opts}</select></label><br><br>"
-    cards = "".join(f"""<div data-card style='background:#fff;...
-          <div style='display:flex;gap:14px;align-items:center'>
-            <div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'{(d["full_names"] or "M")[0].upper()}
-            <div><div style='font-size:20px;font-weight:800;color:#0f2a44'>{d["full_names"].upper()}</div><div style='color:#888'>{d["staff_no"]} · {pr}</div><div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>● Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>{pr}</span></div></div>
-          </div>
-          <div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>
-            <div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>{d["staff_no"]}</b></div>
-            <div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>{pr}</b></div>
-            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>{d["full_names"]}</b></div>
-            <div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES {format(d["share"], ",.2f")}</b></div>
-            </div></div>""" for d in data for pr in [d["project"]])
-    body = f"""{dropdown}
-   {cards}"""
+        sel = " selected" if p == proj else ""
+        opts += "<option value='" + p + "'" + sel + ">" + p + " (" + str(counts[p]) + ")</option>"
+    safe_q = q.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+    form = "<form method='get' action='/members' style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px;margin-bottom:14px'>"
+    form += "<input type='text' name='q' value=\"" + safe_q + "\" placeholder='Search by name, staff or project' style='width:100%;height:48px;border:1px solid #D1D5DB;border-radius:12px;padding:0 14px;font-size:14px;margin-bottom:12px'>"
+    form += "<select name='project' onchange='this.form.submit()' style='width:100%;max-width:280px;height:48px;border:1px solid #111827;border-radius:12px;padding:0 14px;font-size:14px;background:#fff'>" + opts + "</select>"
+    form += "<button type='submit' style='display:none'>Search</button></form>"
+    head = "<div style='margin-bottom:14px'><div style='font-size:15px;color:#6B7280'>" + str(total) + " members - " + str(len(projects)) + " projects</div></div>"
+    cards = ""
+    for d in data:
+        pr = d["project"]
+        nm = d["full_names"] or ""
+        initial = (nm.strip()[0].upper() if nm.strip() else "M")
+        cards += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:16px;margin-bottom:16px'>"
+        cards += "<div style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0'>" + initial + "</div>"
+        cards += "<div><div style='font-size:20px;font-weight:800;color:#0f2a44'>" + nm.upper() + "</div><div style='color:#888'>" + str(d["staff_no"]) + " - " + pr + "</div>"
+        cards += "<div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>" + pr + "</span></div></div></div>"
+        cards += "<div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>"
+        cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>" + str(d["staff_no"]) + "</b></div>"
+        cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>" + pr + "</b></div>"
+        cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>" + nm + "</b></div>"
+        cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES " + format(d["share"], ",.2f") + "</b></div>"
+        cards += "</div></div>"
+    if not data:
+        cards = "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px'>No members found</div>"
+    body = form + head + cards
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
