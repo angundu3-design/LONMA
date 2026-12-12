@@ -54,17 +54,15 @@ def shareout_table(members, total_to_share):
     rows = []
     total_months = 0
     for mem in members:
-        months = months_in_period(mem.get("joined") or mem.get("join_date") or mem.get("created"))
-        rows.append({"name": mem.get("name",""), "joined": mem.get("joined") or mem.get("join_date") or "", "months": months, "share": 0})
+        jd = mem.get("joined") or mem.get("join_date") or mem.get("created")
+        months = sum(member_month_flags(jd))
+        rows.append({"name": mem.get("name",""), "joined": jd or "", "months": months, "share": 0})
         total_months += months
     for r in rows:
         if total_months > 0:
             r["share"] = round(total_to_share * r["months"] / total_months, 2)
     rows.sort(key=lambda x: (-x["months"], x["name"]))
     return rows, total_months
-
-MONTHS_PERIOD = ["Dec 25","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"]
-
 BENEFICIARIES_TRANSACTIONS = 1400
 FARES_TOTAL = 33500
 FARES_TRANSACTIONS = 2400
