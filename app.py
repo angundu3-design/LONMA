@@ -1390,38 +1390,39 @@ def members_page():
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
-    data = calc_shares()
+    data, tc, tm, rate = calc_shares()
+    data = sorted(data, key=lambda d: d.get("full_names", ""))
     rows = ""
     total_months_all = 0
-    for d in data:
+    months_list = []
+    for nd in data:
         try:
-            jd = d.get("joined") or d.get("join_date") or d.get("date_joined") or d.get("created") or d.get("created_at") or d.get("reg_date")
+            jd = nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or nd.get("created") or nd.get("created_at") or nd.get("reg_date")
             if jd:
                 months = sum(member_month_flags(jd))
             else:
-                months = int(d.get("months_active", d.get("months", d.get("m", 12))))
+                months = int(nd.get("months_active", nd.get("months", nd.get("m", 12))))
                 if months > 12:
                     months = 12
                 if months < 0:
                     months = 0
         except:
             months = 12
-        d["months"] = months
+        months_list.append(months)
         total_months_all += months
-    tc = 0
-    for d in data:
-        months = d.get("months", 12)
+    tc2 = 0
+    for i, nd in enumerate(data):
+        months = months_list[i]
         share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
-        d["share"] = share
-        tc += share
-        name = d.get("full_names") or d.get("name") or ""
-        staff = d.get("staff_no") or d.get("staff") or ""
-        proj = d.get("project") or d.get("site") or ""
-        mpesa = d.get("mpesa") or d.get("mpesa_number") or d.get("phone") or d.get("phone_number") or d.get("telephone") or d.get("contact") or ""
+        tc2 += share
+        name = nd.get("full_names") or nd.get("name") or ""
+        staff = nd.get("staff_no") or nd.get("staff") or ""
+        proj = nd.get("project") or nd.get("site") or ""
+        mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or nd.get("telephone") or nd.get("contact") or ""
         rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
     body = "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'><a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a><button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button></div>"
     body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
-    body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc, ",.2f") + " | To Share: KES " + format(TO_SHARE, ",.2f") + "</p>"
+    body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc2, ",.2f") + " | To Share: KES " + format(TO_SHARE, ",.2f") + "</p>"
     body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>" + rows + "</table>"
     return shell("Shareout", body)
     from flask import Response
