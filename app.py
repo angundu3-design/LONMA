@@ -1393,26 +1393,36 @@ def shareout_page():
     data = calc_shares()
     tc = sum(d.get("share", 0) for d in data)
     rows = ""
+    total_months_all = 0
     for d in data:
         try:
             jd = d.get("joined") or d.get("join_date") or d.get("date_joined") or d.get("created") or d.get("created_at") or d.get("reg_date")
             if jd:
                 months = sum(member_month_flags(jd))
             else:
-                months = d.get("months_active", d.get("months", d.get("m", 12)))
-                months = int(months)
+                months = int(d.get("months_active", d.get("months", d.get("m", 12))))
                 if months > 12:
                     months = 12
         except:
             months = 12
         d["months"] = months
-        d["share"] = round(TO_SHARE * months / sum(sum(member_month_flags(x.get("joined") or x.get("join_date") or x.get("date_joined") or x.get("created") or x.get("created_at") or x.get("reg_date"))) if (x.get("joined") or x.get("join_date") or x.get("date_joined") or x.get("created") or x.get("created_at") or x.get("reg_date")) else int(x.get("months_active", 12)) for x in data), 2) if data else 0
-        rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{months} months</td><td style='text-align:right'>KES {d['share']:,.2f}</td></tr>"
+        total_months_all += months
+    for d in data:
+        months = d["months"]
+        share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
+        d["share"] = share
+        mpesa = d.get("mpesa") or d.get("mpesa_number") or d.get("phone") or d.get("phone_number") or d.get("telephone") or ""
+        rows += f"<tr><td>{d['full_names']}</td><td>{d['staff_no']}</td><td>{d['project']}</td><td>{mpesa}</td><td>{months} months</td><td style='text-align:right'>KES {share:,.2f}</td></tr>"
     body = f"""
 <div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
 <a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a>
 <button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button>
 </div>
+<h2>Shareout - {len(data)} members</h2>
+<p>BF: KES {format(BF, ',.2f')} &nbsp;|&nbsp; Less Retained: KES {format(RESERVE, ',.2f')} &nbsp;|&nbsp; Balance to Share: KES {format(tc, ',.2f')} &nbsp;|&nbsp; To Share: KES {format(TO_SHARE, ',.2f')}</p>
+<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>{rows}</table>
+"""
+    return shell("Shareout", body)
 <h2>Shareout - {len(data)} members</h2>
 <p>BF: KES {format(BF, ',.2f')} &nbsp;|&nbsp; Less Retained: KES {format(RESERVE, ',.2f')} &nbsp;|&nbsp; Balance to Share: KES {format(tc, ',.2f')} &nbsp;|&nbsp; To Share: KES {format(TO_SHARE, ',.2f')}</p>
 <table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>{rows}</table>
