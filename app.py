@@ -1294,7 +1294,7 @@ def member_dashboard():
     key = request.args.get("key")
     conn = get_db()
     try:
-        user = conn.execute("try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,phone FROM users ORDER BY full_names").fetchall(),project,month_year_joined,email,phone,role FROM users WHERE api_key=?", (key,)).fetchone()
+            user = conn.execute("SELECT id,staff_no,full_names,project,month_year_joined,email,phone,role FROM users WHERE api_key=?", (key,)).fetchone()
         if not user:
             return redirect("/login")
         u = dict(user)
