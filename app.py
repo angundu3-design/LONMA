@@ -731,7 +731,7 @@ def index():
     to_share = BF - retained
     per_member = to_share / total_members if total_members else 0
     body = ""
-    body += "<div style='background:#0F2A44;color:white;padding:20px;border-radius:16px'><div style='font-size:12px;letter-spacing:2px;opacity:0.7'>LONMA &nbsp;|&nbsp; ORBIT</div><div style='font-size:22px;font-weight:800;margin-top:8px'>Good evening, Family</div><div style='font-size:13px;opacity:0.8;margin-top:4px'>Here is your fund at a glance.</div></div>"
+    body += "<div style='background:#0F2A44;color:white;padding:20px;border-radius:16px'><div style='font-size:12px;letter-spacing:2px;opacity:0.7'>&nbsp;|&nbsp; </div><div style='font-size:22px;font-weight:800;margin-top:8px'>Good evening, Family</div><div style='font-size:13px;opacity:0.8;margin-top:4px'>Here is your fund at a glance.</div></div>"
     body += "<div style='background:white;border:1px solid #E5E7EB;border-radius:16px;padding:20px;margin-top:12px'><div style='font-size:12px;letter-spacing:1px;color:#6B7280;font-weight:700'>FUND BALANCE</div><div style='font-size:32px;font-weight:800;color:#0F2A44;margin-top:6px'>KES " + format(BF) + "</div><div style='font-size:13px;color:#6B7280;margin-top:4px'>Total contributions &nbsp;·&nbsp; " + str(total_members) + " members</div></div>"
     body += "<div style='display:flex;gap:10px;margin-top:12px'><div style='flex:1;background:white;border:1px solid #E5E7EB;border-radius:14px;padding:14px'><div style='font-size:11px;color:#6B7280;font-weight:700'>TO SHARE</div><div style='font-size:16px;font-weight:800;color:#16A34A;margin-top:4px'>KES " + format(to_share) + "</div></div><div style='flex:1;background:white;border:1px solid #E5E7EB;border-radius:14px;padding:14px'><div style='font-size:11px;color:#6B7280;font-weight:700'>PER MEMBER</div><div style='font-size:16px;font-weight:800;color:#0F2A44;margin-top:4px'>KES 2,095</div></div><div style='flex:1;background:white;border:1px solid #E5E7EB;border-radius:14px;padding:14px'><div style='font-size:11px;color:#6B7280;font-weight:700'>PROJECTS</div><div style='font-size:16px;font-weight:800;color:#0F2A44;margin-top:4px'>12</div></div></div>"
     body += "<div style='background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px;margin-top:12px;font-size:13px;color:#334155'>Retained for operations: <b>KES " + format(retained) + "</b> &nbsp;·&nbsp; Balance to share: <b>KES " + format(to_share) + "</b></div>"
@@ -801,7 +801,7 @@ textarea{width:100%;border:0;outline:0;font-size:16px;resize:none;box-sizing:bor
 a{color:#2563eb;text-decoration:none;font-weight:bold}
 </style></head>
 <body>
-<div class="top"><b>LONMA Community</b><span>Hi {{ me['name'] }} | <a href="/my-data">My Data</a> | <a href="/logout">Logout</a></span></div>
+<div class="top"><b>Community</b><span>Hi {{ me['name'] }} | <a href="/my-data">My Data</a> | <a href="/logout">Logout</a></span></div>
 <div class="wrap">
 <div class="card">
 <form method="post" action="/post">
