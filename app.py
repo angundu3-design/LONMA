@@ -1304,6 +1304,7 @@ def members_page():
         cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>" + pr + "</b></div>"
         cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>" + nm + "</b></div>"
         cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES " + format(d["share"], ",.2f") + "</b></div>"
+                cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>MONTHS ACTIVE</div><b>" + str(months_active) + " months</b></div>"
         cards += "</div></div>"
     if not data:
         cards = "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px'>No members found</div>"
