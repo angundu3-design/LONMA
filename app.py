@@ -1306,7 +1306,7 @@ def members_page():
     if not data:
         cards = "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px'>No members found</div>"
     body = form + head + cards + "<script>var i=document.querySelector('input[name=q]');var s=document.querySelector('select[name=project]');i.addEventListener('input',()=>{if(s && s.value){window.location='/members?q='+encodeURIComponent(i.value);return;}var cs=[...document.querySelectorAll('div')].filter(d=>d.innerText && d.innerText.includes('STAFF NO') && ![...d.querySelectorAll('div')].some(x=>x!==d && x.innerText && x.innerText.includes('STAFF NO')));var q=i.value.toLowerCase();cs.forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})});</script>"
-   return shell("Members", body)
+    return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
     data, tc, tm, rate = calc_shares()
