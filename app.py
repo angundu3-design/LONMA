@@ -1131,9 +1131,8 @@ def friends_interactive(response):
   </div><div id="fr-count" style="font-size:13px;color:#666"></div>`;
   h2.after(bar);
 
-  var cards = Array.from(document.querySelectorAll('div')).filter(d=>d.style && d.style.width==='110px');
-  // fallback: if no 110px cards, use direct children of main container
-  if(cards.length===0) cards = Array.from(document.querySelectorAll('a')).map(a=>a.parentElement).filter(Boolean);
+  var cards=[...document.querySelectorAll('div')].filter(d=>d.innerText && d.innerText.includes('Member ID') && ![...d.querySelectorAll('div')].some(x=>x!==d && x.innerText && x.innerText.includes('Member ID')));
+cards.forEach(c=>{c.dataset.name=c.innerText.replace(/\s+/g,' ').trim();c.dataset.status='friends';});
 
   cards.forEach(c=>{
     var name = c.innerText.split('\\n')[0].trim();
