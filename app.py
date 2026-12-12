@@ -1294,7 +1294,7 @@ def members_page():
         nm = d["full_names"] or ""
         initial = (nm.strip()[0].upper() if nm.strip() else "M")
         jm = int(str(d.get("joined","")).split("-")[1]) if "-" in str(d.get("joined","")) else 1
-months_active = 11 if int(str(d.get("joined",""))[:4] or 2025) <= 2025 else max(0, 12 - jm)
+        months_active = 11 if int(str(d.get("joined",""))[:4] or 2025) <= 2025 else max(0, 12 - jm)
         cards += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:16px;margin-bottom:16px'>"
         cards += "<div style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0'>" + initial + "</div>"
         cards += "<div><div style='font-size:20px;font-weight:800;color:#0f2a44'>" + nm.upper() + "</div><div style='color:#888'>" + str(d["staff_no"]) + " - " + pr + "</div>"
