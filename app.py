@@ -1424,6 +1424,10 @@ def shareout_page():
     body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
     body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc2, ",.2f") + " | To Share: KES " + format(TO_SHARE, ",.2f") + "</p>"
     body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>" + rows + "</table>"
+    @app.route("/shareout.csv")
+def shareout_csv():
+    from flask import Response
+    data, tc, tm, rate = calc_shares()
     return shell("Shareout", body)
     from flask import Response
     data, tc, tm, rate = calc_shares()
