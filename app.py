@@ -1305,7 +1305,7 @@ def members_page():
         cards += "</div></div>"
     if not data:
         cards = "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px'>No members found</div>"
-    body = form + head + cards
+    body = form + head + cards + "<script>var i=document.querySelector('input[name=q]');var cs=[...document.querySelectorAll('div')].filter(d=>d.innerText && d.innerText.includes('STAFF NO') && ![...d.querySelectorAll('div')].some(x=>x!==d && x.innerText && x.innerText.includes('STAFF NO')));i.addEventListener('input',()=>{var q=i.value.toLowerCase();cs.forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})});</script>"
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
