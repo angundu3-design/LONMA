@@ -687,7 +687,7 @@ def months_active(j):
             y=int(s[0:4]); m=int(s[5:7])
         else:
             # Format 3: AUGUST 1ST 2026, AUG 2026, 2020
-                     y=max([int(p) for p in s.replace(","," ").split() if p.isdigit() and len(p)==4]+[0]); m=max([MON[p] for p in s.replace(","," ").split() if p in MON]+[1])
+                  y=max([int(p) for p in s.replace(","," ").split() if p.isdigit() and len(p)==4]+[0]); m=max([MON[p] for p in s.replace(","," ").split() if p in MON]+[1]); return (y,m)             
     return (y,m)
 except: return (0,1)
 def months_active(d):
