@@ -1273,7 +1273,7 @@ def members_page():
     from collections import Counter
     counts = Counter([(d["project"] or "").strip() for d in all_data])
     total = len(all_data)
-    if proj != "All":
+    if proj != "All" and not ql:
         pn = norm_project(proj).lower()
         data = [d for d in data if norm_project(d["project"]).lower() == pn]
     if ql:
@@ -1305,7 +1305,7 @@ def members_page():
         cards += "</div></div>"
     if not data:
         cards = "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px'>No members found</div>"
-    body = form + head + cards + "<script>var i=document.querySelector('input[name=q]');var cs=[...document.querySelectorAll('div')].filter(d=>d.innerText && d.innerText.includes('STAFF NO') && ![...d.querySelectorAll('div')].some(x=>x!==d && x.innerText && x.innerText.includes('STAFF NO')));i.addEventListener('input',()=>{var q=i.value.toLowerCase();cs.forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})});</script>"
+   body = form + head + cards + "<script>var i=document.querySelector('input[name=q]');var s=document.querySelector('select[name=project]');i.addEventListener('input',()=>{if(s && s.value){window.location='/members?q='+encodeURIComponent(i.value);return;}var cs=[...document.querySelectorAll('div')].filter(d=>d.innerText && d.innerText.includes('STAFF NO') && ![...d.querySelectorAll('div')].some(x=>x!==d && x.innerText && x.innerText.includes('STAFF NO')));var q=i.value.toLowerCase();cs.forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})});</script>"
     return shell("Members", body)
 @app.route("/shareout")
 def shareout_page():
