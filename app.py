@@ -674,22 +674,7 @@ def parse_join(s):
     if f:
         y = int(f.group(0))
     return y, m   
-def months_active(j):
-    s=str(j or "").upper().strip()
-    if not s: return 11
-    try:
-        # Format 1: 18/05/2026
-        if "/" in s:
-            d,m,y=s.split("/")
-            y=int(y); m=int(m)
-        # Format 2: 2026-05-18
-        elif "-" in s and s[0:4].isdigit():
-            y=int(s[0:4]); m=int(s[5:7])
-        else:
-            # Format 3: AUGUST 1ST 2026, AUG 2026, 2020
-                  y=max([int(p) for p in s.replace(","," ").split() if p.isdigit() and len(p)==4]+[0]); m=max([MON[p] for p in s.replace(","," ").split() if p in MON]+[1]); return (y,m)             
-    return (y,m)
-except: return (0,1)
+
 def months_active(d):
     y,m=parse_join(d)
     if y==0: return 12
