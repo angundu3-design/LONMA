@@ -13,6 +13,58 @@ DISTRIBUTABLE = 607559
 GRAND_TOTAL = 1328800
 EXPENDITURES = 471241
 BENEFICIARIES_TOTAL = 419075
+def months_in_period(join_date):
+    if not join_date:
+        return 12
+    try:
+        d = join_date
+        if isinstance(d, str):
+            d = d[:10]
+            y = int(d[0:4])
+            m = int(d[5:7])
+        else:
+            y = d.year
+            m = d.month
+    except:
+        return 12
+    if y < 2025:
+        return 12
+    if y == 2025 and m <= 12:
+        return 12 - m + 1 + 11
+    if y == 2025:
+        return 12
+    if y > 2026:
+        return 0
+    if y == 2026 and m > 11:
+        return 0
+    if y == 2026:
+        return 12 - m
+    return 12
+
+def member_month_flags(join_date):
+    months = months_in_period(join_date)
+    start = 13 - months
+    if months == 12:
+        start = 1
+    if months == 0:
+        start = 99
+    return [1 if (i + 1) >= start else 0 for i in range(12)]
+
+def shareout_table(members, total_to_share):
+    rows = []
+    total_months = 0
+    for mem in members:
+        months = months_in_period(mem.get("joined") or mem.get("join_date") or mem.get("created"))
+        rows.append({"name": mem.get("name",""), "joined": mem.get("joined") or mem.get("join_date") or "", "months": months, "share": 0})
+        total_months += months
+    for r in rows:
+        if total_months > 0:
+            r["share"] = round(total_to_share * r["months"] / total_months, 2)
+    rows.sort(key=lambda x: (-x["months"], x["name"]))
+    return rows, total_months
+
+MONTHS_PERIOD = ["Dec 25","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"]
+
 BENEFICIARIES_TRANSACTIONS = 1400
 FARES_TOTAL = 33500
 FARES_TRANSACTIONS = 2400
