@@ -687,25 +687,29 @@ def months_active(j):
             y=int(s[0:4]); m=int(s[5:7])
         else:
             # Format 3: AUGUST 1ST 2026, AUG 2026, 2020
-            MON={"JAN":1,"JANUARY":1,"FEB":2,"FEBRUARY":2,"MAR":3,"MARCH":3,"APR":4,"APRIL":4,"MAY":5,"JUN":6,"JUNE":6,"JUL":7,"JULY":7,"AUG":8,"AUGUST":8,"SEP":9,"SEPT":9,"SEPTEMBER":9,"OCT":10,"OCTOBER":10,"NOV":11,"NOVEMBER":11,"DEC":12,"DECEMBER":12}
-            y=0; m=1
-            for part in s.replace(","," ").split():
-                if part in MON: m=MON[part]
-                if part.isdigit() and len(part)==4: y=int(part)
-            if y==0: return 11
+         def parse_join(d):
+    try:
+        s=str(d or "").strip().upper()
+        if not s: return (0,1)
+        y=0; m=1
+        for part in s.replace(","," ").split():
+            if part in MON: m=MON[part]
+            if part.isdigit() and len(part)==4: y=int(part)
+        if y==0: return (0,1)
+        return (y,m)
     except:
-        return 11
-    # SHAREOUT 2026
-    if y<=2025: return 11
+        return (0,1)
+
+def months_active(d):
+    y,m=parse_join(d)
+    if y==0: return 12
+    if y<=2025: return 12
     if y==2026: return max(0,12-m)
     return 0
-    if y<=2025: return 11
-    if y==2026: return max(0,12-m)
-    def calc_shares():
-        c=get_db()
+
+def calc_shares():
+    c=get_db()
     try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,phone FROM users ORDER BY full_names").fetchall()
-    except: rows=[]
-    finally: c.close()
     except: rows=[]
     finally: c.close()
     out=[]
