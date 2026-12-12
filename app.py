@@ -688,7 +688,7 @@ def months_active(j):
         else:
             # Format 3: AUGUST 1ST 2026, AUG 2026, 2020
          def parse_join(d):
-    try:
+        try:
         s=str(d or "").strip().upper()
         if not s: return (0,1)
         y=0; m=1
