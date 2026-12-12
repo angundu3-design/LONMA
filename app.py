@@ -701,10 +701,11 @@ def months_active(j):
     return 0
     if y<=2025: return 11
     if y==2026: return max(0,12-m)
-    return 0
-def calc_shares():
+    def calc_shares():
     c=get_db()
-        try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,phone FROM users ORDER BY full_names").fetchall()
+    try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,phone FROM users ORDER BY full_names").fetchall()
+    except: rows=[]
+    finally: c.close()
     except: rows=[]
     finally: c.close()
     out=[]
