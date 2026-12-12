@@ -771,6 +771,18 @@ body{font-family:Arial;background:#f0f2f5;display:flex;justify-content:center;pa
 input{width:100%;padding:12px;border:1px solid #ddd;border-radius:999px;margin:12px 0;box-sizing:border-box}
 button{width:100%;padding:12px;background:#2563eb;color:#fff;border:0;border-radius:999px;font-weight:bold;cursor:pointer}
 .err{color:red;font-size:13px}
+/* Dark mode table fix */
+body.dark table td, body.dark-mode table td, .dark table td {
+  background: #1F2937 !important;
+  color: #F3F4F6 !important;
+}
+body.dark table tr:nth-child(even) td, body.dark-mode table tr:nth-child(even) td, .dark table tr:nth-child(even) td {
+  background: #111827 !important;
+}
+body.dark table th, body.dark-mode table th, .dark table th {
+  background: #0F2A44 !important;
+  color: white !important;
+}
 </style></head>
 <body><div class="box">
 <h2>LONMA</h2>
