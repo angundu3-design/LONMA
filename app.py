@@ -1418,36 +1418,12 @@ def shareout_page():
         staff = d.get("staff_no") or d.get("staff") or ""
         proj = d.get("project") or d.get("site") or ""
         mpesa = d.get("mpesa") or d.get("mpesa_number") or d.get("phone") or d.get("phone_number") or d.get("telephone") or d.get("contact") or ""
-        rows += f"<tr><td>{name}</td><td>{staff}</td><td>{proj}</td><td>{mpesa}</td><td>{months} months</td><td style='text-align:right'>KES {share:,.2f}</td></tr>"
-    body = f"""
-<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
-<a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a>
-<button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button>
-</div>
-<h2>Shareout - {len(data)} members</h2>
-<p>BF: KES {format(BF, ',.2f')} &nbsp;|&nbsp; Less Retained: KES {format(RESERVE, ',.2f')} &nbsp;|&nbsp; Balance to Share: KES {format(tc, ',.2f')} &nbsp;|&nbsp; To Share: KES {format(TO_SHARE, ',.2f')}</p>
-<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>{rows}</table>
-"""
+        rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
+    body = "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'><a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a><button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button></div>"
+    body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
+    body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc, ",.2f") + " | To Share: KES " + format(TO_SHARE, ",.2f") + "</p>"
+    body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>" + rows + "</table>"
     return shell("Shareout", body)
-    body = f"""
-<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>
-<a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a>
-<button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button>
-</div>
-<h2>Shareout - {len(data)} members</h2>
-<p>BF: KES {format(BF, ',.2f')} &nbsp;|&nbsp; Less Retained: KES {format(RESERVE, ',.2f')} &nbsp;|&nbsp; Balance to Share: KES {format(tc, ',.2f')} &nbsp;|&nbsp; To Share: KES {format(TO_SHARE, ',.2f')}</p>
-<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>{rows}</table>
-"""
-    return shell("Shareout", body)
-<h2>Shareout - {len(data)} members</h2>
-<p>BF: KES {format(BF, ',.2f')} &nbsp;|&nbsp; Less Retained: KES {format(RESERVE, ',.2f')} &nbsp;|&nbsp; Balance to Share: KES {format(tc, ',.2f')} &nbsp;|&nbsp; To Share: KES {format(TO_SHARE, ',.2f')}</p>
-<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>{rows}</table>
-"""
-    return shell("Shareout", body)
-
-@app.route("/shareout.csv")
-def shareout_csv():
-    import io, csv
     from flask import Response
     data, tc, tm, rate = calc_shares()
     data = sorted(data, key=lambda d: d["full_names"])
