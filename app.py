@@ -92,42 +92,17 @@ try:
 except Exception:
     pass
     pass
-PERIOD_START = "2025-12-01"
-PERIOD_END = "2026-11-30"
-PERIOD_LABEL = "Dec 2025 - Nov 2026"
-BF = 857,559
-RESERVE = 250000
-END_YR = 607,559
-TO_SHARE = 607,559
-DISTRIBUTABLE = 607559
-GRAND_TOTAL = 1328800
-EXPENDITURES = 471241
-BENEFICIARIES_TOTAL = 419075
 def months_in_period(join_date):
-    if not join_date:
+    # PERIOD Dec 2025 - Nov 2026
+    # 2025 and below = 12, 2026 = 11 - month (Jan=11, Feb=10 ... Sep=3, Nov=1, Dec=0)
+    year, month = parse_join(join_date)
+    if year is None:
         return 12
-    try:
-        d = join_date
-        if isinstance(d, str):
-            d = d[:10]
-            y = int(d[0:4])
-            m = int(d[5:7])
-        else:
-            y = d.year
-            m = d.month
-    except:
+    if year <= 2025:
         return 12
-    if y < 2025:
-        return 12
-    if y == 2025 and m <= 12:
-        return 12 - m + 1 + 11
-    if y == 2025:
-        return 12
-    if y > 2026:
-        return 0
-    if y == 2026 and m > 11:
-        return 0
-    if y == 2026:
+    if year == 2026:
+        return 11 - month
+    return 0
         return 12 - m
     return 12
 
@@ -140,49 +115,7 @@ def member_month_flags(join_date):
         start = 99
     return [1 if (i + 1) >= start else 0 for i in range(12)]
 
-def shareout_table(members, total_to_share):
-    rows = []
-    total_months = 0
-    for mem in members:
-        jd = mem.get("joined") or mem.get("join_date") or mem.get("created")
-        # ALL MEMBERS - SAME RULE
-        # 2025 and below = 12, 2026 = 13 - month
-        months = eff_months(jd)
-        rows.append({"name": mem.get("name", ""), "joined": jd or "",
-                     "months": months, "share": 0,
-                     "staff": mem.get("staff", ""),
-                     "project": mem.get("project", ""),
-                     "mpesa": mem.get("mpesa", "")})
-        total_months += months
-    for r in rows:
-        if total_months > 0:
-            r["share"] = round(total_to_share * r["months"] / total_months, 2)
-    rows.sort(key=lambda x: (-x["months"], x["name"]))
-    return rows, total_months
-        if key in seen:
-            continue
-        seen.add(key)
-        eff = eff_months(join_txt)
-        members.append({"staff": staff, "project": proj, "join": join_txt,
-                        "name": name, "eff": eff,
-                        "mpesa": MPESA_BY_STAFF.get(staff, "")})
-    total_eff = sum(m["eff"] for m in members) or 1
-    per_month = END_YR / total_eff
-    for m in members:
-        m["months"] = m["eff"]
-        m["shareout"] = round(m["eff"] * per_month, 2)
-    # COMBINED GROUPS
-    groups = {}
-    for m in members:
-        g = groups.setdefault(m["eff"], {"eff": m["eff"], "count": 0, "subtotal": 0})
-        g["count"] += 1
-        g["subtotal"] += m["shareout"]
-    for g in groups.values():
-        g["share_each"] = round(g["eff"] * per_month, 2)
-        g["subtotal"] = round(g["subtotal"], 2)
-    group_list = sorted(groups.values(), key=lambda x: -x["eff"])
-    members = sorted(members, key=lambda x: (-x["eff"], x["name"].lower()))
-    return render_template_string(LIST_HTML, members=members, groups=group_list,
+
         total=END_YR, total_eff=total_eff, per_month=round(per_month, 2))
 BENEFICIARIES_TRANSACTIONS = 1400
 FARES_TOTAL = 33500
