@@ -129,19 +129,44 @@ def member_month_flags(join_date):
         start = 99
     return [1 if (i + 1) >= start else 0 for i in range(12)]
 
-def shareout_table(members, total_to_share):
-    rows = []
-    total_months = 0
-    for mem in members:
-        jd = mem.get("joined") or mem.get("join_date") or mem.get("created")
-        months = sum(member_month_flags(jd))
-        rows.append({"name": mem.get("name",""), "joined": jd or "", "months": months, "share": 0})
-        total_months += months
-    for r in rows:
-        if total_months > 0:
-            r["share"] = round(total_to_share * r["months"] / total_months, 2)
-    rows.sort(key=lambda x: (-x["months"], x["name"]))
-    return rows, total_months
+@app.route("/shareout")
+def shareout():
+    # COMBINED - 2025 and below = 12, 2026 = by month
+    members = []
+    seen = set()
+    for line in SEED_TXT.strip().splitlines():
+        p = line.split("|")
+        if len(p) < 4:
+            continue
+        staff, proj, join_txt, name = p[0].strip(), p[1].strip(), p[2].strip(), p[3].strip()
+        if not name:
+            continue
+        key = (staff.lower(), name.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        eff = eff_months(join_txt)
+        members.append({"staff": staff, "project": proj, "join": join_txt,
+                        "name": name, "eff": eff,
+                        "mpesa": MPESA_BY_STAFF.get(staff, "")})
+    total_eff = sum(m["eff"] for m in members) or 1
+    per_month = END_YR / total_eff
+    for m in members:
+        m["months"] = m["eff"]
+        m["shareout"] = round(m["eff"] * per_month, 2)
+    # COMBINED GROUPS
+    groups = {}
+    for m in members:
+        g = groups.setdefault(m["eff"], {"eff": m["eff"], "count": 0, "subtotal": 0})
+        g["count"] += 1
+        g["subtotal"] += m["shareout"]
+    for g in groups.values():
+        g["share_each"] = round(g["eff"] * per_month, 2)
+        g["subtotal"] = round(g["subtotal"], 2)
+    group_list = sorted(groups.values(), key=lambda x: -x["eff"])
+    members = sorted(members, key=lambda x: (-x["eff"], x["name"].lower()))
+    return render_template_string(LIST_HTML, members=members, groups=group_list,
+        total=END_YR, total_eff=total_eff, per_month=round(per_month, 2))
 BENEFICIARIES_TRANSACTIONS = 1400
 FARES_TOTAL = 33500
 FARES_TRANSACTIONS = 2400
