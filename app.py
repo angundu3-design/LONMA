@@ -1444,9 +1444,9 @@ def shareout_csv():
     data = sorted(data, key=lambda d: d["full_names"])
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["Full Names", "Staff No", "Project", "Months Active", "Shareout"])
+    w.writerow(["Full Names", "Staff No", "Project", "Mpesa Number", "Months Active", "Shareout"])
     for d in data:
-        w.writerow([d["full_names"], d["staff_no"], d["project"], d.get("months_active", d.get("months", "")), round(d["share"], 2)])
+       w.writerow([d["full_names"], d["staff_no"], d["project"], d.get("mpesa") or d.get("mpesa_number") or d.get("phone") or d.get("phone_number") or "", d.get("months_active", d.get("months", "")), round(d["share"], 2)])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
 _old_members = app.view_functions['members']
 def _members_search(*a, **k):
