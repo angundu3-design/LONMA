@@ -1294,12 +1294,12 @@ def member_dashboard():
     key = request.args.get("key")
     conn = get_db()
     try:
-               user = conn.execute("SELECT id,staff_no,full_names,project,month_year_joined,email,phone,role FROM users WHERE api_key=?", (key,)).fetchone()
-            if not user:
-            return redirect("/login")
-            u = dict(user)
-            html = f"""<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>My Page - LONMA</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:500px;margin:20px auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px'><h3>Welcome, {u['full_names']}</h3><p style='color:#64748b;font-size:13px'>Staff No: <b>{u['staff_no']}</b> | Project: <b>{u['project']}</b></p><p style='font-size:13px'>Joined: {u['month_year_joined'] or ''}<br>Email: {u['email']}<br>Phone: {u['phone'] or ''}<br>Role: {u['role'] or 'Member'}</p><a href='/members' style='display:block;text-align:center;background:#0f172a;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:16px'>View All Members</a><a href='/login' style='display:block;text-align:center;padding:10px;color:#dc2626;text-decoration:none'>Logout</a></div></body></html>"""
-            return render_template_string(html)
+                    user = conn.execute("SELECT id,staff_no,full_names,project,month_year_joined,email,phone,role FROM users WHERE api_key=?", (key,)).fetchone()
+                    if not user:
+                    return redirect("/login")
+                    u = dict(user)
+                    html = f"""<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>My Page - LONMA</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:500px;margin:20px auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px'><h3>Welcome, {u['full_names']}</h3><p style='color:#64748b;font-size:13px'>Staff No: <b>{u['staff_no']}</b> | Project: <b>{u['project']}</b></p><p style='font-size:13px'>Joined: {u['month_year_joined'] or ''}<br>Email: {u['email']}<br>Phone: {u['phone'] or ''}<br>Role: {u['role'] or 'Member'}</p><a href='/members' style='display:block;text-align:center;background:#0f172a;color:#fff;padding:10px;border-radius:8px;text-decoration:none;margin-top:16px'>View All Members</a><a href='/login' style='display:block;text-align:center;padding:10px;color:#dc2626;text-decoration:none'>Logout</a></div></body></html>"""
+                    return render_template_string(html)
     finally:
         conn.close()
 
