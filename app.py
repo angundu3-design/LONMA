@@ -1428,7 +1428,7 @@ def shareout_page():
     for nd in data: nd["mpesa_number"]=nd["mpesa"]=nd["phone"]=nd["phone_number"]=nd["mpesa_no"]=(MPESA_BY_STAFF_NAME.get(str(nd.get("staff_no") or nd.get("staff") or "").strip()+"|"+" ".join(str(nd.get("full_names") or nd.get("name") or "").lower().split())) or MPESA_BY_STAFF.get(str(nd.get("staff_no") or nd.get("staff") or "").strip()) or MPESA_BY_NAME.get(" ".join(str(nd.get("full_names") or nd.get("name") or "").lower().split())) or "")
     for nd in data:       
         try:
-            jd = nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or nd.get("created") or nd.get("created_at") or nd.get("reg_date")
+           jd = nd.get("month_joined") or nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or nd.get("created") or nd.get("created_at") or nd.get("reg_date") or ""
             if jd:
                 months = sum(member_month_flags(jd))
             else:
@@ -1450,11 +1450,11 @@ def shareout_page():
         staff = nd.get("staff_no") or nd.get("staff") or ""
         proj = nd.get("project") or nd.get("site") or ""
         mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or nd.get("telephone") or nd.get("contact") or ""
-        rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
+       rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(jd) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
     body = "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'><a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a><button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button></div>"
     body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
     body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc2, ",.2f") + " | To Share: KES " + format(TO_SHARE, ",.2f") + "</p>"
-    body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>" + rows + "</table>"
+    body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:10px'>Member</th><th style='text-align:left;padding:10px'>Staff No</th><th style='text-align:left;padding:10px'>Project</th><th style='text-align:left;padding:10px'>Mpesa Number</th><th style='text-align:left;padding:10px'>Joined</th><th style='text-align:left;padding:10px'>Months</th><th style='text-align:right;padding:10px'>Share</th></tr>" + rows + "</table>"
     return shell("Shareout", body)
 @app.route("/shareout.csv")
 def shareout_csv():
