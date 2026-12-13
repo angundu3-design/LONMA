@@ -115,6 +115,7 @@ def member_month_flags(join_date):
 BENEFICIARIES_TRANSACTIONS = 1400
 FARES_TOTAL = 33500
 FARES_TRANSACTIONS = 2400
+DISTRIBUTABLE = 607559
 PROJECTS = ["Antonia","GCB-MT","GCB-TDs","Higchem","HQ","Java House","Kanji","Pwani Oil Products","SC Johnson","TF-WS","TF-LM","TF-MT"]
 PROJECTS_DATA = [
     {"name": "Pwani", "values": [21000, 20400, 21300, 21000, 21300, 21600, 21300, 21600, 20700, 15300, 14700, 14700]},
