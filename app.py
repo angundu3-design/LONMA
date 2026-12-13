@@ -9,7 +9,7 @@ MPESA_BY_STAFF = {}
 MPESA_BY_STAFF_NAME = {}
 try:
     import re
-    with open(os.path.join(BASE, "mpesa.txt"), encoding="utf-8", errors="ignore") as _f:
+    with open("mpesa.txt", encoding="utf-8", errors="ignore") as _f:
         for _line in _f:
             _line = _line.strip()
             if not _line or _line.lower().startswith("staff"):
