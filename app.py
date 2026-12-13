@@ -5,30 +5,37 @@ app=Flask(__name__);DB="lonma.db"
 # --- Mpesa numbers from mpesa.txt ---
 MPESA_BY_STAFF = {}
 MPESA_BY_NAME = {}
+MPESA_BY_STAFF = {}
 MPESA_BY_STAFF_NAME = {}
 try:
-    with open(os.path.join(os.path.dirname(__file__), "mpesa.txt"), encoding="utf-8", errors="ignore") as _f:
+    import re
+    with open(os.path.join(BASE, "mpesa.txt"), encoding="utf-8", errors="ignore") as _f:
         for _line in _f:
-            _line = _line.rstrip("\n").rstrip("\r")
-            if not _line.strip():
+            _line = _line.strip()
+            if not _line or _line.lower().startswith("staff"):
                 continue
-            if "Staff No" in _line or "Mpesa Number" in _line:
+            _m = re.search(r"(254\d{9}|0\d{9}|\+254\d{9})", _line)
+            if not _m:
                 continue
-            _parts = _line.replace("|", "\t").split("\t")
-            _parts = [p.strip() for p in _parts]
-            while len(_parts) < 3:
-                _parts.append("")
-            _staff = _parts[0]
-            _name = _parts[1] if len(_parts) > 1 else ""
-            _num = _parts[2].replace(" ", "") if len(_parts) > 2 else ""
-            if not _num or not _name:
-                continue
+            _num = _m.group(1)
+            _before = _line[:_m.start()].strip()
+            _toks = _before.split()
+            if _toks and _toks[0].isdigit():
+                _staff = _toks[0]
+                _name = " ".join(_toks[1:])
+            else:
+                _staff = ""
+                _name = _before
             _nkey = " ".join(_name.lower().split())
-            MPESA_BY_NAME[_nkey] = _num
+            if _nkey:
+                MPESA_BY_NAME[_nkey] = _num
+                MPESA_BY_STAFF_NAME[_nkey] = _num
             if _staff:
-                MPESA_BY_STAFF.setdefault(_staff, _num)
+                MPESA_BY_STAFF[_staff] = _num
+                MPESA_BY_STAFF_NAME[_staff] = _num
                 MPESA_BY_STAFF_NAME[_staff + "|" + _nkey] = _num
 except Exception:
+    pass
     pass
 PERIOD_START = "2025-12-01"
 PERIOD_END = "2026-11-30"
