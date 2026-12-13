@@ -129,19 +129,25 @@ def member_month_flags(join_date):
         start = 99
     return [1 if (i + 1) >= start else 0 for i in range(12)]
 
-@app.route("/shareout")
-def shareout():
-    # COMBINED - 2025 and below = 12, 2026 = by month
-    members = []
-    seen = set()
-    for line in SEED_TXT.strip().splitlines():
-        p = line.split("|")
-        if len(p) < 4:
-            continue
-        staff, proj, join_txt, name = p[0].strip(), p[1].strip(), p[2].strip(), p[3].strip()
-        if not name:
-            continue
-        key = (staff.lower(), name.lower())
+def shareout_table(members, total_to_share):
+    rows = []
+    total_months = 0
+    for mem in members:
+        jd = mem.get("joined") or mem.get("join_date") or mem.get("created")
+        # ALL MEMBERS - SAME RULE
+        # 2025 and below = 12, 2026 = 13 - month
+        months = eff_months(jd)
+        rows.append({"name": mem.get("name", ""), "joined": jd or "",
+                     "months": months, "share": 0,
+                     "staff": mem.get("staff", ""),
+                     "project": mem.get("project", ""),
+                     "mpesa": mem.get("mpesa", "")})
+        total_months += months
+    for r in rows:
+        if total_months > 0:
+            r["share"] = round(total_to_share * r["months"] / total_months, 2)
+    rows.sort(key=lambda x: (-x["months"], x["name"]))
+    return rows, total_months
         if key in seen:
             continue
         seen.add(key)
