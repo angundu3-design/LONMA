@@ -1404,6 +1404,14 @@ def shareout_page():
     total_months_all = 0
     months_list = []
     for nd in data:
+                _s = str(nd.get("staff_no") or nd.get("staff") or nd.get("staff_number") or "").strip()
+        _n = " ".join(str(nd.get("full_names") or nd.get("name") or nd.get("full_name") or "").lower().split())
+        _m = MPESA_BY_STAFF_NAME.get(_s + "|" + _n) or MPESA_BY_STAFF.get(_s) or MPESA_BY_NAME.get(_n) or ""
+        nd["mpesa_number"] = _m
+        nd["mpesa"] = _m
+        nd["phone"] = _m or nd.get("phone", "")
+        nd["phone_number"] = _m or nd.get("phone_number", "")
+        nd["mpesa_no"] = _m
         try:
             jd = nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or nd.get("created") or nd.get("created_at") or nd.get("reg_date")
             if jd:
