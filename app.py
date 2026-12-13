@@ -1442,7 +1442,7 @@ def shareout_csv():
     from flask import Response
     data, tc, tm, rate = calc_shares()
     data = sorted(data, key=lambda d: d["full_names"])
-        for nd in data: nd["mpesa_number"]=nd["mpesa"]=nd["phone"]=nd["phone_number"]=nd["mpesa_no"]=(MPESA_BY_STAFF_NAME.get(str(nd.get("staff_no") or "")) or MPESA_BY_STAFF_NAME.get(str(nd.get("full_names") or "")) or MPESA_BY_STAFF_NAME.get(str(nd.get("name") or "")) or "")
+    for nd in data: nd["mpesa_number"]=nd["mpesa"]=nd["phone"]=nd["phone_number"]=nd["mpesa_no"]=(MPESA_BY_STAFF_NAME.get(str(nd.get("staff_no") or "")) or MPESA_BY_STAFF_NAME.get(str(nd.get("full_names") or "")) or MPESA_BY_STAFF_NAME.get(str(nd.get("name") or "")) or "")
     out = io.StringIO()
     w = csv.writer(out)
     w.writerow(["Full Names", "Staff No", "Project", "Mpesa Number", "Months Active", "Shareout"])
