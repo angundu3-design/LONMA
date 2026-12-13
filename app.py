@@ -46,6 +46,17 @@ def eff_months(join_txt):
     if year == 2026:
         return 13 - month  # Jan=12 ... Sep=4 ... Nov=2
     return 0
+
+MONTH_NAMES = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+               "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+def fmt_join(join_txt):
+    year, month = parse_join(join_txt)
+    if year is None:
+        return str(join_txt)
+    if year == 2026:
+        return f"{MONTH_NAMES[month]} 2026"
+    return str(join_txt)
 # --- Mpesa numbers from mpesa.txt ---
 MPESA_BY_STAFF = {}
 MPESA_BY_NAME = {}
