@@ -2,6 +2,50 @@ from flask import Flask,request,jsonify,render_template_string,redirect,send_fil
 import sqlite3,os,secrets,io,re,csv
 from werkzeug.security import generate_password_hash,check_password_hash
 app=Flask(__name__);DB="lonma.db"
+MONTHLY_RATE = 300
+END_YR = 607559  # UPDATED - was 519659, now 607559 to share, 250000 retained
+
+MONTHS = {"jan":1,"feb":2,"mar":3,"marh":3,"apr":4,"may":5,"jun":6,
+          "jul":7,"aug":8,"sep":9,"sept":9,"oct":10,"nov":11,"dec":12}
+
+def parse_join(s):
+    low = str(s).lower().strip()
+    year = None
+    for y in range(2005, 2027):
+        if str(y) in low:
+            year = y
+    if year is None:
+        if "-26" in low or "_26" in low:
+            year = 2026
+        elif "-25" in low or "_25" in low:
+            year = 2025
+        else:
+            return None, None
+    month = 1
+    norm = low.replace(".", "/").replace("-", "/").replace(",", "/").replace(" ", "/")
+    parts = [p for p in norm.split("/") if p != ""]
+    if len(parts) >= 3 and parts[0].strip().isdigit() and parts[1].strip().isdigit():
+        try:
+            m = int(parts[1].strip())
+            if 1 <= m <= 12:
+                return year, m
+        except:
+            pass
+    for k, v in MONTHS.items():
+        if k in low:
+            month = v
+            break
+    return year, month
+
+def eff_months(join_txt):
+    year, month = parse_join(join_txt)
+    if year is None:
+        return 12
+    if year <= 2025:
+        return 12  # COMBINED - 2025 and below = same
+    if year == 2026:
+        return 13 - month  # Jan=12 ... Sep=4 ... Nov=2
+    return 0
 # --- Mpesa numbers from mpesa.txt ---
 MPESA_BY_STAFF = {}
 MPESA_BY_NAME = {}
