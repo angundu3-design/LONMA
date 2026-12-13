@@ -101,11 +101,8 @@ def months_in_period(join_date):
     if year <= 2025:
         return 12
     if year == 2026:
-        return 11 - month
+         return 11 - month
     return 0
-        return 12 - m
-    return 12
-
 def member_month_flags(join_date):
     months = months_in_period(join_date)
     start = 13 - months
