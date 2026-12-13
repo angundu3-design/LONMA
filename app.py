@@ -172,7 +172,7 @@ def get_distributable(total_balance):
     return max(distributable, 0)
 
 # BF & END YR Update
-BF = 769659
+BF = 857559
 RESERVE = RESERVE_AMOUNT
 END_YR = BF - RESERVE
 TO_SHARE = END_YR
