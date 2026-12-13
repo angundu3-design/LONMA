@@ -112,8 +112,6 @@ def member_month_flags(join_date):
         start = 99
     return [1 if (i + 1) >= start else 0 for i in range(12)]
 
-
-        total=END_YR, total_eff=total_eff, per_month=round(per_month, 2))
 BENEFICIARIES_TRANSACTIONS = 1400
 FARES_TOTAL = 33500
 FARES_TRANSACTIONS = 2400
