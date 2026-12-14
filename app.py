@@ -1431,7 +1431,7 @@ def shareout_page():
     for nd in data: nd["mpesa_number"]=nd["mpesa"]=nd["phone"]=nd["phone_number"]=nd["mpesa_no"]=(MPESA_BY_STAFF_NAME.get(str(nd.get("staff_no") or nd.get("staff") or "").strip()+"|"+" ".join(str(nd.get("full_names") or nd.get("name") or "").lower().split())) or MPESA_BY_STAFF.get(str(nd.get("staff_no") or nd.get("staff") or "").strip()) or MPESA_BY_NAME.get(" ".join(str(nd.get("full_names") or nd.get("name") or "").lower().split())) or "")
     for nd in data:       
         try:
-                                          jd = nd.get("month_joined") or nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or nd.get("created") or nd.get("created_at") or ""; months = ((dt.now().year - int(str(jd)[:4])) * 12 + (dt.now().month - int(str(jd)[5:7])) + 1) if jd else 12; months = 12 if months > 12 else 0 if months < 0 else months
+                                                    jd = nd.get("month_joined") or nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or nd.get("created") or nd.get("created_at") or ""; _p = str(jd).split("/"); _y = int(_p[2]) if "/" in str(jd) else int(str(jd)[:4]); _m = int(_p[1]) if "/" in str(jd) else int(str(jd)[5:7]); months = ((dt.now().year - _y) * 12 + (dt.now().month - _m)) if jd else 12; months = 12 if months > 12 else 0 if months < 0 else months
         except:
             months = 12
         months_list.append(months)
