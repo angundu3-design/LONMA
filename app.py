@@ -744,7 +744,7 @@ def parse_join(s):
 
 def months_active(d):
     def months_active(d):
-    return 1
+        return 1
 
 def calc_shares():
     c=get_db()
