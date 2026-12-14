@@ -1437,7 +1437,7 @@ def shareout_page():
         months_list.append(months)
         total_months_all += months
     tc2 = 0
-        for i, nd in enumerate(data):
+    for i, nd in enumerate(data):
         months = months_list[i]
         share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
         tc2 += share
