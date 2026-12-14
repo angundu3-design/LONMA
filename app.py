@@ -1454,20 +1454,33 @@ def shareout_page():
     return shell("Shareout", body)
 @app.route("/shareout.csv")
 def shareout_csv():
-    from flask import Response
     data, tc, tm, rate = calc_shares()
-    
-    from flask import Response
-    data, tc, tm, rate = calc_shares()
-    data = sorted(data, key=lambda d: d["full_names"])
-    for nd in data: nd["mpesa_number"]=nd["mpesa"]=nd["phone"]=nd["phone_number"]=nd["mpesa_no"]=(MPESA_BY_STAFF_NAME.get(str(nd.get("staff_no") or "")) or MPESA_BY_STAFF_NAME.get(str(nd.get("full_names") or "")) or MPESA_BY_STAFF_NAME.get(str(nd.get("name") or "")) or "")
+    data = sorted(data, key=lambda d: d.get("full_names", ""))
+    months_list = []
+    total_months_all = 0
+    for nd in data:
+        try:
+            jm = int(str(nd.get("month_joined") or nd.get("joined") or nd.get("join_date") or nd.get("date_joined") or 1))
+            months = 13 - jm if 1 <= jm <= 12 else 12
+        except:
+            months = 12
+        months_list.append(months)
+        total_months_all += months
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["Full Names", "Staff No", "Project", "Mpesa Number", "Months Active", "Shareout"])
-    for d in data:
-       w.writerow([d["full_names"], d["staff_no"], d["project"], d.get("mpesa") or d.get("mpesa_number") or d.get("phone") or d.get("phone_number") or "", d.get("months_active", d.get("months", "")), round(d["share"], 2)])
+    w.writerow(["Member", "Staff No", "Project", "M-PESA", "Join Date", "Year", "Months", "Shareout"])
+    for i, nd in enumerate(data):
+        months = months_list[i]
+        share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
+        name = nd.get("full_names") or nd.get("name") or ""
+        staff = nd.get("staff_no") or nd.get("staff") or ""
+        proj = nd.get("project") or nd.get("site") or ""
+        jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("date") or nd.get("month_joined") or ""
+        yr = str(jd)[:4] if jd and len(str(jd)) > 4 else ""
+        mpesa = str(nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or "")
+        mpesa = '="' + mpesa + '"' if mpesa else ""
+        w.writerow([name, staff, proj, mpesa, jd, yr, months, share])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
-_old_members = app.view_functions['members']
 def _members_search(*a, **k):
     html = _old_members(*a, **k)
     search = "<input id='msrch' oninput=\"document.querySelectorAll('div').forEach(c=>{if(c.innerText && c.innerText.includes('Staff No')){c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none'}})\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
