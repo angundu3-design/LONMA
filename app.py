@@ -743,11 +743,8 @@ def parse_join(s):
     return y, m   
 
 def months_active(d):
-    y,m=parse_join(d)
-    if y==0: return 12
-    if y<=2025: return 12
-    if y==2026: return max(0,12-m)
-    return 0
+    def months_active(d):
+    return 1
 
 def calc_shares():
     c=get_db()
