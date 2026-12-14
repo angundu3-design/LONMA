@@ -3,7 +3,7 @@ import sqlite3,os,secrets,io,re,csv
 from werkzeug.security import generate_password_hash,check_password_hash
 app=Flask(__name__);DB="lonma.db"
 MONTHLY_RATE = 300
-END_YR = 250000  # UPDATED - NO BF, 250000 to share
+END_YR = 250000  # UPDATED - 250000 to share, 250000 retained
 
 MONTHS = {"jan":1,"feb":2,"mar":3,"marh":3,"apr":4,"may":5,"jun":6,
           "jul":7,"aug":8,"sep":9,"sept":9,"oct":10,"nov":11,"dec":12}
