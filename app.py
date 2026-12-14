@@ -1451,6 +1451,7 @@ def shareout_page():
     body = ""
     body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
     body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc2, ",.2f") + "</p>"
+    body += "<p><a href='/shareout.csv'>Download CSV</a> | <a href='#' onclick='window.print();return false;'>Print</a></p>"
     body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:8px'>Member</th><th style='text-align:left;padding:8px'>Staff No</th><th style='text-align:left;padding:8px'>Project</th><th style='text-align:left;padding:8px'>M-PESA</th><th style='text-align:left;padding:8px'>Join Date</th><th style='text-align:left;padding:8px'>Year</th><th style='text-align:left;padding:8px'>Months</th><th style='text-align:right;padding:8px'>Shareout</th></tr>" + rows + "</table>"
     return shell("Shareout", body)
 @app.route("/shareout.csv")
