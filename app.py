@@ -639,9 +639,9 @@ TRANSFER_TRANSACTIONS=466
 TRANSFER_FEE=466
 BANK_TOTAL=14866
 EXPENDITURES=471241
-GRAND_TOTAL_2026=1240900
-BALANCE_BF=769659
-BALANCE_END_YR=519659
+GRAND_TOTAL_2026=25000
+BALANCE_BF=250000
+BALANCE_END_YR=250000
 BENEFICIARIES = [
     {"code": "BEN-001", "name": "ROSE Lumonya SAIDI", "project": "POPL", "reason": "Death-Father", "date": "Dec-25", "amount": 40000, "transaction": 100},
     {"code": "BEN-002", "name": "Nostar", "project": "TF", "reason": "Loss of earning", "date": "Dec-25", "amount": 19000, "transaction": 100},
