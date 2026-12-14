@@ -813,7 +813,7 @@ def breakdown_page(): return redirect("/breakdown2")
 @app.route("/")
 @app.route("/breakdown2")
 def index():
-    total_members = 290
+    total_members = 294
     BF = 250000
     retained = 250000
     to_share = BF - retained
