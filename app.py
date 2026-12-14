@@ -1445,6 +1445,7 @@ def shareout_page():
         staff = nd.get("staff_no") or nd.get("staff") or ""
         proj = nd.get("project") or nd.get("site") or ""
         jd = nd.get("join_date") or nd.get("joined") or ""
+        yr = str(jd)[:4] if jd else ""
         mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or nd.get("telephone") or nd.get("contact") or ""
         rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(jd) + "</td><td>" + str(yr) + "</td><td>" + str(months)+ str(jd) + "</td><td>" + str(yr) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
     body = "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'><a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a><button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button></div>"
