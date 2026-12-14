@@ -1413,20 +1413,20 @@ def members_page():
     head = "<div style='margin-bottom:14px'><div style='font-size:15px;color:#6B7280'>" + str(total) + " members - " + str(0) + " projects</div></div>"
     cards = ""
     for d in data:
-        pr = d["project"]
+        pr = d.get("project") or ""
         nm = d.get("full_names") or d.get("name") or ""
         initial = (nm.strip()[0].upper() if nm.strip() else "M")
         jm = int(str(d.get("month_joined") or d.get("joined") or d.get("join_date") or d.get("date_joined") or d.get("date") or d.get("created") or d.get("created_at") or "").split("-")[1]) if "-" in str(d.get("month_joined") or d.get("joined") or d.get("join_date") or d.get("date_joined") or d.get("date") or d.get("created") or d.get("created_at") or "") else 1
         months_active = 1
         cards += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:16px;margin-bottom:16px'>"
         cards += "<div style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0'>" + initial + "</div>"
-        + str(d.get("staff_no") or d.get("code") or "") + " - " + pr +
+        cards += "<div><div style='font-size:20px;font-weight:800;color:#0f2a44'>" + nm.upper() + "</div><div style='color:#888'>" + str(d.get("staff_no") or d.get("code") or "") + " - " + pr + "</div>"
         cards += "<div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>" + pr + "</span></div></div></div>"
         cards += "<div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>"
-        cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>" + str(d["staff_no"]) + "</b></div>"
+        cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>" + str(d.get("staff_no") or d.get("code") or "") + "</b></div>"
         cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>" + pr + "</b></div>"
         cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>" + nm + "</b></div>"
-        cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES " + format(d["share"], ",.2f") + "</b></div>"
+        cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES " + format(d.get("share") or 0, ",.2f") + "</b></div>"
         cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>MONTHS ACTIVE</div><b>" + str(months_active) + " months</b></div>"
         cards += "</div></div>"
     if not data:
