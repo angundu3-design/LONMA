@@ -1484,25 +1484,7 @@ def shareout_csv():
         mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or ""
         w.writerow([name, staff, proj, mpesa, jd_clean, yr, months, share])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=shareout.csv"})
-        except:
-            months = 12
-        months_list.append(months)
-        total_months_all += months
-    out = io.StringIO()
-    w = csv.writer(out)
-    w.writerow(["Member", "Staff No", "Project", "M-PESA", "Join Date", "Year", "Months", "Shareout"])
-    for i, nd in enumerate(data):
-        months = nd.get("months") or nd.get("months_contributed") or months_list[i]
-        share = nd.get("share") or nd.get("shareout") or nd.get("amount") or round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
-        name = nd.get("full_names") or nd.get("name") or ""
-        jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("month_joined") or ""
-        yr = nd.get("year") or nd.get("year_joined") or (str(jd)[:4] if jd and len(str(jd)) > 4 else "")
-        jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("date") or nd.get("month_joined") or ""
-        yr = str(jd)[:4] if jd and len(str(jd)) > 4 else ""
-        mpesa = str(nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or "")
-        mpesa = '="' + mpesa + '"' if mpesa else ""
-        w.writerow([name, nd.get("staff_no") or nd.get("staff") or "", nd.get("project") or "", mpesa, jd, yr, months, share])
-    return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
+        
 def _members_search(*a, **k):
     html = _old_members(*a, **k)
     search = "<input id='msrch' oninput=\"document.querySelectorAll('div').forEach(c=>{if(c.innerText && c.innerText.includes('Staff No')){c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none'}})\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
