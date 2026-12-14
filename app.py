@@ -1414,10 +1414,10 @@ def members_page():
     cards = ""
     for d in data:
         pr = d["project"]
-        nm = d["full_names"] or ""
+        nm = d.get("full_names") or d.get("name") or ""
         initial = (nm.strip()[0].upper() if nm.strip() else "M")
         jm = int(str(d.get("month_joined") or d.get("joined") or d.get("join_date") or d.get("date_joined") or d.get("date") or d.get("created") or d.get("created_at") or "").split("-")[1]) if "-" in str(d.get("month_joined") or d.get("joined") or d.get("join_date") or d.get("date_joined") or d.get("date") or d.get("created") or d.get("created_at") or "") else 1
-      months_active = 1
+        months_active = 1
         cards += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:16px;margin-bottom:16px'>"
         cards += "<div style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0'>" + initial + "</div>"
         cards += "<div><div style='font-size:20px;font-weight:800;color:#0f2a44'>" + nm.upper() + "</div><div style='color:#888'>" + str(d["staff_no"]) + " - " + pr + "</div>"
