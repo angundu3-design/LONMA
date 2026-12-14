@@ -1473,7 +1473,7 @@ def shareout_csv():
         months = months_list[i]
         share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
         name = nd.get("full_names") or nd.get("name") or ""
-                jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("month_joined") or ""
+        jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("month_joined") or ""
         yr = nd.get("year") or nd.get("year_joined") or (str(jd)[:4] if jd and len(str(jd)) > 4 else "")
         jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("date") or nd.get("month_joined") or ""
         yr = str(jd)[:4] if jd and len(str(jd)) > 4 else ""
