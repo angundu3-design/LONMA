@@ -1447,8 +1447,7 @@ def shareout_page():
         jd = nd.get("join_date") or nd.get("joined") or ""
         yr = str(jd)[:4] if jd else ""
         mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or nd.get("telephone") or nd.get("contact") or ""
-        rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(jd) + "</td><td>" + str(yr) + "</td><td>" + str(months)+ str(jd) + "</td><td>" + str(yr) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
-    body = "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'><a href='/shareout.csv' style='background:#0f2a44;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700'>Download CSV</a><button onclick='window.print()' style='background:#1a7a5a;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700'>Print</button></div>"
+                rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(jd) + "</td><td>" + str(yr) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
     body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
     body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc2, ",.2f") + "</p>"
     body += "<table style='width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden'><tr style='background:#0f2a44;color:#fff'><th style='text-align:left;padding:8px'>Member</th><th style='text-align:left;padding:8px'>Staff No</th><th style='text-align:left;padding:8px'>Project</th><th style='text-align:left;padding:8px'>M-PESA</th><th style='text-align:left;padding:8px'>Join Date</th><th style='text-align:left;padding:8px'>Year</th><th style='text-align:left;padding:8px'>Months</th><th style='text-align:right;padding:8px'>Shareout</th></tr>" + rows + "</table>"
@@ -1474,8 +1473,8 @@ def shareout_csv():
         months = months_list[i]
         share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
         name = nd.get("full_names") or nd.get("name") or ""
-        staff = nd.get("staff_no") or nd.get("staff") or ""
-        proj = nd.get("project") or nd.get("site") or ""
+                jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("month_joined") or ""
+        yr = nd.get("year") or nd.get("year_joined") or (str(jd)[:4] if jd and len(str(jd)) > 4 else "")
         jd = nd.get("join_date") or nd.get("joined") or nd.get("date_joined") or nd.get("date") or nd.get("month_joined") or ""
         yr = str(jd)[:4] if jd and len(str(jd)) > 4 else ""
         mpesa = str(nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or "")
