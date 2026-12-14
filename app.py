@@ -813,7 +813,13 @@ def breakdown_page(): return redirect("/breakdown2")
 @app.route("/")
 @app.route("/breakdown2")
 def index():
-    total_members = 294
+    def index():
+    members = get_members()
+    total_members = len(members)  # AUTOMATIC - no more 290 / 294 typing
+    BF = 500000  # 250000 to share + 250000 retained
+    retained = 250000
+    to_share = BF - retained  # now 500000 - 250000 = 250000
+    per_member = to_share / total_members if total_members else 0
     BF = 250000
     retained = 250000
     to_share = BF - retained
