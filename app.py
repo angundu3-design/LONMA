@@ -194,7 +194,7 @@ def get_distributable(total_balance):
     return max(distributable, 0)
 
 # BF & END YR Update
-BF = 857559
+BF = 250000
 RESERVE = RESERVE_AMOUNT
 END_YR = BF - RESERVE
 TO_SHARE = END_YR
@@ -815,7 +815,7 @@ def breakdown_page(): return redirect("/breakdown2")
 @app.route("/breakdown2")
 def index():
     total_members = 290
-    BF = 857559
+    BF = 250000
     retained = 250000
     to_share = BF - retained
     per_member = to_share / total_members if total_members else 0
