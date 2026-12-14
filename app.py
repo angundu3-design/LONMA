@@ -1479,7 +1479,7 @@ def shareout_csv():
         yr = str(jd)[:4] if jd and len(str(jd)) > 4 else ""
         mpesa = str(nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or "")
         mpesa = '="' + mpesa + '"' if mpesa else ""
-        w.writerow([name, staff, proj, mpesa, jd, yr, months, share])
+                      w.writerow([nd.get("name",""), nd.get("staff_no") or nd.get("staff",""), nd.get("project",""), nd.get("mpesa",""), jd, yr, months, share])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=shareout.csv"})
 def _members_search(*a, **k):
     html = _old_members(*a, **k)
