@@ -274,6 +274,9 @@ Phesial Jaramogi Ooyi|SC Johnson|01/08/2022|Phesial Jaramogi Ooyi|2631938|212172
 280267|SC Johnson|,July 2026|Patrick Kabiu Waweru|N/A|N/A|||||||
 202766|SC Johnson|,April 2025|Veronica Mukolwe|N/A|21000046|N/A|N/A|265075567||||
 202789|SC Johnson|,Aug 2022|Celestine Auma Ouko|25837011|8212095||21166739|6658291||||
+202790|SC Johnson|,Aug 2024|Cyril Mari|25837011|8212095||21166739|6658291||||
+280518|SC Johnson|,Mar 2026|Lena Samuel|N/A|N/A|||||||
+292986|SC Johnson|,Mar 2025|Rebbecca Kaunda|N/A|N/A|||||||
 202641|Higchem|18/05/2026|Irene Waeni Mwangangi|9638105|12583212|NA|NA|210865865|2616122654|||
 202657|Higchem|16/06/2026|Isaac Ombati Rioba|NA|23630642|NA|31939473|371923347||||
 202787|Higchem|18/05/2026|Emily Nanjala Wafula||||||||||
