@@ -780,15 +780,7 @@ def calc_shares():
         out[0]["share"] = round(out[0]["share"] + diff, 2)
     out.sort(key=lambda x: x["share"], reverse=True)
     return out, tc, tm, rate
-            _y,_m=map(int,_mj.split("-")[:2])
-            mo=max(1,min(12,(2026-_y)*12+(12-_m)+1))
-        except: mo=1
-        out.append({"id":r["id"],"code":r["staff_no"],"name":r["full_names"],"project":r["project"],"email":r["email"],"phone":r["phone"],"month_joined":r["month_joined"],"months":mo})
-    tm=sum(x["months"] for x in out); tc=DISTRIBUTABLE; rate=DISTRIBUTABLE/tm if tm else 0
-    for x in out: x["per_month"]=round(rate,2);x["share"]=round(x["months"]*rate,2)
-    diff=round(DISTRIBUTABLE-sum(x["share"] for x in out),2)
-    if out and diff: out[0]["share"]=round(out[0]["share"]+diff,2)
-    out.sort(key=lambda x:x["share"],reverse=True);return out,tc,tm,rate
+   
 def get_db():
  c=sqlite3.connect(DB,timeout=10,check_same_thread=False,isolation_level=None);c.row_factory=sqlite3.Row
  try: c.execute("PRAGMA journal_mode=WAL;");c.execute("PRAGMA busy_timeout=10000;")
