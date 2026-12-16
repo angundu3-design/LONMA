@@ -747,18 +747,39 @@ def parse_join(s):
     return y, m   
 
 def months_active(d):
-    def months_active(d):
-        return 1
+    try:
+        if d.get("months"):
+            return max(1, min(12, int(float(d.get("months")))))
+        raw = str(d.get("month_joined") or d.get("joined") or d.get("join_date") or d.get("date_joined") or "1")
+        parts = raw.replace("/", "-").replace(" ", "-").split("-")
+        jm = int(parts[-1]) if len(parts) > 1 else int(parts[0])
+        return 13 - jm if 1 <= jm <= 12 else 12
+    except:
+        return 12
 
 def calc_shares():
-    c=get_db()
-    try: rows=c.execute("SELECT id,staff_no,full_names,project,email,month_joined,phone FROM users ORDER BY full_names").fetchall()
-    except: rows=[]
-    finally: c.close()
-    out=[]
+    c = get_db()
+    try:
+        rows = c.execute("SELECT id,staff_no,full_names,project,email,month_joined,phone FROM users ORDER BY full_names").fetchall()
+    except:
+        rows = []
+    finally:
+        c.close()
+    out = []
     for r in rows:
-        try:
-            _mj=str(r["month_joined"] or "")
+        mo = months_active(r)
+        out.append({"id": r["id"], "code": r["staff_no"], "name": r["full_names"], "full_names": r["full_names"], "project": r["project"], "email": r["email"], "phone": r["phone"], "month_joined": r["month_joined"], "months": mo})
+    tm = sum(x["months"] for x in out)
+    tc = DISTRIBUTABLE
+    rate = DISTRIBUTABLE / tm if tm else 0
+    for x in out:
+        x["per_month"] = round(rate, 2)
+        x["share"] = round(x["months"] * rate, 2)
+    diff = round(DISTRIBUTABLE - sum(x["share"] for x in out), 2)
+    if out and diff:
+        out[0]["share"] = round(out[0]["share"] + diff, 2)
+    out.sort(key=lambda x: x["share"], reverse=True)
+    return out, tc, tm, rate
             _y,_m=map(int,_mj.split("-")[:2])
             mo=max(1,min(12,(2026-_y)*12+(12-_m)+1))
         except: mo=1
