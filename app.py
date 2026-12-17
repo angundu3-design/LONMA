@@ -569,10 +569,10 @@ for line in lines:
     seed = f"{code}|{project}|{date}|{name}|" + "|".join(fields)
     out.append(seed)
 
-with open('tfmt_seed.txt','w') as f:
+with open('mpesa.txt','w') as f:
     f.write("\n".join(out))
 
-print(f"Done - {len(out)} lines ready in tfmt_seed.txt")
+print(f"Done - {len(out)} lines ready in mpesa.txt")
 print("Check for duplicate codes before pasting!")
 # BENEFICIARIES - from sheet, 14 records
 # === PROJECTS - Dec 2025 to Oct 2026 - Total 990900 / 3303 transactions ===
