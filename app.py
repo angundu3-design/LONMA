@@ -1029,7 +1029,7 @@ a{color:#2563eb;text-decoration:none;font-weight:bold}
 def login():
     if request.method == "POST":
         staff = request.form.get("staff_number", "").strip()
-        con = db()
+        con = get_db()
         row = con.execute("SELECT * FROM members WHERE staff_number=?", (staff,)).fetchone()
         con.close()
         if row:
