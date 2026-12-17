@@ -5,6 +5,36 @@ app=Flask(__name__);DB="lonma.db"
 MONTHLY_RATE = 300
 END_YR = 250000  # 250000 to share + 250000 retained = 250000 fund
 # SINGLE SOURCE - Overview + Shareout both use this
+def load_seed(force=False):
+    c = get_db()
+    try:
+        n = c.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        if n > 0 and not force:
+            return
+        if force:
+            c.execute("DELETE FROM users")
+        for line in SEED_TXT.strip().splitlines()[1:]:
+            parts = line.strip().split()
+            if len(parts) < 4:
+                continue
+            try:
+                months = int(parts[-1])
+                phone = parts[-2]
+                name = " ".join(parts[0:2])
+                project = " ".join(parts[2:-2]) or "LONMA"
+                jm = 13 - months
+                mj = f"2026-{jm:02d}"
+                c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined, phone) VALUES (?,?,?,?,?,?)", (phone[-4:], name, project, "", mj, phone))
+            except:
+                continue
+        c.commit()
+    finally:
+        c.close()
+
+@app.route("/seed-now")
+def seed_now():
+    load_seed(force=True)
+    return "SEEDED - go to /shareout"
 def get_shared_data():
     members = get_members()
     total_members = len(members)
