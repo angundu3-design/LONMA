@@ -47,8 +47,8 @@ def seed_now():
     return f"SEEDED {n} members - SEED_TXT lines: {len(SEED_TXT.strip().splitlines())} - go to /shareout"
 @app.route("/seed-now")
 def seed_now():
-    load_seed(force=True)
-    return "SEEDED - go to /shareout"
+    n = load_seed(force=True)
+    return f"SEEDED {n} members..."
 def get_shared_data():
     members = get_members()
     total_members = len(members)
