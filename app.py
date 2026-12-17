@@ -8,12 +8,17 @@ END_YR = 250000  # 250000 to share + 250000 retained = 250000 fund
 def load_seed(force=False):
     c = get_db()
     try:
+        lines = SEED_TXT.strip().splitlines()
+        print(f"SEED_TXT has {len(lines)} lines, first: {lines[0] if lines else 'EMPTY'}")
         n = c.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        print(f"DB already has {n} users")
         if n > 0 and not force:
-            return
+            return 0
         if force:
             c.execute("DELETE FROM users")
-        for line in SEED_TXT.strip().splitlines()[1:]:
+        count = 0
+        last_err = ""
+        for line in lines[1:]:
             parts = line.strip().split()
             if len(parts) < 4:
                 continue
@@ -25,12 +30,21 @@ def load_seed(force=False):
                 jm = 13 - months
                 mj = f"2026-{jm:02d}"
                 c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined) VALUES (?,?,?,?,?)", (phone[-4:], name, project, "", mj))
-            except:
+                count += 1
+            except Exception as e:
+                last_err = str(e)
+                print(f"INSERT FAIL: {e} | line: {line}")
                 continue
         c.commit()
+        print(f"INSERTED {count}, last_err={last_err}")
+        return count
     finally:
         c.close()
 
+@app.route("/seed-now")
+def seed_now():
+    n = load_seed(force=True)
+    return f"SEEDED {n} members - SEED_TXT lines: {len(SEED_TXT.strip().splitlines())} - go to /shareout"
 @app.route("/seed-now")
 def seed_now():
     load_seed(force=True)
