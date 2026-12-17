@@ -24,7 +24,7 @@ def load_seed(force=False):
                 project = " ".join(parts[2:-2]) or "LONMA"
                 jm = 13 - months
                 mj = f"2026-{jm:02d}"
-                c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined, phone) VALUES (?,?,?,?,?,?)", (phone[-4:], name, project, "", mj, phone))
+                c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined) VALUES (?,?,?,?,?)", (phone[-4:], name, project, "", mj))
             except:
                 continue
         c.commit()
