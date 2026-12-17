@@ -1030,7 +1030,7 @@ def login():
     if request.method == "POST":
         staff = request.form.get("staff_number", "").strip()
         con = get_db()
-        row = con.execute("SELECT * FROM members WHERE staff_number=?", (staff,)).fetchone()
+        row = con.execute("SELECT * FROM users WHERE staff_no=?", (staff,)).fetchone()
         con.close()
         if row:
             session["staff_number"] = staff
