@@ -1420,7 +1420,7 @@ def members_page():
         months_active = 1
         cards += "<div style='background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:16px;margin-bottom:16px'>"
         cards += "<div style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0'>" + initial + "</div>"
-        + str(d.get("staff_no") or d.get("code") or "") + " - " + pr
+        cards += "<div>" + str(d.get("staff_no") or d.get("code") or "") + " - " + pr + "</div>"
         cards += "<div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>" + pr + "</span></div></div></div>"
         cards += "<div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>"
         cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>" + str(d["staff_no"]) + "</b></div>"
