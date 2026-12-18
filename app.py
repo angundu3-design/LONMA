@@ -1017,7 +1017,7 @@ def login():
         "<div class='links'><a href='/register'>No account? Register</a></div>"
         "</div></div>"
     )
-            ... new login ends with )
+                )
 @app.route("/community")
                 u = None
         if u:
