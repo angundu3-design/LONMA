@@ -1400,7 +1400,7 @@ def members_page():
         pn = norm_project(proj).lower()
         data = [d for d in data if norm_project(d["project"]).lower() == pn]
     if ql:
-        data = [d for d in data if ql in (d["full_names"] or "").lower() or ql in (d["staff_no"] or "").lower() or ql in (d["project"] or "").lower()]
+       data = [d for d in data if ql in (d.get("full_names") or "").lower() or ql in (d.get("staff_no") or "").lower() or ql in (d.get("project") or "").lower()]
     opts = "<option value='All'" + (" selected" if proj == "All" else "") + ">All Projects (" + str(total) + ")</option>"
     for p in projects:
         sel = " selected" if p == proj else ""
