@@ -259,6 +259,7 @@ PERIOD_START = (2025, 1)
 PERIOD_END = (2025, 12)
 MONTHLY_RATE = 300
 END_YR = BF - RESERVE  # 250000 - to share
+SEED_TXT = open("seed.txt").read() if os.path.exists("seed.txt") else ""
 
 '''# Convert TF-MT list to SEED_TXT format
 # Paste your list into tfmt.txt first
