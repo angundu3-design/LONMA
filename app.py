@@ -39,6 +39,41 @@ def load_seed():
         print(f"INSERTED {count}, last_err={last_err}")
         return count
     finally:
+        def load_seed():
+    c = get_db()
+    try:
+        lines = SEED_TXT.strip().splitlines()
+        print(f"SEED_TXT has {len(lines)} lines, first: {lines[0] if lines else 'EMPTY'}")
+        n = c.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        print(f"DB already has {n} users")
+        if n > 0 and not force:
+            return 0
+        if force:
+            c.execute("DELETE FROM users")
+        count = 0
+        last_err = ""
+        for line in lines[1:]:
+            parts = line.strip().split()
+            if len(parts) < 4:
+                continue
+            try:
+                months = int(parts[-1])
+                phone = parts[-2]
+                name = " ".join(parts[0:2])
+                project = " ".join(parts[2:-2]) or "LONMA"
+                staff_no = phone[-4:] if phone else "0000"
+                jm = 13 - months
+                mj = f"2026-{jm:02d}"
+                c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined) VALUES (?,?,?,?,?)", (staff_no, name, project, "", mj))
+                count += 1
+            except Exception as e:
+                last_err = str(e)
+                print(f"INSERT FAIL: {e} | line: {line}")
+                continue
+        c.commit()
+        print(f"SEED inserted {count}, last_err={last_err}")
+        return count
+    finally:
         c.close()
 
 @app.route("/seed-now")
