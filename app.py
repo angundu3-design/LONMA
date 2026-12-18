@@ -1017,7 +1017,8 @@ def login():
         "<div class='links'><a href='/register'>No account? Register</a></div>"
         "</div></div>"
     )
-            except Exception:
+            ... new login ends with )
+@app.route("/community")
                 u = None
         if u:
             session["staff_no"] = staff
