@@ -1510,7 +1510,8 @@ def register_page():
         phone = request.form.get("phone") or ""
         project = request.form.get("project") or "FIG"
         if not name or not email:
-            return "Please fill Name and Email <br><a href='/register'>Back</a>"
+            body = "<div class='card'><p>Please fill Name and Email</p><a class='btn2' href='/register'>Back</a></div>"
+            return shell("Register", body)
         try:
             c = get_db()
             c.execute(
@@ -1520,16 +1521,22 @@ def register_page():
             c.commit()
             c.close()
         except Exception as e:
-            return "Register failed: " + str(e) + "<br><a href='/register'>Back</a>"
-        return "Registered! <br><a href='/login'>Go to Login</a>"
-    return (
-        "<h1>Register</h1>"
+            body = "<div class='card'><p>Register failed: " + str(e) + "</p><a class='btn2' href='/register'>Back</a></div>"
+            return shell("Register", body)
+        body = "<div class='card'><h2>Welcome, " + name + "</h2><p>You are registered!</p><a class='btn2' href='/login'>Go to Login</a></div>"
+        return shell("Register", body)
+    body = (
+        "<div class='card'>"
+        "<h1>Join F.I.G BRANDS</h1>"
+        "<p style='color:#6B7280'>Welfare System - KES 300 Monthly</p>"
         "<form method='POST'>"
-        "<p>Full Names</p><input name='name'>"
-        "<p>Email</p><input name='email'>"
-        "<p>Phone</p><input name='phone'>"
-        "<p>Project</p><input name='project' value='FIG'>"
-        "<p><button>Register</button></p>"
+        "<label>Full Names</label><input class='input' name='name' placeholder='e.g. Jane Wanjiru'>"
+        "<div style='margin-top:12px'><label>Email</label><input class='input' name='email' placeholder='you@email.com'></div>"
+        "<div style='margin-top:12px'><label>Phone</label><input class='input' name='phone' placeholder='+254...'></div>"
+        "<div style='margin-top:12px'><label>Project</label><input class='input' name='project' value='FIG'></div>"
+        "<div style='margin-top:16px'><button class='btn'>Register</button></div>"
         "</form>"
-        "<p><a href='/login'>Already registered? Login</a></p>"
+        "<p style='margin-top:14px'><a href='/login'>Already registered? Login</a></p>"
+        "</div>"
     )
+    return shell("Register", body)
