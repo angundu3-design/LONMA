@@ -1,11 +1,10 @@
-from flask import Flask,request,jsonify,render_template_string,redirect,send_file,session,Response
-import sqlite3,os,secrets,io,re,csv
-from werkzeug.security import generate_password_hash,check_password_hash
-app=Flask(__name__);DB="lonma.db"
+from flask import Flask, request, jsonify, render_template_string, redirect, session
+import os, sqlite3, re, json, hashlib, time, secrets
+app = Flask(__name__)
 MONTHLY_RATE = 300
-END_YR = 250000  # 250000 to share + 250000 retained = 250000 fund
-# SINGLE SOURCE - Overview + Shareout both use this
+END_YR = 250000
 SEED_TXT = open("seed.txt").read() if os.path.exists("seed.txt") else ""
+def load_seed():
     c = get_db()
     try:
         lines = SEED_TXT.strip().splitlines()
