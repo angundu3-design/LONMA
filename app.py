@@ -260,307 +260,306 @@ TO_SHARE = END_YR
 PERIOD_START = (2025, 1)
 PERIOD_END = (2025, 12)
 MONTHLY_RATE = 300
-END_YR = BF - RESERVE  # 519659 - to share
-SEED_TXT='''Member	Project	M-PESA	Months
-ALEX MUKUNZA ODERA	GCB-TDs	254717436426	12
-ANN NJERI KAREIYA	TF-WSL	254797359232	12
-ANNFRIDAH MAKENA	GCB-TDs	254721161520	12
-Afline Anyango Onyango	SC Johnson	254740534539	12
-Agnes Wangu Mwangi	SC Johnson	254721967543	12
-Alex Shangala	Pwani Oil Products	254717456707	12
-Alice Maina	Java House	254725204906	6
-Anastacia Mwende Mutua	TF-MT	254790681159	11
-Angela Nyaguthii Gathege	Pwani Oil Products	254726430593	12
-Ann Njoroge	TF-MT	254796139600	9
-Anna Mbinya Kalia	Higchem	254746423384	5
-Anne Kamonya Mulema	Java House	254729218786	12
-Anthony Manyara Chania	Pwani Oil Products	254718132223	12
-BENTA ACHIENG MURUKA	Pwani Oil Products	254790562926	12
-BRENDA NELIMA WAFULA	Pwani Oil Products	254746780659	12
-Bartholomew Wea musundi	TF-MT	254113993815	1
-Belinda chemtai	Pwani Oil Products	254797859787	8
-Benjamin Odiwuor Mboya	Pwani Oil Products	254707452463	12
-Beryl Jeptoo	TF-MT	254798712143	5
-Betty Akinyi Namamba	Pwani Oil Products	254742165276	12
-Bonface Nzuki	SC Johnson	254757137193	10
-Brenda joy nyongesa	TF-MT	254740789401	12
-Brendah Achieng Gumba	TF-MT	254715838820	12
-Brian Kang'ethe	TF-MT	254758585190	6
-Brian Mwenda Njue	Java House	254768123641	12
-Brian Ombwori Osese	TF-MT	254724708419	12
-Bryton Otieno okoth	TF-MT	254719313834	4
-CATHERINE MUKAMI	TF-WSL	254717410575	11
-CELESTINE ACHIENG	GCB-TDs	254745890917	12
-CELESTINE ATIENO SADAKA	HQ	254723233269	12
-Caren Nanjala Chonge	Pwani Oil Products	254119400277	12
-Caroline Kathomi Njebiu	SC Johnson	254724304441	12
-Caroline Maina	GCB-MT	254797764532	5
-Caroline Muthoni Mugo	Java House	254710680618	12
-Catherine Awino Agutu	TF-MT	254743808709	12
-Celestine Auma Ouko	SC Johnson	254725543224	12
-Celine Nasimiyu Wamalwa	Pwani Oil Products	254724039799	12
-Charity Moraa Juma	Java House	254742731656	5
-Charles Adika	Pwani Oil Products	254700771167	12
-Charles kimutai Kirui	Pwani Oil Products	254721435024	12
-Christine Wangu namange	TF-MT	254713443611	10
-Clarice achieng omayw	Kanji	254705482840	12
-Clifton Kelvin Makokha	Java House	254706791713	10
-Collen Elizabeth Ojiambo	Java House	254713513505	12
-Collins Ofula Mabwa	Higchem	254728881997	7
-Cynthia Awuor	Pwani Oil Products	254712228075	12
-Cyril Mari	SC Johnson	254712030740	12
-DENIS MUCHANGI WANJA	GCB-TDs	254794033145	12
-DIANA MUSE	TF-WSL	254734506803	12
-Damaris Wea	TF-MT	254726419723	12
-Daniel Mwangi maina	TF-MT	254700081138	12
-Daniel Ombui Mayaka	Java House	254722620252	12
-Daniel musyoka	TF-MT	254757149134	12
-Dennis Mbindyo Mwamuli	GCB-MT	254710117057	12
-Diana Nanjala wafula	TF-MT	254703403543	12
-Divyan Dorcas	Pwani Oil Products	254715806000	12
-Dorcas Mukenyi	GCB-MT	254722591283	4
-Dorine Anyango Odongo	TF-MT	254740949505	1
-Douglas lidoli lidundu	TF-MT	254701962595	12
-EDDY NYANGORI	HQ	254757695125	4
-ESTHER AWUOR AGUTU	GCB-TDs	254793749582	12
-Ebby Kageha lomosi	TF-MT	254723470204	12
-Edith Kabera	Pwani Oil Products	254791443251	12
-Edwin Ondieki Kiyaka	Java House	254726415994	12
-Elizabeth Kaluki mbithe	TF-MT	254715187418	12
-Elizabeth Silvia Botuba	TF-MT	254794439025	12
-Elizabeth matinde	TF-MT	254798356416	12
-Elphas Okocha Ondu	GCB-MT	254729428020	1
-Elvis Shikuku	TF-MT	254758937004	12
-Emiliana mwanaidi	GCB-MT	254712245490	12
-Emily Mueni Mutua	SC Johnson	254797047267	11
-Emily Nanjala Wafula	Higchem	254725770757	12
-Emily Waithera Njenga	Java House	254748812454	12
-Emma Watindi	TF-MT	254725517272	11
-Emmanuel Mike Ochieng	Java House	254791993488	12
-Esther Wangari Karanja	Java House	254727864691	12
-Esther Wanjiku	TF-MT	254704900575	12
-Esther syokau mosyoki	TF-MT	254706416040	11
-Eugene Daudi Aura	Java House	254708053597	12
-Eugene Ochieng	TF-MT	254714314502	12
-Eunice Makona	Pwani Oil Products	254714910135	12
-Eunice Wambui	TF-MT	254790534395	12
-Evaperpetual Wambui Maina	Java House	254708124904	12
-Evelyne Mpinda Kinyua	GCB-MT	254725131173	12
-Everlyne mukoya Stephen	Pwani Oil Products	254712585068	12
-Faith Atieno	TF-MT	254746213963	12
-Faith Njeri Kibungi	Higchem	254727809152	7
-Farida Olesi	SC Johnson	254707693393	12
-Fedinand Kafwa	SC Johnson	254705422865	12
-Felister Gatwiri Muriithi	Java House	254706755736	12
-Francis Gacheru	GCB-TDs	254794496291	9
-Francis Omari	Java House	254745603621	7
-Fridah Gastaiti	TF-MT	254799086022	12
-Geoffrey Matata Mbeva	GCB-MT	254705868600	4
-Getrude kisala	TF-MT	254791803310	12
-Gladys Kinuthia	Java House	254721270638	12
-Gorrety Adhiambo Otieno	Pwani Oil Products	254715557248	12
-Grace muthoni chege	GCB-MT	254794139535	4
-Hannah Warukira Mwangi	SC Johnson	254722781801	12
-Hannah wanjiku	SC Johnson	254705420995	12
-Hellen Achieng Onyango	Pwani Oil Products	254724570228	12
-Hilda Esende Lugangi	SC Johnson	254728237135	12
-Hillary nzive kasiva	GCB-MT	254758090618	12
-Hydrick Kipkorir	Java House	254740614931	2
-Hyphine chepkoech Mutai	Pwani Oil Products	254792797417	7
-Irene Ogutu	TF-MT	254713267315	12
-Irene Waeni Mwangangi	Higchem	254708826384	7
-Isaac Ombati Rioba	Higchem	254791000506	6
-JANEDRIX AKINYI SADAKA	HQ	254720230302	12
-JANET WAIRIMU	TF-WSL	254112489139	11
-JECINTA KARANJA	TF-WSL	254710234668	12
-JOACHIM BACHWA BACHWA	GCB-TDs	254793704994	12
-Jacinta Apondi	TF-MT	254791885018	12
-Jack Omondi Juma	Pwani Oil Products	254728948392	12
-Jackline Kavere Ayiga	TF-MT	254723176180	12
-Jackline Njeri chomba	TF-MT	254791074638	12
-Jackline Wanza Muthoka	Java House	254743109054	10
-Jane Wairimu	TF-MT	254721337497	12
-Jane wanjiru	TF-MT	254799336869	12
-Janevick moraa	TF-MT	254797393751	10
-Jedida Njoki Kinyanjui	Java House	254717970032	11
-Jeff Otieno Maina	Java House	254759005672	11
-Jeniffer Wanjira Ndung'u	Java House	254713961462	9
-Joan Anyango Otewa	Higchem	254743855214	7
-Joan Atieno Odhiambo	GCB-MT	254715840200	12
-Joan Ensha Wairimu	Java House	254716399736	3
-Joan wambui	GCB-MT	254729559419	11
-John Adiel	Pwani Oil Products	254702226878	12
-John Mwangi	TF-MT	254712002326	12
-Joseph Chege	Java House	254790587934	1
-Joseph Mumanyi	TF-MT	254790467359	9
-Joshua mwangi iguna	SC Johnson	254792529926	12
-Judith Oweya Lukale	SC Johnson	254724246871	12
-Kendy Njeri	Java House	254768857393	1
-LAZARUS OKECHI	HQ	254717873746	4
-LINDA NALIAKA JUMA	TF-WSL	254745048989	11
-LUCY NYAMBURA	TF-WSL	254794465519	12
-Laura Imali	Pwani Oil Products	254704803138	12
-Lena Cherono	SC Johnson	254704089792	2
-Lena Samuel	SC Johnson	254729238816	9
-Lilian Adhiambo Randa	Java House	254712496208	12
-Lilian muchuma	Pwani Oil Products	254726022396	12
-Linet oduor	Pwani Oil Products	254798252374	12
-Loureen Anyango Agutu	TF-MT	254708201260	12
-Lucy Mwende Mbatha	Pwani Oil Products	254705890519	3
-Lydiah Nyaanga Osengo	Pwani Oil Products	254728411784	12
-MARY ATIENO	TF-WSL	 254797 673 851	12
-Manase Karanja Thuo	TF-MT	254715114790	1
-Mariam Juma	Java House	254720821197	12
-Marion Waheto	Higchem	254705009433	4
-Mark Alema Mbeche	TF-MT	254114280620	12
-Marlon Ang'undu Kikuyu	Pwani Oil Products	254707780807	12
-Mary Mbinya	GCB-MT	254794633071	6
-Mary Wangari	TF-MT	254796805933	12
-Mary ngotah	GCB-MT	254719203286	12
-Maryanne Wanjiru Kariuki	TF-MT	254700843518	12
-Maureen Gathiru Mwaniki	Java House	254713249624	12
-Maureen Njeri	SC Johnson	254745163615	12
-Maureen Owino	Pwani Oil Products	254727342240	12
-Maureen Wanjiru Kiarie	Higchem	254704713325	4
-Meggiling Abuga Nyakerario	Pwani Oil Products	254797370753	12
-Melvin Mumo	TF-MT	254798170129	12
-Merceline Adhiambo	Pwani Oil Products	254799156143	12
-Mercy Achieng Onyango	TF-MT	254718707750	12
-Mercy Chepkemoi	TF-MT	254724898036	12
-Mercy Nabulo Khabala	Higchem	254716186668	7
-Mercy Wambui Njer	GCB-MT	254758146283	12
-Metrine Cherop Chumo	Pwani Oil Products	254713382896	12
-Milcah Otiende	Pwani Oil Products	254717554074	7
-Milka Waweru Nyambura	TF-MT	254720240532	12
-Milka Wawuda Mwang'ombe	SC Johnson	254702444294	12
-Millianna Anyango Sadaka	Higchem	254712030862	7
-Mokua Frankline	SC Johnson	254703290771	12
-Mourin wangui karomo	TF-MT	254707418242	12
-Mourine Akoth	TF-MT	254790618095	12
-Naomi Jeruto Tanui	TF-MT	254718029803	12
-Naomi Mwango Abenga	Pwani Oil Products	254714340091	12
-Nelson Miruka Kiyondi	Higchem	254719850450	7
-Nelson karani	GCB-MT	254710116146	4
-Nyongesa rendson wea	TF-MT	254748428838	12
-OBATIAH WEA MAKHANU	GCB-TDs		3
-Odiembo Yvonne	Pwani Oil Products	254714985072	12
-Orwa Diana Atieno	Pwani Oil Products	254797741486	12
-Oscar kipkoech Ruto	SC Johnson	254791696314	12
-Owen Muthee Waithaka	Pwani Oil Products	254715859835	12
-Oyoyo Yvonne Bentar	Pwani Oil Products	254718776124	12
-PASCALINE NJOKI	TF-WSL	254742855407	12
-PATRIC TITO	HQ	254725296313	12
-PAUL KHAEMBA WAFULA	GCB-TDs	254714773661	11
-PAULINE MURATHI	TF-WSL	254724413849	12
-PERIS WAITHERA GIKURU	GCB-TDs	254792631714	10
-PRUDENCE ACHIENG WANYANGU	TF-WSL	254758956417	12
-Pamela Awuor Nyadodo	TF-MT	254726975742	12
-Patrick Kabiu Waweru	SC Johnson	254708103028	5
-Patrick Sifuna Wanjala	Pwani Oil Products	254724057189	12
-Pauline Wambui Masila	Java House	254702532325	12
-Peninah awuor olang'o	TF-MT	254741193865	12
-Peter Olonde	Pwani Oil Products	254705815217	12
-Peter omoro	TF-MT	254794030049	12
-Phesial Jaramogi Ooyi	SC Johnson	254114557464	12
-Philip Etale	TF-MT	254707850501	12
-Phoebe Anyango	Pwani Oil Products	254791708374	12
-Postine Atieno	Pwani Oil Products	254768446521	12
-Priscah Anjemo Injili	Pwani Oil Products	254758941181	12
-Protus Ojuma	TF-MT	254748787525	10
-Purity Opiyo Anyango	TF-MT	254723513311	1
-ROSE LUMONYA SAIDI	Pwani Oil Products	254795542696	12
-Rachael Gathoni wangigi	TF-MT	254724590562	2
-Rebbecca Kaunda	SC Johnson	254713888499	12
-Richard Okach Osero	GCB-TDs	254728493706	3
-Risper Moraa Momanyi	TF-MT	254720807703	5
-Robert Kariuki Macharia	Higchem	254722167594	7
-Robert Muthui Matheka	GCB-MT	254717232519	12
-SAID ROSELINE HERI	TF-WSL	254706438845	12
-SHARROW IMAMI	GCB-TDs	254799335156	12
-SHEILA ADISA VOLEMI	Pwani Oil Products	254724136382	12
-STEPHANIE WANJIRU	GCB-TDs	254119438530	4
-Samuel Kikweo Nthenya	Pwani Oil Products	254728385415	3
-Samuel Njeru Njiru	Java House	254728385415	12
-Samuel onyango	TF-MT	254741869711	5
-Samwel Erick Odhiambo	Java House	254790842700	12
-Scholastica kilonzi	TF-MT	254728621888	12
-Shania Joy	TF-MT	254768760087	8
-Sharon Cherono	Pwani Oil Products	254703718705	12
-Sherine Atieno Otieno	Antonia	254798234037	6
-Sophia Nyamoita Mokaya	Pwani Oil Products	254796832800	12
-Specioza Matitsa	Java House	254114765559	1
-Stephen Mwalimu	GCB-MT	254792005251	11
-Stephen Mwose	GCB-MT	254758625054	3
-Stephen Wesonga Ouma	TF-MT	254701267867	12
-Stepheny Keziah Wambui Mwangi	Antonia	254740346160	6
-Sylvia Agosa	Java House	254792974754	7
-TABITHA WANJIKU	TF-WSL	254746447092	12
-Telvin gachanja	TF-MT	254725520403	6
-Teresia Muthoni Kariuki	TF-MT	254705674215	12
-Teresia mueni kiama	Kanji	254721905818	12
-Thomas Felix Mwatu	Higchem	254714908510	7
-VIVIAN ATIENO OWUONDA	GCB-TDs	254728707298	2
-Valary Chepkoech Bii	TF-MT	254713053656	12
-Vallary Akinyi	TF-MT	254798627223	5
-Veronica Mukolwe	SC Johnson	254713878628	12
-Victoria wangechi Mugwe	SC Johnson	254769643771	12
-Vincent Otieno Okello	TF-MT	254759323488	12
-Vonter Moses Amuto	TF-MT	254798314041	12
-Wamuyu Irene Wairimu	Java House	254719606834	12
-Wanga Atieno Beryl	Higchem	254717424610	7
-Whitney Arot Aturae	TF-MT	254717623723	5
-Wicklife Okemwa Nyangaresi	Higchem	254710317285	3
-Willis Ogumbo othiambo	TF-MT	254795982429	12
-Winfred mwende john	SC Johnson	254724946908	10
-Zachary Joel Moriasi	SC Johnson	254797224792	8
-Doric atieno	Kanji	254757794116	12
-Peter Omondi	GCB-MT	254702032905	12
-Purity Wambui	TF-MT	254705671664	12
-Purity Ndunda	GCB-MT	254796493669	12
-Margaret Wanjuru	Pwani Oil Products	254745 256449	3
-Purity Mukami Murithi	Java House	254790416536	2
-Austine Onyango	TF-LM	254718945097	2
-CHRIS IBRAHIM	TF-LM	254768159717	10
-COLLINS OMONDI OTIENO	TF-LM	254743350205	3
-Dennis kithuka mukiti	TF-LM	254719799029	8
-EMMAH ADHIAMBO WASWA	TF-LM	254726665000	12
-EVANS MWAITA NGOMA	TF-LM	254721125042	12
-Edna Atieno Misenya	TF-LM	254713093164	2
-GEORGE ODHIAMBO OWUOTH	TF-LM	254721126408	12
-George Mbithi	TF-LM	254710686072	12
-Gladys Wangeci	TF-LM	254713965956	12
-Gladys nyaga	TF-LM	254741440422	12
-INGAVI JULIUS SESEDA	TF-LM	254714126693	12
-INNOLYNE AGUTU ANYANGO	TF-LM	254702713892	12
-IRENE NTHAMBI PETER	TF-LM	254725107494	2
-JOAN WANJIRA MAINA	TF-LM	254704119669	12
-Josiah Manua Misiani	TF-LM	254702517627	12
-KEFA MURIMI WAMBETI	TF-LM	254724358530	12
-Kevin Murimi Mugo	TF-LM	254724282200	4
-Kipkemboi Kennedy	TF-LM	254726540043	12
-LUKA KANJA MUTHUI	TF-LM	254711651641	1
-Laura Akumu Barasa	TF-LM	254705915272	12
-Leah Wangui Njeri	TF-LM	254727324882	12
-Lucy Muhanji	TF-LM	254718877526	12
-MOSES KIPKEMBOI MELI	TF-LM	254769955501	8
-MUENI KISINGU	TF-LM	254710965826	12
-Maria Mwende Mutua	TF-LM	254719663344	2
-Mary Ann Kabura Njoroge	TF-LM	254797483297	4
-Mercy Mwikali Muthio	TF-LM	254796452124	12
-PATRICK WAHOME NDIRANGU	TF-LM	254721568749	3
-PURITY WANGENCHI KARIUKI	TF-LM	254742430756	12
-Peter Ondieki Onyoni	TF-LM	254726497733	12
-RACHAL WATA	TF-LM	254700009886	2
-Ruth Amollo Nyagun	TF-LM	254708922871	12
-Sally Kanaiza Barasa	TF-LM	254725308281	12
-Salome Kalekye	TF-LM	254741141418	1
-Susan Wambui Ndung'u	TF-LM	254725216595	12
-Teresa Mwihaki Gichuki	TF-LM	254718732286	12
-Trevor Luga	TF-LM	254791775466	3
-Wairimu Loise	TF-LM	254704739176	12
-Phylis Khayenga Barasa	TF-LM	254710205227	12
-Hilly Bashri	TF-LM	254723694704	1
-
+END_YR = BF - RESERVE  # 250000 - to share
+SEED_TXT = """Member Project M-PESA Months
+ALEX MUKUNZA ODERA\tGCB-TDs\t254717436426\t12
+ANN NJERI KAREIYA\tTF-WSL\t254797359232\t12
+ANNFRIDAH MAKENA\tGCB-TDs\t254721161520\t12
+Afline Anyango Onyango\tSC Johnson\t254740534539\t12
+Agnes Wangu Mwangi\tSC Johnson\t254721967543\t12
+Alex Shangala\tPwani Oil Products\t254717456707\t12
+Alice Maina\tJava House\t254725204906\t6
+Anastacia Mwende Mutua\tTF-MT\t254790681159\t11
+Angela Nyaguthii Gathege\tPwani Oil Products\t254726430593\t12
+Ann Njoroge\tTF-MT\t254796139600\t9
+Anna Mbinya Kalia\tHigchem\t254746423384\t5
+Anne Kamonya Mulema\tJava House\t254729218786\t12
+Anthony Manyara Chania\tPwani Oil Products\t254718132223\t12
+BENTA ACHIENG MURUKA\tPwani Oil Products\t254790562926\t12
+BRENDA NELIMA WAFULA\tPwani Oil Products\t254746780659\t12
+Bartholomew Wea musundi\tTF-MT\t254113993815\t1
+Belinda chemtai\tPwani Oil Products\t254797859787\t8
+Benjamin Odiwuor Mboya\tPwani Oil Products\t254707452463\t12
+Beryl Jeptoo\tTF-MT\t254798712143\t5
+Betty Akinyi Namamba\tPwani Oil Products\t254742165276\t12
+Bonface Nzuki\tSC Johnson\t254757137193\t10
+Brenda joy nyongesa\tTF-MT\t254740789401\t12
+Brendah Achieng Gumba\tTF-MT\t254715838820\t12
+Brian Kang'ethe\tTF-MT\t254758585190\t6
+Brian Mwenda Njue\tJava House\t254768123641\t12
+Brian Ombwori Osese\tTF-MT\t254724708419\t12
+Bryton Otieno okoth\tTF-MT\t254719313834\t4
+CATHERINE MUKAMI\tTF-WSL\t254717410575\t11
+CELESTINE ACHIENG\tGCB-TDs\t254745890917\t12
+CELESTINE ATIENO SADAKA\tHQ\t254723233269\t12
+Caren Nanjala Chonge\tPwani Oil Products\t254119400277\t12
+Caroline Kathomi Njebiu\tSC Johnson\t254724304441\t12
+Caroline Maina\tGCB-MT\t254797764532\t5
+Caroline Muthoni Mugo\tJava House\t254710680618\t12
+Catherine Awino Agutu\tTF-MT\t254743808709\t12
+Celestine Auma Ouko\tSC Johnson\t254725543224\t12
+Celine Nasimiyu Wamalwa\tPwani Oil Products\t254724039799\t12
+Charity Moraa Juma\tJava House\t254742731656\t5
+Charles Adika\tPwani Oil Products\t254700771167\t12
+Charles kimutai Kirui\tPwani Oil Products\t254721435024\t12
+Christine Wangu namange\tTF-MT\t254713443611\t10
+Clarice achieng omayw\tKanji\t254705482840\t12
+Clifton Kelvin Makokha\tJava House\t254706791713\t10
+Collen Elizabeth Ojiambo\tJava House\t254713513505\t12
+Collins Ofula Mabwa\tHigchem\t254728881997\t7
+Cynthia Awuor\tPwani Oil Products\t254712228075\t12
+Cyril Mari\tSC Johnson\t254712030740\t12
+DENIS MUCHANGI WANJA\tGCB-TDs\t254794033145\t12
+DIANA MUSE\tTF-WSL\t254734506803\t12
+Damaris Wea\tTF-MT\t254726419723\t12
+Daniel Mwangi maina\tTF-MT\t254700081138\t12
+Daniel Ombui Mayaka\tJava House\t254722620252\t12
+Daniel musyoka\tTF-MT\t254757149134\t12
+Dennis Mbindyo Mwamuli\tGCB-MT\t254710117057\t12
+Diana Nanjala wafula\tTF-MT\t254703403543\t12
+Divyan Dorcas\tPwani Oil Products\t254715806000\t12
+Dorcas Mukenyi\tGCB-MT\t254722591283\t4
+Dorine Anyango Odongo\tTF-MT\t254740949505\t1
+Douglas lidoli lidundu\tTF-MT\t254701962595\t12
+EDDY NYANGORI\tHQ\t254757695125\t4
+ESTHER AWUOR AGUTU\tGCB-TDs\t254793749582\t12
+Ebby Kageha lomosi\tTF-MT\t254723470204\t12
+Edith Kabera\tPwani Oil Products\t254791443251\t12
+Edwin Ondieki Kiyaka\tJava House\t254726415994\t12
+Elizabeth Kaluki mbithe\tTF-MT\t254715187418\t12
+Elizabeth Silvia Botuba\tTF-MT\t254794439025\t12
+Elizabeth matinde\tTF-MT\t254798356416\t12
+Elphas Okocha Ondu\tGCB-MT\t254729428020\t1
+Elvis Shikuku\tTF-MT\t254758937004\t12
+Emiliana mwanaidi\tGCB-MT\t254712245490\t12
+Emily Mueni Mutua\tSC Johnson\t254797047267\t11
+Emily Nanjala Wafula\tHigchem\t254725770757\t12
+Emily Waithera Njenga\tJava House\t254748812454\t12
+Emma Watindi\tTF-MT\t254725517272\t11
+Emmanuel Mike Ochieng\tJava House\t254791993488\t12
+Esther Wangari Karanja\tJava House\t254727864691\t12
+Esther Wanjiku\tTF-MT\t254704900575\t12
+Esther syokau mosyoki\tTF-MT\t254706416040\t11
+Eugene Daudi Aura\tJava House\t254708053597\t12
+Eugene Ochieng\tTF-MT\t254714314502\t12
+Eunice Makona\tPwani Oil Products\t254714910135\t12
+Eunice Wambui\tTF-MT\t254790534395\t12
+Evaperpetual Wambui Maina\tJava House\t254708124904\t12
+Evelyne Mpinda Kinyua\tGCB-MT\t254725131173\t12
+Everlyne mukoya Stephen\tPwani Oil Products\t254712585068\t12
+Faith Atieno\tTF-MT\t254746213963\t12
+Faith Njeri Kibungi\tHigchem\t254727809152\t7
+Farida Olesi\tSC Johnson\t254707693393\t12
+Fedinand Kafwa\tSC Johnson\t254705422865\t12
+Felister Gatwiri Muriithi\tJava House\t254706755736\t12
+Francis Gacheru\tGCB-TDs\t254794496291\t9
+Francis Omari\tJava House\t254745603621\t7
+Fridah Gastaiti\tTF-MT\t254799086022\t12
+Geoffrey Matata Mbeva\tGCB-MT\t254705868600\t4
+Getrude kisala\tTF-MT\t254791803310\t12
+Gladys Kinuthia\tJava House\t254721270638\t12
+Gorrety Adhiambo Otieno\tPwani Oil Products\t254715557248\t12
+Grace muthoni chege\tGCB-MT\t254794139535\t4
+Hannah Warukira Mwangi\tSC Johnson\t254722781801\t12
+Hannah wanjiku\tSC Johnson\t254705420995\t12
+Hellen Achieng Onyango\tPwani Oil Products\t254724570228\t12
+Hilda Esende Lugangi\tSC Johnson\t254728237135\t12
+Hillary nzive kasiva\tGCB-MT\t254758090618\t12
+Hydrick Kipkorir\tJava House\t254740614931\t2
+Hyphine chepkoech Mutai\tPwani Oil Products\t254792797417\t7
+Irene Ogutu\tTF-MT\t254713267315\t12
+Irene Waeni Mwangangi\tHigchem\t254708826384\t7
+Isaac Ombati Rioba\tHigchem\t254791000506\t6
+JANEDRIX AKINYI SADAKA\tHQ\t254720230302\t12
+JANET WAIRIMU\tTF-WSL\t254112489139\t11
+JECINTA KARANJA\tTF-WSL\t254710234668\t12
+JOACHIM BACHWA BACHWA\tGCB-TDs\t254793704994\t12
+Jacinta Apondi\tTF-MT\t254791885018\t12
+Jack Omondi Juma\tPwani Oil Products\t254728948392\t12
+Jackline Kavere Ayiga\tTF-MT\t254723176180\t12
+Jackline Njeri chomba\tTF-MT\t254791074638\t12
+Jackline Wanza Muthoka\tJava House\t254743109054\t10
+Jane Wairimu\tTF-MT\t254721337497\t12
+Jane wanjiru\tTF-MT\t254799336869\t12
+Janevick moraa\tTF-MT\t254797393751\t10
+Jedida Njoki Kinyanjui\tJava House\t254717970032\t11
+Jeff Otieno Maina\tJava House\t254759005672\t11
+Jeniffer Wanjira Ndung'u\tJava House\t254713961462\t9
+Joan Anyango Otewa\tHigchem\t254743855214\t7
+Joan Atieno Odhiambo\tGCB-MT\t254715840200\t12
+Joan Ensha Wairimu\tJava House\t254716399736\t3
+Joan wambui\tGCB-MT\t254729559419\t11
+John Adiel\tPwani Oil Products\t254702226878\t12
+John Mwangi\tTF-MT\t254712002326\t12
+Joseph Chege\tJava House\t254790587934\t1
+Joseph Mumanyi\tTF-MT\t254790467359\t9
+Joshua mwangi iguna\tSC Johnson\t254792529926\t12
+Judith Oweya Lukale\tSC Johnson\t254724246871\t12
+Kendy Njeri\tJava House\t254768857393\t1
+LAZARUS OKECHI\tHQ\t254717873746\t4
+LINDA NALIAKA JUMA\tTF-WSL\t254745048989\t11
+LUCY NYAMBURA\tTF-WSL\t254794465519\t12
+Laura Imali\tPwani Oil Products\t254704803138\t12
+Lena Cherono\tSC Johnson\t254704089792\t2
+Lena Samuel\tSC Johnson\t254729238816\t9
+Lilian Adhiambo Randa\tJava House\t254712496208\t12
+Lilian muchuma\tPwani Oil Products\t254726022396\t12
+Linet oduor\tPwani Oil Products\t254798252374\t12
+Loureen Anyango Agutu\tTF-MT\t254708201260\t12
+Lucy Mwende Mbatha\tPwani Oil Products\t254705890519\t3
+Lydiah Nyaanga Osengo\tPwani Oil Products\t254728411784\t12
+MARY ATIENO\tTF-WSL\t254797673851\t12
+Manase Karanja Thuo\tTF-MT\t254715114790\t1
+Mariam Juma\tJava House\t254720821197\t12
+Marion Waheto\tHigchem\t254705009433\t4
+Mark Alema Mbeche\tTF-MT\t254114280620\t12
+Marlon Ang'undu Kikuyu\tPwani Oil Products\t254707780807\t12
+Mary Mbinya\tGCB-MT\t254794633071\t6
+Mary Wangari\tTF-MT\t254796805933\t12
+Mary ngotah\tGCB-MT\t254719203286\t12
+Maryanne Wanjiru Kariuki\tTF-MT\t254700843518\t12
+Maureen Gathiru Mwaniki\tJava House\t254713249624\t12
+Maureen Njeri\tSC Johnson\t254745163615\t12
+Maureen Owino\tPwani Oil Products\t254727342240\t12
+Maureen Wanjiru Kiarie\tHigchem\t254704713325\t4
+Meggiling Abuga Nyakerario\tPwani Oil Products\t254797370753\t12
+Melvin Mumo\tTF-MT\t254798170129\t12
+Merceline Adhiambo\tPwani Oil Products\t254799156143\t12
+Mercy Achieng Onyango\tTF-MT\t254718707750\t12
+Mercy Chepkemoi\tTF-MT\t254724898036\t12
+Mercy Nabulo Khabala\tHigchem\t254716186668\t7
+Mercy Wambui Njer\tGCB-MT\t254758146283\t12
+Metrine Cherop Chumo\tPwani Oil Products\t254713382896\t12
+Milcah Otiende\tPwani Oil Products\t254717554074\t7
+Milka Waweru Nyambura\tTF-MT\t254720240532\t12
+Milka Wawuda Mwang'ombe\tSC Johnson\t254702444294\t12
+Millianna Anyango Sadaka\tHigchem\t254712030862\t7
+Mokua Frankline\tSC Johnson\t254703290771\t12
+Mourin wangui karomo\tTF-MT\t254707418242\t12
+Mourine Akoth\tTF-MT\t254790618095\t12
+Naomi Jeruto Tanui\tTF-MT\t254718029803\t12
+Naomi Mwango Abenga\tPwani Oil Products\t254714340091\t12
+Nelson Miruka Kiyondi\tHigchem\t254719850450\t7
+Nelson karani\tGCB-MT\t254710116146\t4
+Nyongesa rendson wea\tTF-MT\t254748428838\t12
+OBATIAH WEA MAKHANU\tGCB-TDs\t254700000000\t3
+Odiembo Yvonne\tPwani Oil Products\t254714985072\t12
+Orwa Diana Atieno\tPwani Oil Products\t254797741486\t12
+Oscar kipkoech Ruto\tSC Johnson\t254791696314\t12
+Owen Muthee Waithaka\tPwani Oil Products\t254715859835\t12
+Oyoyo Yvonne Bentar\tPwani Oil Products\t254718776124\t12
+PASCALINE NJOKI\tTF-WSL\t254742855407\t12
+PATRIC TITO\tHQ\t254725296313\t12
+PAUL KHAEMBA WAFULA\tGCB-TDs\t254714773661\t11
+PAULINE MURATHI\tTF-WSL\t254724413849\t12
+PERIS WAITHERA GIKURU\tGCB-TDs\t254792631714\t10
+PRUDENCE ACHIENG WANYANGU\tTF-WSL\t254758956417\t12
+Pamela Awuor Nyadodo\tTF-MT\t254726975742\t12
+Patrick Kabiu Waweru\tSC Johnson\t254708103028\t5
+Patrick Sifuna Wanjala\tPwani Oil Products\t254724057189\t12
+Pauline Wambui Masila\tJava House\t254702532325\t12
+Peninah awuor olang'o\tTF-MT\t254741193865\t12
+Peter Olonde\tPwani Oil Products\t254705815217\t12
+Peter omoro\tTF-MT\t254794030049\t12
+Phesial Jaramogi Ooyi\tSC Johnson\t254114557464\t12
+Philip Etale\tTF-MT\t254707850501\t12
+Phoebe Anyango\tPwani Oil Products\t254791708374\t12
+Postine Atieno\tPwani Oil Products\t254768446521\t12
+Priscah Anjemo Injili\tPwani Oil Products\t254758941181\t12
+Protus Ojuma\tTF-MT\t254748787525\t10
+Purity Opiyo Anyango\tTF-MT\t254723513311\t1
+ROSE LUMONYA SAIDI\tPwani Oil Products\t254795542696\t12
+Rachael Gathoni wangigi\tTF-MT\t254724590562\t2
+Rebbecca Kaunda\tSC Johnson\t254713888499\t12
+Richard Okach Osero\tGCB-TDs\t254728493706\t3
+Risper Moraa Momanyi\tTF-MT\t254720807703\t5
+Robert Kariuki Macharia\tHigchem\t254722167594\t7
+Robert Muthui Matheka\tGCB-MT\t254717232519\t12
+SAID ROSELINE HERI\tTF-WSL\t254706438845\t12
+SHARROW IMAMI\tGCB-TDs\t254799335156\t12
+SHEILA ADISA VOLEMI\tPwani Oil Products\t254724136382\t12
+STEPHANIE WANJIRU\tGCB-TDs\t254119438530\t4
+Samuel Kikweo Nthenya\tPwani Oil Products\t254728385415\t3
+Samuel Njeru Njiru\tJava House\t254728385416\t12
+Samuel onyango\tTF-MT\t254741869711\t5
+Samwel Erick Odhiambo\tJava House\t254790842700\t12
+Scholastica kilonzi\tTF-MT\t254728621888\t12
+Shania Joy\tTF-MT\t254768760087\t8
+Sharon Cherono\tPwani Oil Products\t254703718705\t12
+Sherine Atieno Otieno\tAntonia\t254798234037\t6
+Sophia Nyamoita Mokaya\tPwani Oil Products\t254796832800\t12
+Specioza Matitsa\tJava House\t254114765559\t1
+Stephen Mwalimu\tGCB-MT\t254792005251\t11
+Stephen Mwose\tGCB-MT\t254758625054\t3
+Stephen Wesonga Ouma\tTF-MT\t254701267867\t12
+Stepheny Keziah Wambui Mwangi\tAntonia\t254740346160\t6
+Sylvia Agosa\tJava House\t254792974754\t7
+TABITHA WANJIKU\tTF-WSL\t254746447092\t12
+Telvin gachanja\tTF-MT\t254725520403\t6
+Teresia Muthoni Kariuki\tTF-MT\t254705674215\t12
+Teresia mueni kiama\tKanji\t254721905818\t12
+Thomas Felix Mwatu\tHigchem\t254714908510\t7
+VIVIAN ATIENO OWUONDA\tGCB-TDs\t254728707298\t2
+Valary Chepkoech Bii\tTF-MT\t254713053656\t12
+Vallary Akinyi\tTF-MT\t254798627223\t5
+Veronica Mukolwe\tSC Johnson\t254713878628\t12
+Victoria wangechi Mugwe\tSC Johnson\t254769643771\t12
+Vincent Otieno Okello\tTF-MT\t254759323488\t12
+Vonter Moses Amuto\tTF-MT\t254798314041\t12
+Wamuyu Irene Wairimu\tJava House\t254719606834\t12
+Wanga Atieno Beryl\tHigchem\t254717424610\t7
+Whitney Arot Aturae\tTF-MT\t254717623723\t5
+Wicklife Okemwa Nyangaresi\tHigchem\t254710317285\t3
+Willis Ogumbo othiambo\tTF-MT\t254795982429\t12
+Winfred mwende john\tSC Johnson\t254724946908\t10
+Zachary Joel Moriasi\tSC Johnson\t254797224792\t8
+Doric atieno\tKanji\t254757794116\t12
+Peter Omondi\tGCB-MT\t254702032905\t12
+Purity Wambui\tTF-MT\t254705671664\t12
+Purity Ndunda\tGCB-MT\t254796493669\t12
+Margaret Wanjuru\tPwani Oil Products\t254745256449\t3
+Purity Mukami Murithi\tJava House\t254790416536\t2
+Austine Onyango\tTF-LM\t254718945097\t2
+CHRIS IBRAHIM\tTF-LM\t254768159717\t10
+COLLINS OMONDI OTIENO\tTF-LM\t254743350205\t3
+Dennis kithuka mukiti\tTF-LM\t254719799029\t8
+EMMAH ADHIAMBO WASWA\tTF-LM\t254726665000\t12
+EVANS MWAITA NGOMA\tTF-LM\t254721125042\t12
+Edna Atieno Misenya\tTF-LM\t254713093164\t2
+GEORGE ODHIAMBO OWUOTH\tTF-LM\t254721126408\t12
+George Mbithi\tTF-LM\t254710686072\t12
+Gladys Wangeci\tTF-LM\t254713965956\t12
+Gladys nyaga\tTF-LM\t254741440422\t12
+INGAVI JULIUS SESEDA\tTF-LM\t254714126693\t12
+INNOLYNE AGUTU ANYANGO\tTF-LM\t254702713892\t12
+IRENE NTHAMBI PETER\tTF-LM\t254725107494\t2
+JOAN WANJIRA MAINA\tTF-LM\t254704119669\t12
+Josiah Manua Misiani\tTF-LM\t254702517627\t12
+KEFA MURIMI WAMBETI\tTF-LM\t254724358530\t12
+Kevin Murimi Mugo\tTF-LM\t254724282200\t4
+Kipkemboi Kennedy\tTF-LM\t254726540043\t12
+LUKA KANJA MUTHUI\tTF-LM\t254711651641\t1
+Laura Akumu Barasa\tTF-LM\t254705915272\t12
+Leah Wangui Njeri\tTF-LM\t254727324882\t12
+Lucy Muhanji\tTF-LM\t254718877526\t12
+MOSES KIPKEMBOI MELI\tTF-LM\t254769955501\t8
+MUENI KISINGU\tTF-LM\t254710965826\t12
+Maria Mwende Mutua\tTF-LM\t254719663344\t2
+Mary Ann Kabura Njoroge\tTF-LM\t254797483297\t4
+Mercy Mwikali Muthio\tTF-LM\t254796452124\t12
+PATRICK WAHOME NDIRANGU\tTF-LM\t254721568749\t3
+PURITY WANGENCHI KARIUKI\tTF-LM\t254742430756\t12
+Peter Ondieki Onyoni\tTF-LM\t254726497733\t12
+RACHAL WATA\tTF-LM\t254700009886\t2
+Ruth Amollo Nyagun\tTF-LM\t254708922871\t12
+Sally Kanaiza Barasa\tTF-LM\t254725308281\t12
+Salome Kalekye\tTF-LM\t254741141418\t1
+Susan Wambui Ndung'u\tTF-LM\t254725216595\t12
+Teresa Mwihaki Gichuki\tTF-LM\t254718732286\t12
+Trevor Luga\tTF-LM\t254791775466\t3
+Wairimu Loise\tTF-LM\t254704739176\t12
+Phylis Khayenga Barasa\tTF-LM\t254710205227\t12
+Hilly Bashri\tTF-LM\t254723694704\t1"""
 '''# Convert TF-MT list to SEED_TXT format
 # Paste your list into tfmt.txt first
 lines = []
