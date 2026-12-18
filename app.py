@@ -1550,3 +1550,43 @@ def register_page():
         "</div>"
     )
     return shell("Register", body)
+@app.route("/create-member", methods=["GET", "POST"])
+def create_member():
+    if request.method == "POST":
+        name = request.form.get("name") or ""
+        email = request.form.get("email") or ""
+        phone = request.form.get("phone") or ""
+        project = request.form.get("project") or "FIG"
+        staff = request.form.get("staff_no") or ""
+        if not name:
+            body = "<div class='card'><p>Please enter Full Names</p><a class='btn2' href='/create-member'>Back</a></div>"
+            return shell("Create Member", body)
+        try:
+            c = get_db()
+            c.execute(
+                "INSERT INTO members (full_names, email, phone, project, staff_no) VALUES (?,?,?,?,?)",
+                (name, email, phone, project, staff),
+            )
+            c.commit()
+            c.close()
+        except Exception as e:
+            body = "<div class='card'><p>Failed: " + str(e) + "</p><a class='btn2' href='/create-member'>Back</a></div>"
+            return shell("Create Member", body)
+        body = "<div class='card'><h2>Created!</h2><p>" + name + " added to " + project + "</p><a class='btn2' href='/members'>View Members</a> <a class='btn2' href='/create-member'>Create Another</a></div>"
+        return shell("Create Member", body)
+    body = (
+        "<div class='card'>"
+        "<h1>+ Create Member</h1>"
+        "<p style='color:#6B7280'>Add a new member to F.I.G BRANDS</p>"
+        "<form method='POST'>"
+        "<label>Full Names *</label><input class='input' name='name' placeholder='e.g. Mary Wanjiku'>"
+        "<div style='margin-top:12px'><label>Staff No / Code</label><input class='input' name='staff_no' placeholder='e.g. FIG001'></div>"
+        "<div style='margin-top:12px'><label>Email</label><input class='input' name='email' placeholder='you@email.com'></div>"
+        "<div style='margin-top:12px'><label>Phone</label><input class='input' name='phone' placeholder='+254...'></div>"
+        "<div style='margin-top:12px'><label>Project</label><input class='input' name='project' value='FIG'></div>"
+        "<div style='margin-top:16px'><button class='btn'>Create Member</button></div>"
+        "</form>"
+        "<p style='margin-top:14px'><a href='/members'>Back to Members</a></p>"
+        "</div>"
+    )
+    return shell("Create Member", body)
