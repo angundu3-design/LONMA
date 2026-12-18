@@ -974,19 +974,49 @@ a{color:#2563eb;text-decoration:none;font-weight:bold}
 """
 
 @app.route("/login", methods=["GET", "POST"])
-def login_page():
-    msg = ""
+def login():
+    err = ""
     if request.method == "POST":
-        staff = (request.form.get("staff_no") or "").strip()
-        c = get_db()
-        u = None
-        try:
-            u = c.execute("SELECT * FROM users WHERE staff_no=?", (staff,)).fetchone()
-        except Exception:
-            u = None
-        if not u:
-            try:
-                u = c.execute("SELECT * FROM members WHERE staff_no=?", (staff,)).fetchone()
+        name = request.form.get("name", "").strip()
+        pwd = request.form.get("password", "").strip()
+        con = db()
+        row = con.execute(
+            "SELECT * FROM members WHERE name=? AND phone=?",
+            (name, pwd),
+        ).fetchone()
+        con.close()
+        if row:
+            session["staff_number"] = row["staff_number"]
+            session["user_id"] = row["id"]
+            session["name"] = row["name"]
+            return redirect("/community")
+        err = "Name and Phone Number do not match"
+    return (
+        "<style>body{background:linear-gradient(160deg,#0F2040,#1E3A8A);margin:0;font-family:sans-serif}"
+        ".wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}"
+        ".card{background:#fff;width:100%;max-width:380px;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}"
+        ".logo{width:64px;height:64px;background:#C9A227;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px}"
+        ".brand{letter-spacing:3px;color:#C9A227;font-weight:800;font-size:12px}"
+        "h1{margin:8px 0 6px;font-size:28px}"
+        ".sub{color:#6B7280;margin:0 0 22px}"
+        ".input{width:100%;padding:15px 18px;border:2px solid #111;border-radius:999px;font-size:16px;box-sizing:border-box;margin-top:12px}"
+        ".btn{width:100%;padding:15px;border:0;border-radius:999px;background:#2563EB;color:#fff;font-size:17px;font-weight:700;margin-top:16px}"
+        ".links{margin-top:18px;font-size:14px}"
+        ".links a{color:#2563EB;text-decoration:none;font-weight:600}</style>"
+        "<div class='wrap'><div class='card'>"
+        "<div class='logo'>💎</div>"
+        "<div class='brand'>FIG BRANDS</div>"
+        "<h1>Welfare</h1>"
+        "<p class='sub'>Login with your Full Names</p>"
+        "<p style='color:red'>" + err + "</p>"
+        "<form method='POST'>"
+        "<input class='input' name='name' placeholder='Full Names'>"
+        "<input class='input' type='password' name='password' placeholder='Password = Phone Number'>"
+        "<button class='btn'>Confirm & Login</button>"
+        "</form>"
+        "<div class='links'><a href='/register'>No account? Register</a></div>"
+        "</div></div>"
+    )
             except Exception:
                 u = None
         if u:
