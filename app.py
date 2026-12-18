@@ -17,25 +17,25 @@ def load_seed():
             c.execute("DELETE FROM users")
         count = 0
         last_err = ""
-    for line in lines[1:]:
-               parts = line.strip().split()
-        if len(parts) < 4:
-            continue
-        try:
-            months = int(parts[-1])
-            phone = parts[-2]
-            name = " ".join(parts[0:2])
-            project = " ".join(parts[2:-2]) or "LONMA"
-            project = parts[1].strip()
-            staff_no = phone[-4:] if phone else "0000"
-            jm = 13 - months
-            mj = f"2026-{jm:02d}"
-            c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined) VALUES (?,?,?,?,?)", (staff_no, name, project, "", mj))
-            count += 1
-        except Exception as e:
-            last_err = str(e)
-            print(f"INSERT FAIL: {e} | line: {line}")
-            continue
+            for line in lines[1:]:
+                   parts = line.strip().split()
+            if len(parts) < 4:
+                continue
+            try:
+                months = int(parts[-1])
+                phone = parts[-2]
+                name = " ".join(parts[0:2])
+                project = " ".join(parts[2:-2]) or "LONMA"
+                project = parts[1].strip()
+                staff_no = phone[-4:] if phone else "0000"
+                jm = 13 - months
+                mj = f"2026-{jm:02d}"
+                c.execute("INSERT INTO users (staff_no, full_names, project, email, month_joined) VALUES (?,?,?,?,?)", (staff_no, name, project, "", mj))
+                count += 1
+            except Exception as e:
+                last_err = str(e)
+                print(f"INSERT FAIL: {e} | line: {line}")
+                continue
         print(f"INSERTED {count}, last_err={last_err}")
         return count
     finally:
