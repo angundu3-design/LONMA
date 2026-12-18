@@ -1010,7 +1010,7 @@ def login_page():
         "<div class='wrap'><div class='card'>"
         "<div class='logo'>💎</div>"
         "<div class='brand'>FIG BRANDS</div>"
-        "<h1>LONMA</h1>"
+        "<h1>Welfare</h1>"
         "<p class='sub'>Enter your Staff Number to continue</p>"
         + msg +
         "<form method='POST'>"
