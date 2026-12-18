@@ -1229,7 +1229,17 @@ def friends():
     cards="".join([f"<div style='background:#fff;border-radius:18px;padding:14px;border:1px solid #e0e7ff;box-shadow:0 4px 14px rgba(37,99,235,.12);margin:10px 0;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)'><a href='/profile/{u['staff_no']}?staff_no={me}' style='text-decoration:none'><div style='width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px'>{av(u['full_names'])}</div></a><div style='flex:1'><a href='/profile/{u['staff_no']}?staff_no={me}' style='text-decoration:none;color:#111;font-weight:700'>{u['full_names']}</a><div style='color:#666;font-size:13px'>{u['staff_no']} • View Profile</div></div>" + ("<span style='color:green;font-weight:700'>Added ✓</span>" if u['staff_no'] in mine else f"<form method='post' style='margin:0'><input type='hidden' name='staff_no' value='{me}'><input type='hidden' name='friend' value='{u['staff_no']}'><button style='background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:700'>Add Friend</button></form>") + "</div>" for u in users])
     return "<div style='max-width:600px;margin:auto;padding:14px;font-family:sans-serif;background:linear-gradient(180deg,#dbeafe,#e0e7ff,#f8fafc);min-height:100vh'><h2 style='margin:4px 0'>Friends - All Members</h2><p style='color:green;font-weight:700'>"+msg+"</p><p style='color:#666;font-size:13px'>Logged in as: "+me+"</p>"+cards+"<a href='/shareout' style='display:block;text-align:center;margin:16px;color:#2563eb(135deg,#2563eb,#7c3aed,#ec4899)'>← Back</a></div>"
 @app.route("/profile/<staff_no>")
-def profile2(staff_no): c=get_db(); u=c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); return "Member not found <a href='/members'>Back</a>" if not u else f"<div style='max-width:600px;margin:auto;padding:14px'><h2>{u['full_names']} - {u['staff_no']}</h2><p>{u['email'] if 'email' in u.keys() else ''}</p><p>{u['phone'] if 'phone' in u.keys() else ''}</p><p>{u['department'] if 'department' in u.keys() else ''}</p><p><a href='/members'>Back</a></p></div>"
+def profile2(staff_no):
+    c = get_db()
+    u = c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone()
+    if not u:
+        try:
+            u = c.execute("SELECT * FROM members WHERE staff_no=? OR full_names=?", (staff_no, staff_no)).fetchone()
+        except Exception:
+            u = None
+    if not u:
+        return "Member not found <a href='/members'>Back</a>"
+    return shell("Profile", "<div class='card'><h1>" + str(u.get("full_names") or u.get("name") or staff_no) + "</h1><p>" + str(u.get("email") or "") + "</p><p>" + str(u.get("phone") or "") + "</p></div>")
 @app.route("/members-old", methods=["GET", "POST"])
 def members():
     return "old"
