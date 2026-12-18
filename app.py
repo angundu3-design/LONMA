@@ -1502,3 +1502,34 @@ def _members_search(*a, **k):
     search = "<input id='msrch' oninput=\"document.querySelectorAll('div').forEach(c=>{if(c.innerText && c.innerText.includes('Staff No')){c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none'}})\" placeholder='Search by name, staff or project' style='width:100%;padding:16px 20px;border-radius:16px;border:1px solid #e5e5e5;font-size:16px;background:white;margin-bottom:12px;box-sizing:border-box'>"
     return html.replace('Filter by Project', search + 'Filter by Project', 1)
 app.view_functions['members'] = _members_search
+@app.route("/register", methods=["GET", "POST"])
+def register_page():
+    if request.method == "POST":
+        name = request.form.get("name") or ""
+        email = request.form.get("email") or ""
+        phone = request.form.get("phone") or ""
+        project = request.form.get("project") or "FIG"
+        if not name or not email:
+            return "Please fill Name and Email <br><a href='/register'>Back</a>"
+        try:
+            c = get_db()
+            c.execute(
+                "INSERT INTO members (full_names, email, phone, project) VALUES (?,?,?,?)",
+                (name, email, phone, project),
+            )
+            c.commit()
+            c.close()
+        except Exception as e:
+            return "Register failed: " + str(e) + "<br><a href='/register'>Back</a>"
+        return "Registered! <br><a href='/login'>Go to Login</a>"
+    return (
+        "<h1>Register</h1>"
+        "<form method='POST'>"
+        "<p>Full Names</p><input name='name'>"
+        "<p>Email</p><input name='email'>"
+        "<p>Phone</p><input name='phone'>"
+        "<p>Project</p><input name='project' value='FIG'>"
+        "<p><button>Register</button></p>"
+        "</form>"
+        "<p><a href='/login'>Already registered? Login</a></p>"
+    )
