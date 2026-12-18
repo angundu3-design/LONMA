@@ -1423,7 +1423,7 @@ def members_page():
         cards += "<div>" + str(d.get("staff_no") or d.get("code") or "") + " - " + pr + "</div>"
         cards += "<div style='margin-top:8px'><span style='background:#e6f5ee;color:#1a7a5a;padding:5px 12px;border-radius:20px;font-size:13px'>Active Member</span> <span style='background:#eef0ff;color:#4a4a9a;padding:5px 12px;border-radius:20px;font-size:13px'>" + pr + "</span></div></div></div>"
         cards += "<div style='display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee;margin-top:14px'>"
-        cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>" + str(d["staff_no"]) + "</b></div>"
+        cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>STAFF NO</div><b>" + str(d.get("staff_no") or d.get("code") or "") + "</b></div>"
         cards += "<div style='padding:12px 0'><div style='color:#888;font-size:12px'>PROJECT</div><b>" + pr + "</b></div>"
         cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>FULL NAMES</div><b>" + nm + "</b></div>"
         cards += "<div style='padding:12px 0;border-top:1px solid #eee'><div style='color:#888;font-size:12px'>SHAREOUT</div><b>KES " + format(d["share"], ",.2f") + "</b></div>"
