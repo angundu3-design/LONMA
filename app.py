@@ -19,13 +19,14 @@ def load_seed(force=False):
         count = 0
         last_err = ""
         for line in lines[1:]:
-            parts = line.strip().split()
-            if len(parts) < 4:
-                continue
-            try:
-                months = int(parts[-1])
-                phone = parts[-2]
-                name = " ".join(parts[0:2])
+           parts = line.strip().split("\t")
+if len(parts) < 4:
+    continue
+try:
+    months = int(parts[-1])
+    phone = parts[-2].strip()
+    name = parts[0].strip()
+    project = parts[1].strip()
                 project = " ".join(parts[2:-2]) or "LONMA"
                 jm = 13 - months
                 mj = f"2026-{jm:02d}"
