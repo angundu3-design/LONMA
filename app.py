@@ -1345,6 +1345,9 @@ cards.forEach(c=>{c.dataset.name=c.innerText.replace(/\s+/g,' ').trim();c.datase
       var m=document.getElementById('fr-modal');
       if(!m){ m=document.createElement('div'); m.id='fr-modal'; m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999'; m.innerHTML=`<div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center"><div style="width:80px;height:80px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto" id="fr-av"></div><h3 id="fr-name" style="margin:12px 0 4px"></h3><p style="color:#666;font-size:13px">Member of </p><button onclick="document.getElementById('fr-modal').remove()" style="padding:10px 20px;border-radius:20px;border:0;background:#1877f2;color:#fff;width:100%">Close</button></div>`; document.body.appendChild(m); }
       document.getElementById('fr-name').innerText=name;
+            document.getElementById('fr-name').innerText=name;
+      document.querySelector('#fr-modal p').innerText=c.innerText;
+      document.getElementById('fr-av').innerText=name.charAt(0);
       document.getElementById('fr-av').innerText=name.charAt(0);
     });
     // 2. Instant Add
