@@ -993,7 +993,7 @@ def login():
         "<style>*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:linear-gradient(160deg,#0F2040,#1E3A8A)}"
         ".wrap{min-height:100dvh;width:100%;display:flex}"
         ".card{background:#fff;width:100%;min-height:100dvh;padding:40px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center}"
-        ".fig{width:210px;height:auto;max-width:80vw;object-fit:contain;margin:0 auto 6px;display:block;mix-blend-mode:multiply}"
+        ".fig{width:190px;height:190px;max-width:70vw;object-fit:contain;margin:0 auto 10px;display:block;border-radius:50%;background:#fff;padding:18px;box-sizing:border-box;box-shadow:0 4px 18px rgba(0,0,0,.12)}"
         ".brand{letter-spacing:3px;color:#C9A227;font-weight:800;font-size:12px}"
         "h1{margin:8px 0 6px;font-size:32px}.sub{color:#6B7280;margin:0 0 22px}"
         ".input{width:100%;padding:16px 18px;border:2px solid #111;border-radius:999px;font-size:16px;margin-top:12px}"
