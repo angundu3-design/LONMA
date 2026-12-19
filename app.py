@@ -979,6 +979,43 @@ def login():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         pwd = request.form.get("password", "").strip()
+        conn = get_db()
+        row = conn.execute("SELECT * FROM users WHERE full_names=? COLLATE NOCASE AND phone=?", (name, pwd)).fetchone()
+        conn.close()
+        if row:
+            u = dict(row)
+            session["user_id"] = u["id"]
+            session["name"] = u["full_names"]
+            return redirect("/member/dashboard?key=" + str(u["api_key"]))
+        err = "Full Names and Phone Number do not match"
+    return (
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<style>*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:linear-gradient(160deg,#0F2040,#1E3A8A)}"
+        ".wrap{min-height:100dvh;width:100%;display:flex}"
+        ".card{background:#fff;width:100%;min-height:100dvh;padding:40px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center}"
+        ".fig{width:110px;height:110px;object-fit:contain;margin:0 auto 10px}"
+        ".brand{letter-spacing:3px;color:#C9A227;font-weight:800;font-size:12px}"
+        "h1{margin:8px 0 6px;font-size:32px}.sub{color:#6B7280;margin:0 0 22px}"
+        ".input{width:100%;padding:16px 18px;border:2px solid #111;border-radius:999px;font-size:16px;margin-top:12px}"
+        ".btn{width:100%;padding:16px;border:0;border-radius:999px;background:#2563EB;color:#fff;font-size:17px;font-weight:700;margin-top:16px}"
+        ".links{margin-top:18px}.links a{color:#2563EB;text-decoration:none;font-weight:600}</style>"
+        "<div class='wrap'><div class='card'>"
+        "<img class='fig' src='/fig.png'>"
+        "<div class='brand'>FIG BRANDS</div><h1>Welfare</h1>"
+        "<p class='sub'>Login with your Full Names</p>"
+        "<p style='color:red'>" + err + "</p>"
+        "<form method='POST'>"
+        "<input class='input' name='name' placeholder='Full Names'>"
+        "<input class='input' type='password' name='password' placeholder='Password = Phone Number'>"
+        "<button class='btn'>Confirm & Login</button></form>"
+        "<div class='links'><a href='/register'>No account? Register</a></div>"
+        "</div></div>"
+    )
+def login():
+    err = ""
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        pwd = request.form.get("password", "").strip()
         con = db()
         row = con.execute(
             "SELECT * FROM members WHERE name=? AND phone=?",
@@ -1421,14 +1458,9 @@ def top_logos2(response):
 @app.route('/logo.png')
 def serve_logo():
     return send_file('logo.png', mimetype='image/png') if os.path.exists('logo.png') else ("", 404)
+@app.route("/fig.png")
 def serve_fig():
-    return send_file('fig.png', mimetype='image/png') if os.path.exists('fig.png') else ("", 404)
- # MEMBER LOGIN
-@app.route("/login")
-def member_login_page():
-    html = """<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>Member Login - LONMA</title></head><body style='font-family:sans-serif;background:#f8fafc;padding:20px'><div style='max-width:400px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px'><h3>Member Login</h3><label>Email</label><br><input id='email' style='width:100%;height:38px;margin:6px 0 12px;padding:0 10px'><br><label>Password</label><br><input id='pass' type='password' style='width:100%;height:38px;margin:6px 0;padding:0 10px'><br><button onclick='login()' style='width:100%;height:38px;background:#0f172a;color:#fff;border:none;border-radius:8px;margin-top:12px'>Login</button><p id='msg' style='color:red;font-size:12px;text-align:center'></p><p style='font-size:12px;text-align:center;color:#64748b'>Admin? <a href='/admin'>Login here</a></p></div><script>async function login(){let e=document.getElementById('email').value;let p=document.getElementById('pass').value;let r=await fetch('/api/member/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});let j=await r.json();if(r.ok){location.href='/member/dashboard?key='+j.key;}else{document.getElementById('msg').textContent=j.error;}}</script></body></html>"""
-    return render_template_string(html)
-
+    return send_file("fig.png", mimetype="image/png") if os.path.exists("fig.png") else ("", 404)
 @app.route("/member/dashboard")
 def member_dashboard():
     key = request.args.get("key")
