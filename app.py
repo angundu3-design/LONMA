@@ -1548,7 +1548,7 @@ def shareout_csv():
         total_months_all += months
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["Member", "Staff No", "Project", "M-PESA", "Join Date", "Year", "Months", "Shareout"])
+    w.writerow(["Member", "Staff No", "Project", "M-PESA", "Join Date", "Year", "Shareout"])
     for i, nd in enumerate(data):
         months = months_list[i]
         share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
@@ -1560,7 +1560,7 @@ def shareout_csv():
         ym = re.search(r"(20\d\d)", jd_clean)
         yr = ym.group(1) if ym else ""
         mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or ""
-        w.writerow([name, staff, proj, mpesa, jd_clean, yr, months, share])
+        w.writerow([name, staff, proj, mpesa, jd_clean, yr, share])
     return Response(out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=shareout.csv"})
         
 def _members_search(*a, **k):
