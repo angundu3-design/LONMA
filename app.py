@@ -1428,7 +1428,7 @@ def serve_logo():
     return send_file('logo.png', mimetype='image/png') if os.path.exists('logo.png') else ("", 404)
 @app.route("/fig.png")
 def serve_fig():
-    return send_file("fig.png", mimetype="image/png") if os.path.exists("fig.png") else ("", 404)
+    return send_file('images.jfif', mimetype='image/jpeg') if os.path.exists('images.jfif') else ('', 404)
 @app.route("/member/dashboard")
 def member_dashboard():
     key = request.args.get("key")
