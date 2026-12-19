@@ -1471,7 +1471,7 @@ def members_page():
     from collections import Counter
     counts = Counter([(d["project"] or "").strip() for d in all_data])
     total = len(all_data)
-        if proj != "All":
+    if proj != "All":
         pn = norm_project(proj).lower()
         pr = proj.strip().lower()
         data = [d for d in data if norm_project(d["project"]).lower() == pn or (d["project"] or "").strip().lower() == pr]
