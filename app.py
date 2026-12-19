@@ -1525,7 +1525,7 @@ def shareout_page():
         jd = nd.get("join_date") or nd.get("joined") or ""
         yr = str(jd)[:4] if jd else ""
         mpesa = nd.get("mpesa") or nd.get("mpesa_number") or nd.get("phone") or nd.get("phone_number") or nd.get("telephone") or nd.get("contact") or ""
-        rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(jd) + "</td><td>" + str(yr) + "</td><td>" + str(months) + " months</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
+    rows += "<tr><td>" + str(name) + "</td><td>" + str(staff) + "</td><td>" + str(proj) + "</td><td>" + str(mpesa) + "</td><td>" + str(jd) + "</td><td>" + str(yr) + "</td><td style='text-align:right'>KES " + format(share, ",.2f") + "</td></tr>"
     body = ""
     body += "<h2>Shareout - " + str(len(data)) + " members</h2>"
     body += "<p>BF: KES " + format(BF, ",.2f") + " | Less Retained: KES " + format(RESERVE, ",.2f") + " | Balance to Share: KES " + format(tc2, ",.2f") + "</p>"
