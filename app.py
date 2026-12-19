@@ -1517,7 +1517,7 @@ def shareout_page():
     tc2 = 0
     for i, nd in enumerate(data):
         months = months_list[i]
-        share = round(TO_SHARE * months / total_months_all, 2) if total_months_all else 0
+        share = round(TO_SHARE / len(data), 2) if data else 0
         tc2 += share
         name = nd.get("full_names") or nd.get("name") or ""
         staff = nd.get("staff_no") or nd.get("staff") or ""
