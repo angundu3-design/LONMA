@@ -1471,11 +1471,12 @@ def members_page():
     from collections import Counter
     counts = Counter([(d["project"] or "").strip() for d in all_data])
     total = len(all_data)
-    if proj != "All" and not ql:
+        if proj != "All":
         pn = norm_project(proj).lower()
-        data = [d for d in data if norm_project(d["project"]).lower() == pn]
+        pr = proj.strip().lower()
+        data = [d for d in data if norm_project(d["project"]).lower() == pn or (d["project"] or "").strip().lower() == pr]
     if ql:
-       data = [d for d in data if ql in (d.get("full_names") or "").lower() or ql in (d.get("staff_no") or "").lower() or ql in (d.get("project") or "").lower()]
+        data = [d for d in data if ql in (d.get("full_names") or "").lower() or ql in (d.get("staff_no") or "").lower() or ql in (d.get("project") or "").lower()]
     opts = "<option value='All'" + (" selected" if proj == "All" else "") + ">All Projects (" + str(total) + ")</option>"
     for p in projects:
         sel = " selected" if p == proj else ""
