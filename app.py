@@ -1129,8 +1129,7 @@ def register():
     .auth-wrap .foot a{color:#0f2040;font-weight:700}
     </style>"""
 @app.route("/register", methods=["GET", "POST"])
-def register():
-   FORM = """<div class="auth-wrap"><div class="card"><h1>Register</h1>
+def register(): FORM = """<div class="auth-wrap"><div class="card"><h1>Register</h1>
     <form method="POST">
     <label>Staff No.</label><input class="input" name="staff_no" required>
     <label>Full Names</label><input class="input" name="full_names" required>
