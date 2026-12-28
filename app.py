@@ -1130,7 +1130,6 @@ def register():
     </style>"""
 @app.route("/register", methods=["GET", "POST"])
 def register():
-   
    FORM = """<div class="auth-wrap"><div class="card"><h1>Register</h1>
     <form method="POST">
     <label>Staff No.</label><input class="input" name="staff_no" required>
