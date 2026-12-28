@@ -1129,38 +1129,41 @@ def register():
     .auth-wrap .foot a{color:#0f2040;font-weight:700}
     </style>"""
    
-    FORM = """<div class="auth-wrap">
-    <h2>Create your account</h2><p class="sub">Join F.I.G Brands Member System</p>
-    <a href="/auth/google"><button type="button" class="btn-google"><img src="https://www.google.com/favicon.ico" width="18"> Continue with Google</button></a>
-    <div class="divider">or with email</div>
-    <form method="post">
-    <label>Full Name</label><input name="full_name" placeholder="e.g. Mary Atieno" required>
-    <label>Email</label><input name="email" type="email" placeholder="you@example.com" required>
-    <label>Password</label><input name="password" type="password" placeholder="Min. 6 characters" required>
-    <button class="btn-primary">Create Account</button>
-    </form>
-    <p class="foot">Already have an account? <a href="/login">Log in</a></p></div>"""
+        FORM = """<div class="auth-wrap"><div class="card"><h1>Register</h1>
+    <form method="POST">
+    <label>Staff No.</label><input class="input" name="staff_no" required>
+    <label>Full Names</label><input class="input" name="full_names" required>
+    <label>Phone Number</label><input class="input" name="phone" required>
+    <label>Password</label><input class="input" name="password" type="password" required>
+    <button class="btn" style="margin-top:16px">Register</button></form>
+    <p class="foot">Already have an account? <a href="/login">Log in</a></p></div></div>"""
     if request.method == "POST":
         d = request.form or request.get_json(silent=True) or {}
-        full_name = (d.get("full_name") or "").strip()
-        email = (d.get("email") or "").strip().lower()
+        staff_no = (d.get("staff_no") or "").strip()
+        full_names = (d.get("full_names") or "").strip()
+        phone = (d.get("phone") or "").strip()
         pw = d.get("password") or ""
-        if not full_name or not email or not pw:
+        if not staff_no or not full_names or not phone or not pw:
             return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Fill all fields.</p></div>' + FORM)
-        try:
-            c = get_db()
-            c.execute("INSERT INTO users (full_name, email, password, role) VALUES (?,?,?,?)", (full_name, email, generate_password_hash(pw), "Member"))
-            c.commit(); c.close()
-        except Exception as e:
-            return shell("Register", STYLE + f'<div class="auth-wrap"><p style="color:red">Email already exists.</p></div>' + FORM)
+        c = get_db()
+        if c.execute("SELECT id FROM users WHERE staff_no=?", (staff_no,)).fetchone():
+            c.close()
+            return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Staff No. already registered.</p></div>' + FORM)
+        c.execute("INSERT INTO users (staff_no, full_names, email, password, role, phone) VALUES (?,?,?,?,?,?)", (staff_no, full_names, staff_no + "@lonma.local", generate_password_hash(pw), "Member", phone))
+        c.commit(); c.close()
         return redirect('/login')
-        d=request.form or request.get_json(silent=True) or {}
-        email=(d.get("email") or "").strip().lower(); pw=d.get("password") or ""
-        c=get_db(); u=c.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone(); c.close()
+    return shell("Register", STYLE + FORM)
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        d = request.form or request.get_json(silent=True) or {}
+        staff_no = (d.get("staff_no") or "").strip(); pw = d.get("password") or ""
+        c = get_db(); u = c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); c.close()
         if u and check_password_hash(u["password"], pw):
-            return jsonify({"ok": True, "name": u["full_names"], "email": u["email"], "role": u["role"] or "Member"})
-        return jsonify({"ok": False, "error": "Invalid login"}), 401
-    body='''<div class="eyebrow">Welcome Back</div><h1>Login</h1><div class="card"><label>Email</label><input class="input" id="email" value="marlonkikuyu@gmail.com"><div style="margin-top:12px"><label>Password</label><input class="input" id="pw" type="password" value="admin123"></div><button class="btn" onclick="doLogin()" style="margin-top:16px">Login</button><p id="st"></p><p style="color:#6B7280;font-size:13px">Admin: marlonkikuyu@gmail.com / admin123</p></div><script>async function doLogin(){let r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('pw').value})});let j=await r.json();if(j.ok){localStorage.setItem('fig_user',j.email);localStorage.setItem('fig_name',j.name);localStorage.setItem('fig_email',j.email);localStorage.setItem('fig_role',j.role);location.href='/'}else{document.getElementById('st').textContent=j.error}}</script>'''
+            return jsonify({"ok": True, "name": u["full_names"], "staff_no": u["staff_no"], "role": u["role"] or "Member"})
+        return jsonify({"ok": False, "error": "Invalid Staff No. or password"}), 401
+    body = '''<div class="eyebrow">Welcome Back</div><h1>Login</h1><div class="card"><label>Staff No.</label><input class="input" id="staff_no"><div style="margin-top:12px"><label>Password</label><input class="input" id="pw" type="password"></div><button class="btn" onclick="doLogin()" style="margin-top:16px">Login</button><p id="st"></p><p class="foot">No account? <a href="/register">Register</a></p></div><script>async function doLogin(){let r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({staff_no:document.getElementById('staff_no').value,password:document.getElementById('pw').value})});let j=await r.json();if(j.ok){localStorage.setItem('fig_name',j.name);localStorage.setItem('fig_user',j.staff_no);location.href='/'}else{document.getElementById('st').textContent=j.error}}</script>'''
     return shell("Login", body)
 @app.route("/admin")
 def admin_page():
