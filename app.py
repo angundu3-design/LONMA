@@ -1131,7 +1131,7 @@ def register():
 @app.route("/register", methods=["GET", "POST"])
 def register():
    
-        FORM = """<div class="auth-wrap"><div class="card"><h1>Register</h1>
+    FORM = """<div class="auth-wrap"><div class="card"><h1>Register</h1>
     <form method="POST">
     <label>Staff No.</label><input class="input" name="staff_no" required>
     <label>Full Names</label><input class="input" name="full_names" required>
@@ -1146,7 +1146,7 @@ def register():
         pw = ""
         if not staff_no or not full_names or not phone:
             return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Fill all fields.</p></div>' + FORM)
-            c = get_db()
+        c = get_db()
         if c.execute("SELECT id FROM users WHERE staff_no=?", (staff_no,)).fetchone():
             c.close()
             return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Staff No. already registered.</p></div>' + FORM)
