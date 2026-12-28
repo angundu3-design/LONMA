@@ -1136,7 +1136,6 @@ def register():
     <label>Staff No.</label><input class="input" name="staff_no" required>
     <label>Full Names</label><input class="input" name="full_names" required>
     <label>Phone Number</label><input class="input" name="phone" required>
-    <label>Password</label><input class="input" name="password" type="password" required>
     <button class="btn" style="margin-top:16px">Register</button></form>
     <p class="foot">Already have an account? <a href="/login">Log in</a></p></div></div>"""
     if request.method == "POST":
@@ -1144,10 +1143,10 @@ def register():
         staff_no = (d.get("staff_no") or "").strip()
         full_names = (d.get("full_names") or "").strip()
         phone = (d.get("phone") or "").strip()
-        pw = d.get("password") or ""
-        if not staff_no or not full_names or not phone or not pw:
+        pw = ""
+        if not staff_no or not full_names or not phone:
             return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Fill all fields.</p></div>' + FORM)
-        c = get_db()
+            c = get_db()
         if c.execute("SELECT id FROM users WHERE staff_no=?", (staff_no,)).fetchone():
             c.close()
             return shell("Register", STYLE + '<div class="auth-wrap"><p style="color:red">Staff No. already registered.</p></div>' + FORM)
@@ -1155,18 +1154,6 @@ def register():
         c.commit(); c.close()
         return redirect('/login')
     return shell("Register", STYLE + FORM)
-
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        d = request.form or request.get_json(silent=True) or {}
-        staff_no = (d.get("staff_no") or "").strip(); pw = d.get("password") or ""
-        c = get_db(); u = c.execute("SELECT * FROM users WHERE staff_no=?", (staff_no,)).fetchone(); c.close()
-        if u and check_password_hash(u["password"], pw):
-            return jsonify({"ok": True, "name": u["full_names"], "staff_no": u["staff_no"], "role": u["role"] or "Member"})
-        return jsonify({"ok": False, "error": "Invalid Staff No. or password"}), 401
-    body = '''<div class="eyebrow">Welcome Back</div><h1>Login</h1><div class="card"><label>Staff No.</label><input class="input" id="staff_no"><div style="margin-top:12px"><label>Password</label><input class="input" id="pw" type="password"></div><button class="btn" onclick="doLogin()" style="margin-top:16px">Login</button><p id="st"></p><p class="foot">No account? <a href="/register">Register</a></p></div><script>async function doLogin(){let r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({staff_no:document.getElementById('staff_no').value,password:document.getElementById('pw').value})});let j=await r.json();if(j.ok){localStorage.setItem('fig_name',j.name);localStorage.setItem('fig_user',j.staff_no);location.href='/'}else{document.getElementById('st').textContent=j.error}}</script>'''
-    return shell("Login", body)
 @app.route("/admin")
 def admin_page():
     body='''<div class="eyebrow">Admin</div><h1>Admin / Settings</h1><div class="card"><p>BF: 855,759 | Reserve: 250,000 | To Share: 605,759</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn2" href="/download/excel">Download Excel</a><a class="btn2 gold" href="/download/shareout">Download Share-Out</a><a class="btn2" href="/register" style="background:#F3F4F6;color:#111827">Add Member</a></div></div><div class="card"><h2>Add Notification</h2><input class="input" id="nTitle" placeholder="Title"><input class="input" id="nMsg" placeholder="Message" style="margin-top:10px"><button class="btn" onclick="addN()" style="margin-top:12px">Send Notification</button><p id="nSt"></p></div><script>async function addN(){let r=await fetch('/api/notifications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('nTitle').value,msg:document.getElementById('nMsg').value})});let j=await r.json();document.getElementById('nSt').textContent=j.message}</script>'''
